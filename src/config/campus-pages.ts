@@ -1,6 +1,8 @@
 import type { ImageMetadata } from "astro";
 import deborahPowe from "../assets/images/pastordeborahpowe.png";
 import bryanAndRashidaPowe from "../assets/images/bryan-rashida-powe.png";
+import benjaminAndGretaSmith from "../assets/images/pastor_benjamin_greta_smith.jpg";
+import lamarAndYenekaMills from "../assets/images/pastorlamaryeneka.jpg";
 import worship from "../assets/images/media-strip.png";
 import baptism from "../assets/images/testimonial.png";
 import teaching from "../assets/images/PastorBryan.jpg";
@@ -56,8 +58,7 @@ export const campusPages: Record<"tp" | "wc" | "sp", CampusPage> = {
     welcome: {
       before: "At RTC Tampa, we gather to ",
       accent: "worship,",
-      after:
-        " get into the Word, and encourage one another as we follow Jesus.",
+      after: " get into the Word, and encourage one another as we follow Jesus.",
     },
     invitation:
       "Come on your own, bring the family, or invite someone to sit with you. We’d love to meet you.",
@@ -121,10 +122,7 @@ export const campusPages: Record<"tp" | "wc" | "sp", CampusPage> = {
     heroGathering: "Sunday Gathering · 9:00 AM",
     heroAddress: "2644 Cypress Ridge Blvd, Suite 102, Wesley Chapel, FL 33544",
     map: wesleyMap,
-    addressLines: [
-      "2644 Cypress Ridge Blvd, Suite 102",
-      "Wesley Chapel, FL 33544",
-    ],
+    addressLines: ["2644 Cypress Ridge Blvd, Suite 102", "Wesley Chapel, FL 33544"],
     gatheringLabel: "Sunday gathering",
     gallery: [
       { image: baptism, focus: "50% 35%", caption: "Baptism at Revealing Truth" },
@@ -147,17 +145,18 @@ export const campusPages: Record<"tp" | "wc" | "sp", CampusPage> = {
           "Pastors Benjamin and Greta Smith have led RTC Wesley Chapel since 2017. Before becoming campus pastors, they served in several areas of Revealing Truth Church, including leading ministries for children and young people from the nursery through college.",
           "As parents, grandparents, and godparents, the Smiths care deeply about helping families grow stronger. That heart for families continues to shape how they serve the Wesley Chapel community.",
         ],
-        milestones: [
-          { value: "2017", note: "Leading RTC Wesley Chapel as campus pastors" },
-        ],
+        photo: {
+          image: benjaminAndGretaSmith,
+          alt: "Pastors Benjamin and Greta Smith",
+        },
+        milestones: [{ value: "2017", note: "Leading RTC Wesley Chapel as campus pastors" }],
       },
     ],
   },
   sp: {
     time: "11:00 AM",
     welcome: {
-      before:
-        "Led by Pastors Lamar and Yeneka Mills, RTC St. Petersburg gathers in ",
+      before: "Led by Pastors Lamar and Yeneka Mills, RTC St. Petersburg gathers in ",
       accent: "St. Petersburg",
       after: " and the surrounding area.",
     },
@@ -173,8 +172,7 @@ export const campusPages: Record<"tp" | "wc" | "sp", CampusPage> = {
     gallery: [
       {
         image: waterfront,
-        caption:
-          "Downtown waterfront · Rishabh Tatiraju · CC BY-SA 4.0 · cropped",
+        caption: "Downtown waterfront · Rishabh Tatiraju · CC BY-SA 4.0 · cropped",
       },
       { image: baptism, focus: "50% 35%", caption: "Baptism at Revealing Truth" },
       {
@@ -195,6 +193,10 @@ export const campusPages: Record<"tp" | "wc" | "sp", CampusPage> = {
           "Pastors Lamar and Yeneka Mills have served as the St. Petersburg Campus Pastors of Revealing Truth Church since 2017. They love teaching God’s Word in a way people can understand and put into practice.",
           "Pastor Lamar grew up in St. Petersburg and graduated from Lakewood High School. Both pastors joined the church in 2005 and served in prayer, new member orientation, and youth ministry. Since the campus relaunched, they’ve partnered with day care centers and elementary schools to serve local children and families.",
         ],
+        photo: {
+          image: lamarAndYenekaMills,
+          alt: "Pastors Lamar and Yeneka Mills",
+        },
         milestones: [
           {
             value: "2005",
