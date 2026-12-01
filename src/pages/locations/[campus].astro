@@ -87,9 +87,11 @@ const description =
 
     {!weeklyLocation && campus.map && campus.addressLines && (
       <CampusVisit
+        campus={location.index}
         title={location.title}
         name={name}
         map={campus.map}
+        coordinates={campus.coordinates}
         addressLines={campus.addressLines}
         gatheringLabel={campus.gatheringLabel ?? "Sunday gathering"}
         time={campus.time}

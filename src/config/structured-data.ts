@@ -1,3 +1,4 @@
+import { campusCoordinates } from "./campus-maps";
 import { seo } from "./seo";
 
 // Home page JSON-LD (schema.org). One graph: the organization, its campuses,
@@ -57,6 +58,11 @@ export const homeStructuredData = {
       description:
         "In-person and virtual Sunday services at 9:00 AM and 11:00 AM; Wednesday virtual service at 7:00 PM.",
       address: tampaAddress,
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: campusCoordinates.tp!.lat,
+        longitude: campusCoordinates.tp!.lng,
+      },
       telephone,
     },
     {
@@ -71,6 +77,11 @@ export const homeStructuredData = {
         addressRegion: "FL",
         postalCode: "33544",
         addressCountry: "US",
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: campusCoordinates.wc!.lat,
+        longitude: campusCoordinates.wc!.lng,
       },
     },
     {

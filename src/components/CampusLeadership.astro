@@ -36,6 +36,7 @@ const { title, pastors } = Astro.props;
               alt={photo.alt}
               shape="rounded"
               sizes="(width > 1440px) 624px, (width > 720px) 50vw, 100vw"
+              style={photo.focus ? `object-position: ${photo.focus};` : undefined}
             />
           ) : (
             <div class="campus-leadership__photo-placeholder">

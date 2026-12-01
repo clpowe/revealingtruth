@@ -1,4 +1,5 @@
 import type { ImageMetadata } from "astro";
+import { campusCoordinates, type CampusCoordinates } from "./campus-maps";
 import deborahPowe from "../assets/images/pastordeborahpowe.png";
 import bryanAndRashidaPowe from "../assets/images/bryan-rashida-powe.png";
 import benjaminAndGretaSmith from "../assets/images/pastor_benjamin_greta_smith.jpg";
@@ -30,7 +31,7 @@ export interface CampusPastor {
   role: string;
   name: { before: string; accent: string; after?: string };
   bio: string[];
-  photo?: { image: ImageMetadata; alt: string };
+  photo?: { image: ImageMetadata; alt: string; focus?: string };
   milestones?: { value: string; note: string }[];
 }
 
@@ -46,6 +47,7 @@ interface CampusPage {
   heroGathering: string;
   heroAddress: string;
   map?: ImageMetadata;
+  coordinates?: CampusCoordinates;
   addressLines?: [string, string];
   gatheringLabel?: string;
   gallery: { image: ImageMetadata; caption: string; focus?: string }[];
@@ -69,6 +71,7 @@ export const campusPages: Record<"tp" | "wc" | "sp", CampusPage> = {
     heroGathering: "Sunday Gatherings · 9:00 AM & 11:00 AM",
     heroAddress: "5201 N. Armenia Avenue, Tampa, FL 33603",
     map: tampaMap,
+    coordinates: campusCoordinates.tp,
     addressLines: ["5201 N. Armenia Avenue", "Tampa, FL 33603"],
     gatheringLabel: "Sunday gatherings",
     gallery: [
@@ -122,6 +125,7 @@ export const campusPages: Record<"tp" | "wc" | "sp", CampusPage> = {
     heroGathering: "Sunday Gathering · 9:00 AM",
     heroAddress: "2644 Cypress Ridge Blvd, Suite 102, Wesley Chapel, FL 33544",
     map: wesleyMap,
+    coordinates: campusCoordinates.wc,
     addressLines: ["2644 Cypress Ridge Blvd, Suite 102", "Wesley Chapel, FL 33544"],
     gatheringLabel: "Sunday gathering",
     gallery: [
@@ -148,6 +152,7 @@ export const campusPages: Record<"tp" | "wc" | "sp", CampusPage> = {
         photo: {
           image: benjaminAndGretaSmith,
           alt: "Pastors Benjamin and Greta Smith",
+          focus: "50% 25%",
         },
         milestones: [{ value: "2017", note: "Leading RTC Wesley Chapel as campus pastors" }],
       },
@@ -196,6 +201,7 @@ export const campusPages: Record<"tp" | "wc" | "sp", CampusPage> = {
         photo: {
           image: lamarAndYenekaMills,
           alt: "Pastors Lamar and Yeneka Mills",
+          focus: "50% 12%",
         },
         milestones: [
           {
