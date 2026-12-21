@@ -812,9 +812,11 @@ const listAData: Item[] = [
       </header>
       <div class="fig-content-b">
         <CampusVisit
+          campus={tampaLocation.index}
           title={tampaLocation.title}
           name={`RTC ${tampaLocation.title}`}
           map={tampa.map}
+          coordinates={tampa.coordinates}
           addressLines={tampa.addressLines}
           gatheringLabel={tampa.gatheringLabel}
           time={tampa.time}

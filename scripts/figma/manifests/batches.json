@@ -1,0 +1,3860 @@
+[
+  [
+    {
+      "name": "Media",
+      "variants": {
+        "Shape=Default": {
+          "name": "Media",
+          "width": 624,
+          "height": 416,
+          "image": "src/assets/images/PastorBryan.jpg"
+        },
+        "Shape=Rounded": {
+          "name": "Media",
+          "width": 624,
+          "height": 416,
+          "image": "src/assets/images/PastorBryan.jpg",
+          "radius": "border-radius-2"
+        }
+      },
+      "source": "src/components/Media.astro"
+    },
+    {
+      "name": "Milestone",
+      "root": {
+        "name": "Milestone",
+        "width": 558,
+        "row": true,
+        "align": "CENTER",
+        "gap": "size-500",
+        "pad": [
+          24,
+          0
+        ],
+        "border": "border-subtle",
+        "children": [
+          {
+            "name": "Value",
+            "text": "1991",
+            "style": "Display",
+            "size": 49,
+            "color": "text-brand",
+            "italic": true
+          },
+          {
+            "name": "Note",
+            "text": "Founded in Tampa, FL by Pastors Greg & Deborah Powe.",
+            "style": "Field",
+            "size": 14,
+            "color": "text-main",
+            "width": 220,
+            "line": 1.55
+          }
+        ]
+      },
+      "source": "src/components/Milestone.astro"
+    },
+    {
+      "name": "Citation",
+      "root": {
+        "name": "Citation",
+        "width": 558,
+        "row": true,
+        "gap": "size-400",
+        "children": [
+          {
+            "name": "Reference",
+            "text": "Jeremiah 33:6",
+            "style": "Heading",
+            "size": 15,
+            "weight": 800,
+            "color": "text-strong",
+            "tracking": 0.05
+          },
+          {
+            "name": "Summary",
+            "text": "Peace, Prosperity, Security, Stability, Health, Healing and Truth",
+            "style": "Body",
+            "size": 15,
+            "color": "text-strong",
+            "width": "fill",
+            "line": 1.6
+          }
+        ]
+      },
+      "source": "src/components/Citation.astro"
+    },
+    {
+      "name": "Statement",
+      "variants": {
+        "Align=Left": {
+          "name": "Statement",
+          "width": 558,
+          "children": [
+            {
+              "name": "Statement",
+              "text": "To reveal Christ so people experience a new life of peace and truth, discover their divine design, and be equipped to advance God’s Kingdom.",
+              "style": "Heading",
+              "size": 40,
+              "accents": [
+                "new life of peace and truth,"
+              ],
+              "color": "text-main",
+              "width": "fill"
+            }
+          ]
+        },
+        "Align=Center": {
+          "name": "Statement",
+          "width": 1120,
+          "align": "CENTER",
+          "gap": 12,
+          "children": [
+            {
+              "name": "Statement",
+              "text": "At RTC Tampa, we gather to worship, get into the Word, and encourage one another as we follow Jesus.",
+              "style": "Heading",
+              "size": 40,
+              "accents": [
+                "worship,"
+              ],
+              "accentColor": "text-brand",
+              "color": "text-strong",
+              "width": "fill"
+            }
+          ]
+        }
+      },
+      "source": "src/components/Statement.astro"
+    },
+    {
+      "name": "MenuToggle",
+      "variants": {
+        "State=Collapsed": {
+          "name": "MenuToggle",
+          "width": 44,
+          "height": 44,
+          "align": "CENTER",
+          "justify": "CENTER",
+          "children": [
+            {
+              "name": "Stepped Bars",
+              "width": 20,
+              "height": 14,
+              "svg": "<svg viewBox=\"0 0 20 14\"><path d=\"M0 1h20M6 7h14M11 13h9\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>"
+            }
+          ]
+        },
+        "State=Expanded": {
+          "name": "MenuToggle",
+          "width": 44,
+          "height": 44,
+          "align": "CENTER",
+          "justify": "CENTER",
+          "children": [
+            {
+              "name": "Close Bars",
+              "width": 20,
+              "height": 14,
+              "svg": "<svg viewBox=\"0 0 20 14\"><path d=\"m3 1 14 12M17 1 3 13\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>"
+            }
+          ]
+        }
+      },
+      "source": "src/components/MenuToggle.astro"
+    }
+  ],
+  [
+    {
+      "name": "ListAItem",
+      "variants": {
+        "Details=Visible": {
+          "name": "ListAItem",
+          "width": 1310,
+          "pad": [
+            33,
+            64
+          ],
+          "border": "border-subtle",
+          "row": true,
+          "align": "CENTER",
+          "gap": 16,
+          "children": [
+            {
+              "name": "Index",
+              "text": "tp",
+              "style": "Tag",
+              "color": "text-high-contrast"
+            },
+            {
+              "name": "Title",
+              "text": "TAMPA",
+              "width": "fill",
+              "style": "Heading",
+              "size": 48,
+              "color": "text-high-contrast",
+              "weight": 800,
+              "tracking": 0.025,
+              "line": 0.95
+            },
+            {
+              "name": "Metadata",
+              "textAlign": "RIGHT",
+              "line": 1.8,
+              "text": "Sun 9:00 & 11:00AM\n5201 N. Armenia Ave. Tampa, FL 33603",
+              "style": "Field",
+              "size": 15,
+              "color": "text-main"
+            }
+          ]
+        },
+        "Details=Hidden": {
+          "name": "ListAItem",
+          "width": 1310,
+          "pad": [
+            33,
+            64
+          ],
+          "border": "border-subtle",
+          "row": true,
+          "gap": 16,
+          "children": [
+            {
+              "name": "Index",
+              "text": "wc",
+              "style": "Tag",
+              "color": "text-high-contrast"
+            },
+            {
+              "name": "Title",
+              "text": "WESLEY CHAPEL",
+              "style": "Heading",
+              "size": 48,
+              "color": "text-high-contrast",
+              "weight": 800,
+              "tracking": 0.025,
+              "line": 0.95
+            }
+          ]
+        }
+      },
+      "source": "src/components/ListA/ListAItem.astro"
+    },
+    {
+      "name": "ListBItem",
+      "root": {
+        "name": "ListBItem",
+        "width": 1310,
+        "pad": [
+          24,
+          64
+        ],
+        "border": "border-subtle",
+        "gap": "size-300",
+        "children": [
+          {
+            "name": "Title",
+            "text": "We ask why",
+            "accents": [
+              "why"
+            ],
+            "style": "Heading",
+            "size": 32,
+            "color": "text-high-contrast",
+            "weight": 700
+          },
+          {
+            "name": "Description",
+            "width": "fill",
+            "text": "Because where purpose is unknown, abuse is inevitable.",
+            "style": "Body",
+            "size": 17,
+            "color": "text-main"
+          }
+        ],
+        "edge": "bottom"
+      },
+      "source": "src/components/ListB/ListBItem.astro"
+    },
+    {
+      "name": "ListCItem",
+      "variants": {
+        "State=Default": {
+          "name": "ListCItem",
+          "width": 1246,
+          "pad": [
+            25,
+            0
+          ],
+          "border": "border-subtle",
+          "row": true,
+          "gap": "size-500",
+          "children": [
+            {
+              "name": "Date",
+              "width": 120,
+              "weight": 800,
+              "text": "Sun, Sep 27",
+              "style": "Heading",
+              "size": 15,
+              "color": "text-high-contrast",
+              "tracking": 0.02
+            },
+            {
+              "name": "Label",
+              "width": 160,
+              "size": 17,
+              "text": "Better Together, part 3 of 3",
+              "style": "Body",
+              "italic": true,
+              "color": "text-brand"
+            },
+            {
+              "name": "Title",
+              "text": "The Power of Agreement",
+              "style": "Heading",
+              "size": 22,
+              "color": "text-high-contrast",
+              "width": "fill"
+            },
+            {
+              "name": "Speaker",
+              "text": "Pastor Rashida Powe",
+              "style": "Field",
+              "size": 15,
+              "color": "text-main"
+            }
+          ]
+        },
+        "State=Current": {
+          "name": "ListCItem",
+          "width": 1246,
+          "pad": [
+            25,
+            0
+          ],
+          "border": "border-subtle",
+          "row": true,
+          "gap": "size-500",
+          "children": [
+            {
+              "name": "Date",
+              "width": 120,
+              "weight": 800,
+              "text": "Wed, Sep 23",
+              "style": "Heading",
+              "size": 15,
+              "color": "text-high-contrast",
+              "tracking": 0.02
+            },
+            {
+              "name": "Label",
+              "width": 160,
+              "size": 17,
+              "text": "Wednesday night",
+              "style": "Body",
+              "italic": true,
+              "color": "text-brand"
+            },
+            {
+              "name": "Title",
+              "text": "Valuable Wednesday Night",
+              "style": "Heading",
+              "size": 22,
+              "color": "text-brand",
+              "width": "fill"
+            },
+            {
+              "name": "Speaker",
+              "text": "Pastor Deborah Powe",
+              "style": "Field",
+              "size": 15,
+              "color": "text-main"
+            }
+          ]
+        }
+      },
+      "source": "src/components/ListC/ListCItem.astro"
+    },
+    {
+      "name": "SocialFollow",
+      "root": {
+        "name": "SocialFollow",
+        "width": 265,
+        "row": true,
+        "align": "CENTER",
+        "gap": "size-300",
+        "children": [
+          {
+            "name": "Follow",
+            "text": "FOLLOW",
+            "style": "Field",
+            "size": 14,
+            "color": "text-main",
+            "tracking": 0.06,
+            "width": 73
+          },
+          {
+            "name": "Rule",
+            "width": 72,
+            "height": 1,
+            "bg": "text-main"
+          },
+          {
+            "name": "Icon/youtube",
+            "width": 24,
+            "height": 24,
+            "instance": "Icon/youtube"
+          },
+          {
+            "name": "Icon/instagram",
+            "width": 24,
+            "height": 24,
+            "instance": "Icon/instagram"
+          },
+          {
+            "name": "Icon/facebook",
+            "width": 24,
+            "height": 24,
+            "instance": "Icon/facebook"
+          }
+        ]
+      },
+      "source": "src/components/SocialFollow.astro"
+    },
+    {
+      "name": "Ledger",
+      "root": {
+        "name": "Ledger",
+        "edge": "block",
+        "width": 1246,
+        "row": true,
+        "border": "border-subtle",
+        "children": [
+          {
+            "name": "Row 01",
+            "width": 178,
+            "gap": "size-200",
+            "pad": [
+              20,
+              0
+            ],
+            "children": [
+              {
+                "name": "Pillar Index 01",
+                "text": "01",
+                "style": "Display",
+                "italic": true,
+                "color": "text-brand"
+              },
+              {
+                "name": "Pillar Peace",
+                "text": "Peace",
+                "style": "Heading",
+                "size": 22,
+                "color": "text-strong"
+              }
+            ]
+          },
+          {
+            "name": "Row 02",
+            "edge": "left",
+            "border": "border-subtle",
+            "width": 178,
+            "gap": "size-200",
+            "pad": [
+              20,
+              18
+            ],
+            "children": [
+              {
+                "name": "Pillar Index 02",
+                "text": "02",
+                "style": "Display",
+                "italic": true,
+                "color": "text-brand"
+              },
+              {
+                "name": "Pillar Prosperity",
+                "text": "Prosperity",
+                "style": "Heading",
+                "size": 22,
+                "color": "text-strong"
+              }
+            ]
+          },
+          {
+            "name": "Row 03",
+            "edge": "left",
+            "border": "border-subtle",
+            "width": 178,
+            "gap": "size-200",
+            "pad": [
+              20,
+              18
+            ],
+            "children": [
+              {
+                "name": "Pillar Index 03",
+                "text": "03",
+                "style": "Display",
+                "italic": true,
+                "color": "text-brand"
+              },
+              {
+                "name": "Pillar Security",
+                "text": "Security",
+                "style": "Heading",
+                "size": 22,
+                "color": "text-strong"
+              }
+            ]
+          },
+          {
+            "name": "Row 04",
+            "edge": "left",
+            "border": "border-subtle",
+            "width": 178,
+            "gap": "size-200",
+            "pad": [
+              20,
+              18
+            ],
+            "children": [
+              {
+                "name": "Pillar Index 04",
+                "text": "04",
+                "style": "Display",
+                "italic": true,
+                "color": "text-brand"
+              },
+              {
+                "name": "Pillar Stability",
+                "text": "Stability",
+                "style": "Heading",
+                "size": 22,
+                "color": "text-strong"
+              }
+            ]
+          },
+          {
+            "name": "Row 05",
+            "edge": "left",
+            "border": "border-subtle",
+            "width": 178,
+            "gap": "size-200",
+            "pad": [
+              20,
+              18
+            ],
+            "children": [
+              {
+                "name": "Pillar Index 05",
+                "text": "05",
+                "style": "Display",
+                "italic": true,
+                "color": "text-brand"
+              },
+              {
+                "name": "Pillar Health",
+                "text": "Health",
+                "style": "Heading",
+                "size": 22,
+                "color": "text-strong"
+              }
+            ]
+          },
+          {
+            "name": "Row 06",
+            "edge": "left",
+            "border": "border-subtle",
+            "width": 178,
+            "gap": "size-200",
+            "pad": [
+              20,
+              18
+            ],
+            "children": [
+              {
+                "name": "Pillar Index 06",
+                "text": "06",
+                "style": "Display",
+                "italic": true,
+                "color": "text-brand"
+              },
+              {
+                "name": "Pillar Healing",
+                "text": "Healing",
+                "style": "Heading",
+                "size": 22,
+                "color": "text-strong"
+              }
+            ]
+          },
+          {
+            "name": "Row 07",
+            "edge": "left",
+            "border": "border-subtle",
+            "width": 178,
+            "gap": "size-200",
+            "pad": [
+              20,
+              18
+            ],
+            "children": [
+              {
+                "name": "Pillar Index 07",
+                "text": "07",
+                "style": "Display",
+                "italic": true,
+                "color": "text-brand"
+              },
+              {
+                "name": "Pillar Truth",
+                "text": "Truth",
+                "style": "Heading",
+                "size": 22,
+                "color": "text-strong"
+              }
+            ]
+          }
+        ]
+      },
+      "source": "src/components/Ledger.astro"
+    }
+  ],
+  [
+    {
+      "name": "ListA",
+      "root": {
+        "name": "ListA",
+        "width": 1310,
+        "border": "border-subtle",
+        "children": [
+          {
+            "name": "Tampa",
+            "instance": "ListAItem",
+            "width": "fill",
+            "props": {
+              "Index": "tp",
+              "Title": "TAMPA",
+              "Metadata": "Sun 9:00 & 11:00AM\n5201 N. Armenia Ave. Tampa, FL 33603"
+            }
+          },
+          {
+            "name": "Wesley Chapel",
+            "instance": "ListAItem",
+            "width": "fill",
+            "props": {
+              "Index": "wc",
+              "Title": "WESLEY CHAPEL",
+              "Metadata": "Sun 9:00 & 11:00AM\n5201 N. Armenia Ave. Tampa, FL 33603"
+            }
+          }
+        ]
+      },
+      "source": "src/components/ListA/ListA.astro"
+    },
+    {
+      "name": "ListB",
+      "root": {
+        "name": "ListB",
+        "width": 1310,
+        "children": [
+          {
+            "name": "Entry 1",
+            "accents": [
+              "why"
+            ],
+            "instance": "ListBItem",
+            "props": {
+              "Title": "We ask why",
+              "Description": "Because where purpose is unknown, abuse is inevitable."
+            },
+            "width": "fill"
+          },
+          {
+            "name": "Entry 2",
+            "accents": [
+              "Truth"
+            ],
+            "instance": "ListBItem",
+            "props": {
+              "Title": "Truth sets us free",
+              "Description": "The accent can sit anywhere in the heading."
+            },
+            "width": "fill"
+          }
+        ]
+      },
+      "source": "src/components/ListB/ListB.astro"
+    },
+    {
+      "name": "ListC",
+      "variants": {
+        "State=Default": {
+          "name": "ListC",
+          "width": 1246,
+          "children": [
+            {
+              "name": "Sun, Sep 27",
+              "instance": "ListCItem",
+              "width": "fill",
+              "props": {
+                "Date": "Sun, Sep 27",
+                "Label": "Better Together, part 3 of 3",
+                "Title": "The Power of Agreement",
+                "Speaker": "Pastor Rashida Powe",
+                "State": "Default"
+              }
+            },
+            {
+              "name": "Wed, Sep 23",
+              "instance": "ListCItem",
+              "width": "fill",
+              "props": {
+                "Date": "Wed, Sep 23",
+                "Label": "Wednesday night",
+                "Title": "Valuable Wednesday Night",
+                "Speaker": "Pastor Deborah Powe",
+                "State": "Current"
+              }
+            },
+            {
+              "name": "Sun, Sep 20",
+              "instance": "ListCItem",
+              "width": "fill",
+              "props": {
+                "Date": "Sun, Sep 20",
+                "Label": "Message",
+                "Title": "One Body",
+                "Speaker": "",
+                "State": "Default"
+              }
+            }
+          ]
+        },
+        "State=Current": {
+          "name": "ListC",
+          "width": 1246,
+          "children": [
+            {
+              "name": "Sun, Sep 27",
+              "instance": "ListCItem",
+              "width": "fill",
+              "props": {
+                "Date": "Sun, Sep 27",
+                "Label": "Better Together, part 3 of 3",
+                "Title": "The Power of Agreement",
+                "Speaker": "Pastor Rashida Powe",
+                "State": "Default"
+              }
+            },
+            {
+              "name": "Wed, Sep 23",
+              "instance": "ListCItem",
+              "width": "fill",
+              "props": {
+                "Date": "Wed, Sep 23",
+                "Label": "Wednesday night",
+                "Title": "Valuable Wednesday Night",
+                "Speaker": "Pastor Deborah Powe",
+                "State": "Current"
+              }
+            },
+            {
+              "name": "Sun, Sep 20",
+              "instance": "ListCItem",
+              "width": "fill",
+              "props": {
+                "Date": "Sun, Sep 20",
+                "Label": "Message",
+                "Title": "One Body",
+                "Speaker": "",
+                "State": "Default"
+              }
+            }
+          ]
+        }
+      },
+      "source": "src/components/ListC/ListC.astro"
+    },
+    {
+      "name": "MediaStrip",
+      "root": {
+        "name": "MediaStrip",
+        "width": 1440,
+        "height": 480,
+        "bg": "background-dark",
+        "children": [
+          {
+            "name": "Media",
+            "instance": "Media",
+            "width": "fill",
+            "height": 480,
+            "image": "src/assets/images/media-strip.png"
+          }
+        ]
+      },
+      "source": "src/components/MediaStrip.astro"
+    },
+    {
+      "name": "Testimony",
+      "root": {
+        "name": "Testimony",
+        "width": 1440,
+        "height": 688,
+        "dark": true,
+        "bg": "background-dark",
+        "children": [
+          {
+            "name": "Quote",
+            "text": "“We are Revealing Truth Church—where lives are changed, communities are impacted, and Christ is put on display through the Simple Truth of God’s Word.”",
+            "style": "Tag",
+            "size": 32,
+            "color": "text-on-media",
+            "width": 768
+          },
+          {
+            "name": "Logo",
+            "svg": "src/assets/logo/revealing-truth-logo.svg",
+            "width": 100
+          }
+        ],
+        "image": "src/assets/images/testimonial.png",
+        "align": "CENTER",
+        "justify": "CENTER",
+        "gap": 20
+      },
+      "source": "src/components/Testimony.astro"
+    }
+  ],
+  [
+    {
+      "name": "CampusHero",
+      "root": {
+        "name": "CampusHero",
+        "width": 1310,
+        "height": 608,
+        "dark": true,
+        "bg": "background-dark",
+        "children": [
+          {
+            "name": "Worship",
+            "image": "src/assets/images/media-strip.png",
+            "focus": [
+              0.78,
+              0.15
+            ],
+            "at": [
+              367,
+              0
+            ],
+            "width": 943,
+            "height": 608,
+            "gradient": "campus"
+          },
+          {
+            "name": "Content",
+            "width": 1182,
+            "children": [
+              {
+                "name": "Tag",
+                "instance": "Tag",
+                "props": {
+                  "Label": "locations · tp"
+                }
+              },
+              {
+                "name": "Title",
+                "text": "RTC Tampa",
+                "accents": [
+                  "Tampa"
+                ],
+                "accentColor": "clr-brand-400",
+                "style": "Display",
+                "size": 72,
+                "color": "text-on-media",
+                "line": 1,
+                "weight": 800
+              },
+              {
+                "name": "Details",
+                "gap": 6,
+                "children": [
+                  {
+                    "name": "Gathering",
+                    "text": "Sunday Gatherings · 9:00 AM & 11:00 AM",
+                    "style": "Field",
+                    "color": "text-on-media",
+                    "size": 18,
+                    "line": 1.444,
+                    "weight": 500
+                  },
+                  {
+                    "name": "Address",
+                    "text": "5201 N. Armenia Avenue, Tampa, FL 33603",
+                    "style": "Field",
+                    "color": "clr-neutral-200",
+                    "size": 16,
+                    "line": 1.5
+                  }
+                ]
+              }
+            ],
+            "gap": 24
+          }
+        ],
+        "align": "MIN",
+        "justify": "MAX",
+        "pad": [
+          72,
+          64
+        ],
+        "clip": true
+      },
+      "source": "src/components/CampusHero.astro"
+    },
+    {
+      "name": "CampusGallery",
+      "root": {
+        "name": "CampusGallery",
+        "width": 1310,
+        "pad": [
+          54,
+          64
+        ],
+        "gap": 32,
+        "children": [
+          {
+            "name": "Header",
+            "row": true,
+            "width": "fill",
+            "justify": "SPACE_BETWEEN",
+            "align": "MAX",
+            "children": [
+              {
+                "name": "Heading",
+                "gap": 12,
+                "children": [
+                  {
+                    "name": "Tag",
+                    "instance": "Tag",
+                    "props": {
+                      "Label": "inside the campus"
+                    }
+                  },
+                  {
+                    "name": "Title",
+                    "text": "LIFE AT RTC Tampa",
+                    "style": "Display",
+                    "size": 48,
+                    "accents": [
+                      "RTC Tampa"
+                    ],
+                    "accentColor": "text-brand",
+                    "weight": 800
+                  }
+                ]
+              },
+              {
+                "name": "Controls",
+                "row": true,
+                "gap": 12,
+                "children": [
+                  {
+                    "name": "Position",
+                    "style": "Field",
+                    "size": 13,
+                    "text": "01 / 02",
+                    "color": "text-main"
+                  },
+                  {
+                    "name": "Previous",
+                    "instance": "Button",
+                    "props": {
+                      "Type": "outline",
+                      "Shape": "circle",
+                      "Show icon": false,
+                      "Show arrow": true,
+                      "Arrow": "←"
+                    }
+                  },
+                  {
+                    "name": "Next",
+                    "instance": "Button",
+                    "props": {
+                      "Type": "outline",
+                      "Shape": "circle",
+                      "Show icon": false,
+                      "Show arrow": true,
+                      "Arrow": "→"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Gallery",
+            "row": true,
+            "gap": 24,
+            "children": [
+              {
+                "name": "Left column",
+                "width": 685,
+                "gap": 24,
+                "children": [
+                  {
+                    "name": "Photo 1",
+                    "gap": 12,
+                    "children": [
+                      {
+                        "name": "Media",
+                        "width": 685,
+                        "height": 339,
+                        "image": "src/assets/images/media-strip.png",
+                        "focus": [
+                          0.12,
+                          0.24
+                        ],
+                        "radius": 12
+                      },
+                      {
+                        "name": "Caption",
+                        "text": "01   Sunday worship · 9:00 AM & 11:00 AM",
+                        "style": "Field",
+                        "size": 14,
+                        "accents": [
+                          "01"
+                        ],
+                        "accentColor": "text-brand",
+                        "color": "text-main"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Photo 3",
+                    "gap": 12,
+                    "children": [
+                      {
+                        "name": "Media",
+                        "width": 685,
+                        "height": 315,
+                        "image": "src/assets/images/testimonial.png",
+                        "focus": [
+                          0.5,
+                          0.35
+                        ],
+                        "radius": 12
+                      },
+                      {
+                        "name": "Caption",
+                        "text": "03   Baptism & community celebration",
+                        "style": "Field",
+                        "size": 14,
+                        "accents": [
+                          "03"
+                        ],
+                        "accentColor": "text-brand",
+                        "color": "text-main"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Right column",
+                "width": 473,
+                "gap": 24,
+                "children": [
+                  {
+                    "name": "Photo 2",
+                    "gap": 12,
+                    "children": [
+                      {
+                        "name": "Media",
+                        "width": 473,
+                        "height": 339,
+                        "image": "src/assets/images/PastorBryan.jpg",
+                        "focus": [
+                          0.5,
+                          0.22
+                        ],
+                        "radius": 12
+                      },
+                      {
+                        "name": "Caption",
+                        "text": "02   Getting into God’s Word together",
+                        "style": "Field",
+                        "size": 14,
+                        "accents": [
+                          "02"
+                        ],
+                        "accentColor": "text-brand",
+                        "color": "text-main"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Photo 4",
+                    "gap": 12,
+                    "children": [
+                      {
+                        "name": "Media",
+                        "width": 473,
+                        "height": 315,
+                        "image": "src/assets/images/locations/family.webp",
+                        "radius": 12
+                      },
+                      {
+                        "name": "Caption",
+                        "text": "04   Family at Revealing Truth",
+                        "style": "Field",
+                        "size": 14,
+                        "accents": [
+                          "04"
+                        ],
+                        "accentColor": "text-brand",
+                        "color": "text-main"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source": "src/components/CampusGallery.astro"
+    },
+    {
+      "name": "CampusLeadership",
+      "root": {
+        "name": "CampusLeadership",
+        "width": 1440,
+        "pad": 64,
+        "gap": 32,
+        "children": [
+          {
+            "name": "Header",
+            "row": true,
+            "width": "fill",
+            "align": "MAX",
+            "justify": "SPACE_BETWEEN",
+            "children": [
+              {
+                "name": "Title",
+                "text": "TAMPA CAMPUS leadership",
+                "style": "Display",
+                "size": 48,
+                "accents": [
+                  "leadership"
+                ],
+                "accentColor": "text-brand"
+              },
+              {
+                "name": "Link",
+                "text": "Meet Our Leadership →",
+                "style": "Button"
+              }
+            ]
+          },
+          {
+            "name": "Profiles",
+            "row": true,
+            "gap": 64,
+            "children": [
+              {
+                "name": "Deborah",
+                "width": 624,
+                "gap": 20,
+                "children": [
+                  {
+                    "name": "Photo",
+                    "width": 624,
+                    "height": 284,
+                    "image": "src/assets/images/pastordeborahpowe.png",
+                    "radius": 12
+                  },
+                  {
+                    "name": "Role",
+                    "instance": "Tag",
+                    "props": {
+                      "Label": "co-founder & overseer"
+                    }
+                  },
+                  {
+                    "name": "Name",
+                    "text": "Pastor Deborah H. Powe",
+                    "style": "Heading",
+                    "size": 40,
+                    "accents": [
+                      "Deborah"
+                    ],
+                    "weight": 700
+                  },
+                  {
+                    "name": "Story",
+                    "text": "Pastor Deborah co-founded the church with the late Pastor Greg Powe in 1991. She continues to teach God’s Word and help people understand the depth of His love and grace.",
+                    "style": "Body",
+                    "width": "fill",
+                    "size": 17,
+                    "color": "text-main"
+                  }
+                ]
+              },
+              {
+                "name": "Bryan and Rashida",
+                "width": 624,
+                "gap": 20,
+                "children": [
+                  {
+                    "name": "Photo",
+                    "width": 624,
+                    "height": 284,
+                    "image": "src/assets/images/bryan-rashida-powe.png",
+                    "radius": 12
+                  },
+                  {
+                    "name": "Role",
+                    "instance": "Tag",
+                    "props": {
+                      "Label": "senior pastors"
+                    }
+                  },
+                  {
+                    "name": "Name",
+                    "text": "Pastors Bryan & Rashida Powe",
+                    "style": "Heading",
+                    "size": 40,
+                    "accents": [
+                      "Powe"
+                    ],
+                    "weight": 700
+                  },
+                  {
+                    "name": "Story",
+                    "text": "Pastors Bryan and Rashida are passionate about helping people know God personally, experience His love, and use the gifts He’s given them to share that love with others.",
+                    "style": "Body",
+                    "width": "fill",
+                    "size": 17,
+                    "color": "text-main"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "tint": 0.04
+      },
+      "source": "src/components/CampusLeadership.astro"
+    },
+    {
+      "name": "CampusVisit",
+      "root": {
+        "name": "CampusVisit",
+        "width": 1310,
+        "row": true,
+        "pad": [
+          54,
+          64
+        ],
+        "radius": 12,
+        "align": "CENTER",
+        "gap": 32,
+        "children": [
+          {
+            "name": "Info",
+            "width": 460,
+            "children": [
+              {
+                "name": "Tag",
+                "instance": "Tag",
+                "props": {
+                  "Label": "find us"
+                }
+              },
+              {
+                "name": "Title",
+                "text": "VISIT Tampa",
+                "style": "Display",
+                "size": 44,
+                "accents": [
+                  "Tampa"
+                ],
+                "accentColor": "text-brand"
+              },
+              {
+                "name": "Card",
+                "width": "fill",
+                "pad": 24,
+                "bg": "background-main",
+                "border": "border-subtle",
+                "edge": "all",
+                "radius": 12,
+                "children": [
+                  {
+                    "name": "Address",
+                    "width": "fill",
+                    "gap": 4,
+                    "children": [
+                      {
+                        "name": "AddressLabel",
+                        "text": "ADDRESS",
+                        "style": "Field",
+                        "size": 12,
+                        "weight": 700,
+                        "tracking": 0.08,
+                        "color": "text-main"
+                      },
+                      {
+                        "name": "Address",
+                        "text": "5201 N. Armenia Avenue\nTampa, FL 33603",
+                        "style": "Field",
+                        "size": 15,
+                        "line": 1.5,
+                        "weight": 400
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Gatherings",
+                    "width": "fill",
+                    "gap": 4,
+                    "pad": [
+                      6,
+                      0
+                    ],
+                    "border": "border-subtle",
+                    "children": [
+                      {
+                        "name": "Gathering",
+                        "text": "SUNDAY GATHERINGS",
+                        "style": "Field",
+                        "size": 12,
+                        "weight": 700,
+                        "tracking": 0.08,
+                        "color": "text-main"
+                      },
+                      {
+                        "name": "Time",
+                        "text": "9:00 AM & 11:00 AM",
+                        "style": "Field",
+                        "size": 15,
+                        "line": 1.5,
+                        "weight": 700
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Phone",
+                    "width": "fill",
+                    "gap": 4,
+                    "pad": [
+                      6,
+                      0
+                    ],
+                    "border": "border-subtle",
+                    "children": [
+                      {
+                        "name": "PhoneLabel",
+                        "text": "PHONE",
+                        "style": "Field",
+                        "size": 12,
+                        "weight": 700,
+                        "tracking": 0.08,
+                        "color": "text-main"
+                      },
+                      {
+                        "name": "Phone",
+                        "text": "(813) 354-1135",
+                        "style": "Field",
+                        "size": 15,
+                        "line": 1.5,
+                        "weight": 400
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Directions",
+                    "instance": "Button",
+                    "props": {
+                      "Label": "Get Directions →",
+                      "Type": "accent"
+                    },
+                    "width": "fill"
+                  }
+                ],
+                "gap": 12
+              }
+            ],
+            "gap": 16
+          },
+          {
+            "name": "Map",
+            "image": "src/assets/images/locations/tampa-map.webp",
+            "width": 690,
+            "height": 368,
+            "radius": 12
+          }
+        ],
+        "tint": 0.03
+      },
+      "source": "src/components/CampusVisit.astro"
+    },
+    {
+      "name": "Hero",
+      "variants": {
+        "Size=Default": {
+          "name": "Hero",
+          "width": 1310,
+          "height": 806,
+          "dark": true,
+          "bg": "background-dark",
+          "image": "src/assets/images/PastorBryan.jpg",
+          "children": [
+            {
+              "name": "Content",
+              "width": "fill",
+              "row": true,
+              "justify": "SPACE_BETWEEN",
+              "children": [
+                {
+                  "name": "Title",
+                  "text": "EXPERIENCE\nnew LIFE!",
+                  "accents": [
+                    "new"
+                  ],
+                  "accentColor": "clr-brand-400",
+                  "style": "Display",
+                  "size": 52,
+                  "color": "text-on-media",
+                  "weight": 800,
+                  "tracking": 0.02
+                },
+                {
+                  "name": "Social links",
+                  "instance": "SocialFollow",
+                  "toggle": "Show social links"
+                }
+              ],
+              "align": "MAX"
+            }
+          ],
+          "justify": "MAX",
+          "pad": [
+            60,
+            64
+          ],
+          "align": "CENTER"
+        },
+        "Size=Compact": {
+          "name": "Hero",
+          "width": 1310,
+          "height": 530,
+          "dark": true,
+          "bg": "background-dark",
+          "image": "src/assets/images/testimonial.png",
+          "children": [
+            {
+              "name": "Content",
+              "width": "fill",
+              "row": true,
+              "justify": "SPACE_BETWEEN",
+              "children": [
+                {
+                  "name": "Title",
+                  "text": "ABOUT us",
+                  "accents": [
+                    "us"
+                  ],
+                  "accentColor": "clr-brand-400",
+                  "style": "Display",
+                  "size": 52,
+                  "color": "text-on-media",
+                  "weight": 800,
+                  "tracking": 0.02
+                },
+                {
+                  "name": "Social links",
+                  "instance": "SocialFollow",
+                  "toggle": "Show social links"
+                }
+              ],
+              "align": "MAX"
+            }
+          ],
+          "justify": "MAX",
+          "pad": [
+            46,
+            64
+          ],
+          "align": "CENTER"
+        }
+      },
+      "source": "src/components/Hero.astro"
+    }
+  ],
+  [
+    {
+      "name": "SiteHeader",
+      "variants": {
+        "State=Overlay": {
+          "name": "SiteHeader",
+          "width": 1310,
+          "children": [
+            {
+              "name": "HeaderBar",
+              "row": true,
+              "justify": "SPACE_BETWEEN",
+              "pad": [
+                28,
+                64
+              ],
+              "children": [
+                {
+                  "name": "ChurchLogo",
+                  "svg": "src/assets/logo/revealing-truth-logo.svg",
+                  "width": 100,
+                  "height": 48
+                },
+                {
+                  "name": "MenuToggle",
+                  "instance": "MenuToggle",
+                  "props": {
+                    "State": "Collapsed"
+                  }
+                }
+              ],
+              "width": "fill"
+            }
+          ],
+          "dark": true,
+          "bg": "clr-neutral-800"
+        },
+        "State=Static": {
+          "name": "SiteHeader",
+          "width": 1310,
+          "dark": true,
+          "bg": "clr-neutral-1000",
+          "children": [
+            {
+              "name": "HeaderBar",
+              "row": true,
+              "justify": "SPACE_BETWEEN",
+              "pad": [
+                28,
+                64
+              ],
+              "children": [
+                {
+                  "name": "ChurchLogo",
+                  "svg": "src/assets/logo/revealing-truth-logo.svg",
+                  "width": 100,
+                  "height": 48
+                },
+                {
+                  "name": "MenuToggle",
+                  "instance": "MenuToggle",
+                  "props": {
+                    "State": "Collapsed"
+                  }
+                }
+              ],
+              "width": "fill"
+            }
+          ]
+        },
+        "State=Open": {
+          "name": "SiteHeader",
+          "width": 1310,
+          "bg": "background-main",
+          "radius": 24,
+          "pad": 32,
+          "children": [
+            {
+              "name": "MenuClose",
+              "instance": "MenuToggle",
+              "props": {
+                "State": "Expanded"
+              }
+            },
+            {
+              "name": "NavigationGroups",
+              "row": true,
+              "gap": 48,
+              "width": "fill",
+              "children": [
+                {
+                  "name": "New Here",
+                  "children": [
+                    {
+                      "name": "NewHereHeading",
+                      "text": "New Here",
+                      "style": "Heading"
+                    },
+                    {
+                      "name": "Home",
+                      "text": "Home"
+                    },
+                    {
+                      "name": "About Us",
+                      "text": "About Us"
+                    }
+                  ],
+                  "gap": 12
+                },
+                {
+                  "name": "Locations",
+                  "children": [
+                    {
+                      "name": "LocationsHeading",
+                      "text": "Locations",
+                      "style": "Heading"
+                    },
+                    {
+                      "name": "StPetersburg",
+                      "text": "St. Petersburg"
+                    },
+                    {
+                      "name": "Tampa",
+                      "text": "Tampa"
+                    },
+                    {
+                      "name": "WesleyChapel",
+                      "text": "Wesley Chapel"
+                    }
+                  ],
+                  "gap": 12
+                },
+                {
+                  "name": "Ministries",
+                  "children": [
+                    {
+                      "name": "MinistriesHeading",
+                      "text": "Ministries",
+                      "style": "Heading"
+                    },
+                    {
+                      "name": "KidsStudents",
+                      "text": "Kids & Students"
+                    },
+                    {
+                      "name": "Kids",
+                      "text": "Creative Kids"
+                    },
+                    {
+                      "name": "Students",
+                      "text": "RTC Students"
+                    },
+                    {
+                      "name": "CreativeCollective",
+                      "text": "Creative Collective"
+                    },
+                    {
+                      "name": "OutreachGlobal",
+                      "text": "Outreach & Global Missions"
+                    }
+                  ],
+                  "gap": 12
+                },
+                {
+                  "name": "Watch",
+                  "children": [
+                    {
+                      "name": "WatchHeading",
+                      "text": "Watch",
+                      "style": "Heading"
+                    },
+                    {
+                      "name": "WatchLive",
+                      "text": "Watch Live"
+                    },
+                    {
+                      "name": "Sermons",
+                      "text": "Sermons"
+                    }
+                  ],
+                  "gap": 12
+                }
+              ],
+              "justify": "SPACE_BETWEEN",
+              "align": "MIN"
+            },
+            {
+              "name": "MenuFooter",
+              "row": true,
+              "justify": "SPACE_BETWEEN",
+              "width": "fill",
+              "children": [
+                {
+                  "name": "PartnerSites",
+                  "text": "Embracing Legacy     Separation Season"
+                },
+                {
+                  "name": "Give",
+                  "instance": "Button",
+                  "props": {
+                    "Label": "Give",
+                    "Type": "accent"
+                  }
+                }
+              ]
+            }
+          ],
+          "gap": 32
+        }
+      },
+      "source": "src/components/SiteHeader.astro"
+    },
+    {
+      "name": "SiteFooter",
+      "root": {
+        "name": "SiteFooter",
+        "width": 1310,
+        "dark": true,
+        "bg": "clr-neutral-1000",
+        "pad": [
+          30,
+          64
+        ],
+        "children": [
+          {
+            "name": "FooterContent",
+            "row": true,
+            "gap": 32,
+            "justify": "SPACE_BETWEEN",
+            "width": "fill",
+            "children": [
+              {
+                "name": "ChurchLogo",
+                "svg": "src/assets/logo/revealing-truth-logo.svg",
+                "width": 100,
+                "height": 48
+              },
+              {
+                "name": "Address",
+                "text": "5201 N. Armenia Ave, Tampa, FL 33603 · 813-354-1135",
+                "style": "Field",
+                "size": 15,
+                "line": 1.6,
+                "color": "text-main"
+              },
+              {
+                "name": "LegalLinks",
+                "text": "© 2026 Revealing Truth Ministries  ·  Connect  ·  Privacy",
+                "style": "Field",
+                "size": 15,
+                "line": 1.6,
+                "color": "text-main"
+              }
+            ]
+          }
+        ]
+      },
+      "source": "src/components/SiteFooter.astro"
+    },
+    {
+      "name": "ConnectWidget",
+      "variants": {
+        "State=Closed": {
+          "name": "ConnectWidget",
+          "children": [
+            {
+              "name": "ConnectLauncher",
+              "row": true,
+              "gap": 12,
+              "align": "CENTER",
+              "dark": true,
+              "bg": "clr-neutral-1000",
+              "radius": 999,
+              "pad": [
+                5,
+                18
+              ],
+              "children": [
+                {
+                  "name": "LiveDot",
+                  "width": 10,
+                  "height": 10,
+                  "radius": 5,
+                  "bg": "background-accent",
+                  "ring": true
+                },
+                {
+                  "name": "ConnectButton",
+                  "text": "Connect with us",
+                  "style": "Field",
+                  "size": 15,
+                  "color": "text-on-media"
+                },
+                {
+                  "name": "MenuToggle",
+                  "instance": "MenuToggle",
+                  "props": {
+                    "State": "Expanded"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "State=Open": {
+          "name": "ConnectWidget",
+          "width": 416,
+          "bg": "background-main",
+          "radius": 12,
+          "pad": 32,
+          "children": [
+            {
+              "name": "ConnectClose",
+              "at": [
+                352,
+                16
+              ],
+              "instance": "MenuToggle",
+              "props": {
+                "State": "Expanded"
+              }
+            },
+            {
+              "name": "ConnectForm",
+              "instance": "ConnectForm",
+              "width": 352
+            }
+          ],
+          "align": "MAX",
+          "gap": 8
+        }
+      },
+      "source": "src/components/ConnectWidget.astro"
+    },
+    {
+      "name": "WeekGrid",
+      "root": {
+        "name": "WeekGrid",
+        "width": 1246,
+        "gap": 24,
+        "children": [
+          {
+            "name": "Year",
+            "width": "fill",
+            "gap": 4,
+            "children": [
+              {
+                "name": "Sun & special",
+                "width": "fill",
+                "height": 26,
+                "row": true,
+                "gap": 4,
+                "children": [
+                  {
+                    "name": "Row",
+                    "text": "Sun & special",
+                    "size": 15,
+                    "width": 110,
+                    "style": "Field"
+                  },
+                  {
+                    "name": "Week 1",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 2",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 3",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 4",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 5",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 6",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 7",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 8",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 9",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 10",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 11",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 12",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 13",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 14",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 15",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-high-contrast",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": [
+                      {
+                        "name": "Dot",
+                        "width": 5,
+                        "height": 5,
+                        "radius": 3,
+                        "bg": "background-main"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Week 16",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 17",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 18",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 19",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 20",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 21",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 22",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 23",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 24",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 25",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 26",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 27",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 28",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 29",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 30",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 31",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 32",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 33",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 34",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 35",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 36",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": [
+                      {
+                        "name": "Current week",
+                        "at": [
+                          -3,
+                          -3
+                        ],
+                        "width": 21,
+                        "height": 23,
+                        "radius": 6,
+                        "border": "text-high-contrast",
+                        "edge": "all"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Week 37",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 38",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 39",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 40",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 41",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 42",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 43",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 44",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 45",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 46",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "border-subtle",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 47",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "border-subtle",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 48",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "border-subtle",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 49",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "border-subtle",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 50",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "border-subtle",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 51",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "border-subtle",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 52",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "border-subtle",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 53",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "border-subtle",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "name": "Wednesday",
+                "width": "fill",
+                "height": 26,
+                "row": true,
+                "gap": 4,
+                "children": [
+                  {
+                    "name": "Row",
+                    "text": "Wednesday",
+                    "size": 15,
+                    "width": 110,
+                    "style": "Field"
+                  },
+                  {
+                    "name": "Week 1",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 2",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 3",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 4",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 5",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 6",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 7",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 8",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 9",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 10",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 11",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 12",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 13",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 14",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 15",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 16",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 17",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 18",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 19",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 20",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 21",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 22",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 23",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 24",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 25",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 26",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 27",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 28",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 29",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 30",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 31",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 32",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 33",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 34",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 35",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 36",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "background-accent",
+                    "border": "text-high-contrast",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": [
+                      {
+                        "name": "Current week",
+                        "at": [
+                          -3,
+                          -3
+                        ],
+                        "width": 21,
+                        "height": 23,
+                        "radius": 6,
+                        "border": "text-high-contrast",
+                        "edge": "all"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Week 37",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 38",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 39",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 40",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 41",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 42",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 43",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 44",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 45",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 46",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "border-subtle",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 47",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "border-subtle",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 48",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "border-subtle",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 49",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "border-subtle",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 50",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "border-subtle",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 51",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "border-subtle",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 52",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "border-subtle",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Week 53",
+                    "width": "fill",
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "border-subtle",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "name": "Months",
+                "pad": [
+                  4,
+                  0
+                ],
+                "width": "fill",
+                "row": true,
+                "gap": 4,
+                "children": [
+                  {
+                    "name": "Offset",
+                    "width": 110,
+                    "height": 1
+                  },
+                  {
+                    "name": "Jan",
+                    "text": "Jan",
+                    "width": "fill",
+                    "line": 1.75,
+                    "style": "Field",
+                    "size": 14,
+                    "color": "text-main"
+                  },
+                  {
+                    "name": "Feb",
+                    "text": "Feb",
+                    "width": "fill",
+                    "line": 1.75,
+                    "style": "Field",
+                    "size": 14,
+                    "color": "text-main"
+                  },
+                  {
+                    "name": "Mar",
+                    "text": "Mar",
+                    "width": "fill",
+                    "line": 1.75,
+                    "style": "Field",
+                    "size": 14,
+                    "color": "text-main"
+                  },
+                  {
+                    "name": "Apr",
+                    "text": "Apr",
+                    "width": "fill",
+                    "line": 1.75,
+                    "style": "Field",
+                    "size": 14,
+                    "color": "text-main"
+                  },
+                  {
+                    "name": "May",
+                    "text": "May",
+                    "width": "fill",
+                    "line": 1.75,
+                    "style": "Field",
+                    "size": 14,
+                    "color": "text-main"
+                  },
+                  {
+                    "name": "Jun",
+                    "text": "Jun",
+                    "width": "fill",
+                    "line": 1.75,
+                    "style": "Field",
+                    "size": 14,
+                    "color": "text-main"
+                  },
+                  {
+                    "name": "Jul",
+                    "text": "Jul",
+                    "width": "fill",
+                    "line": 1.75,
+                    "style": "Field",
+                    "size": 14,
+                    "color": "text-main"
+                  },
+                  {
+                    "name": "Aug",
+                    "text": "Aug",
+                    "width": "fill",
+                    "line": 1.75,
+                    "style": "Field",
+                    "size": 14,
+                    "color": "text-main"
+                  },
+                  {
+                    "name": "Sep",
+                    "text": "Sep",
+                    "width": "fill",
+                    "line": 1.75,
+                    "style": "Field",
+                    "size": 14,
+                    "color": "text-main"
+                  },
+                  {
+                    "name": "Oct",
+                    "text": "Oct",
+                    "width": "fill",
+                    "line": 1.75,
+                    "style": "Field",
+                    "size": 14,
+                    "color": "text-main"
+                  },
+                  {
+                    "name": "Nov",
+                    "text": "Nov",
+                    "width": "fill",
+                    "line": 1.75,
+                    "style": "Field",
+                    "size": 14,
+                    "color": "text-main"
+                  },
+                  {
+                    "name": "Dec",
+                    "text": "Dec",
+                    "width": "fill",
+                    "line": 1.75,
+                    "style": "Field",
+                    "size": 14,
+                    "color": "text-main"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Legend",
+            "row": true,
+            "gap": 32,
+            "children": [
+              {
+                "name": "Playing",
+                "row": true,
+                "gap": 8,
+                "children": [
+                  {
+                    "name": "Example",
+                    "width": 15,
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "background-accent",
+                    "border": "text-high-contrast",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Caption",
+                    "text": "Playing",
+                    "style": "Field",
+                    "size": 15,
+                    "color": "text-main"
+                  }
+                ]
+              },
+              {
+                "name": "Uploaded",
+                "row": true,
+                "gap": 8,
+                "children": [
+                  {
+                    "name": "Example",
+                    "width": 15,
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-main",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": []
+                  },
+                  {
+                    "name": "Caption",
+                    "text": "Uploaded",
+                    "style": "Field",
+                    "size": 15,
+                    "color": "text-main"
+                  }
+                ]
+              },
+              {
+                "name": "Special service",
+                "row": true,
+                "gap": 8,
+                "children": [
+                  {
+                    "name": "Example",
+                    "width": 15,
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "text-high-contrast",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": [
+                      {
+                        "name": "Dot",
+                        "width": 5,
+                        "height": 5,
+                        "radius": 3,
+                        "bg": "background-main"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Caption",
+                    "text": "Special service",
+                    "style": "Field",
+                    "size": 15,
+                    "color": "text-main"
+                  }
+                ]
+              },
+              {
+                "name": "Week shown above",
+                "row": true,
+                "gap": 8,
+                "children": [
+                  {
+                    "name": "Example",
+                    "width": 15,
+                    "height": 17,
+                    "radius": 3,
+                    "bg": "border-subtle",
+                    "align": "CENTER",
+                    "justify": "CENTER",
+                    "children": [
+                      {
+                        "name": "Current week",
+                        "at": [
+                          -3,
+                          -3
+                        ],
+                        "width": 21,
+                        "height": 23,
+                        "radius": 6,
+                        "border": "text-high-contrast",
+                        "edge": "all"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Caption",
+                    "text": "Week shown above",
+                    "style": "Field",
+                    "size": 15,
+                    "color": "text-main"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source": "src/components/WeekGrid.astro"
+    },
+    {
+      "name": "WeekPanel",
+      "variants": {
+        "State=Selected": {
+          "name": "WeekPanel",
+          "width": 558,
+          "bg": "background-main",
+          "border": "border-subtle",
+          "edge": "all",
+          "radius": 12,
+          "pad": 24,
+          "gap": 24,
+          "children": [
+            {
+              "name": "PanelHeader",
+              "width": "fill",
+              "gap": 12,
+              "children": [
+                {
+                  "name": "Kicker",
+                  "instance": "Tag",
+                  "props": {
+                    "Label": "week of"
+                  }
+                },
+                {
+                  "name": "WeekTitle",
+                  "text": "AUG 30, 2026",
+                  "style": "Heading",
+                  "size": 22,
+                  "weight": 800,
+                  "line": 0.95,
+                  "color": "text-high-contrast"
+                },
+                {
+                  "name": "WeekNavigation",
+                  "row": true,
+                  "gap": 12,
+                  "children": [
+                    {
+                      "name": "PreviousWeek",
+                      "instance": "Button",
+                      "props": {
+                        "Type": "outline",
+                        "Shape": "circle",
+                        "Show icon": false,
+                        "Show arrow": true,
+                        "Arrow": "←"
+                      }
+                    },
+                    {
+                      "name": "NextWeek",
+                      "instance": "Button",
+                      "props": {
+                        "Type": "outline",
+                        "Shape": "circle",
+                        "Show icon": false,
+                        "Show arrow": true,
+                        "Arrow": "→"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "ServiceList",
+              "width": "fill",
+              "children": [
+                {
+                  "name": "Sunday",
+                  "row": true,
+                  "gap": 16,
+                  "pad": [
+                    16,
+                    0
+                  ],
+                  "width": "fill",
+                  "border": "border-subtle",
+                  "edge": "top",
+                  "align": "CENTER",
+                  "children": [
+                    {
+                      "name": "SundayDate",
+                      "width": 72,
+                      "height": 72,
+                      "radius": 4,
+                      "bg": "border-subtle",
+                      "align": "CENTER",
+                      "justify": "CENTER",
+                      "children": [
+                        {
+                          "name": "Weekday",
+                          "text": "SUN",
+                          "style": "Button",
+                          "size": 14,
+                          "weight": 700,
+                          "line": 1,
+                          "color": "text-high-contrast"
+                        },
+                        {
+                          "name": "Day",
+                          "text": "30",
+                          "style": "Heading",
+                          "size": 40,
+                          "weight": 800,
+                          "line": 1,
+                          "color": "text-high-contrast"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "SundayMessage",
+                      "width": "fill",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "name": "SundayLabel",
+                          "text": "Message",
+                          "italic": true,
+                          "size": 17,
+                          "line": 1.2,
+                          "color": "text-brand"
+                        },
+                        {
+                          "name": "SundayTitle",
+                          "text": "Content in All Things",
+                          "style": "Heading",
+                          "size": 22,
+                          "weight": 600,
+                          "line": 1.2,
+                          "color": "text-high-contrast"
+                        },
+                        {
+                          "name": "SundayMeta",
+                          "text": "Pastor Rashida Powe",
+                          "style": "Field",
+                          "size": 15,
+                          "line": 1.2,
+                          "color": "text-main"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "Wednesday",
+                  "row": true,
+                  "gap": 16,
+                  "pad": [
+                    16,
+                    0
+                  ],
+                  "width": "fill",
+                  "border": "border-subtle",
+                  "edge": "top",
+                  "align": "CENTER",
+                  "children": [
+                    {
+                      "name": "WednesdayDate",
+                      "width": 72,
+                      "height": 72,
+                      "radius": 4,
+                      "bg": "background-accent",
+                      "align": "CENTER",
+                      "justify": "CENTER",
+                      "children": [
+                        {
+                          "name": "Weekday",
+                          "text": "WED",
+                          "style": "Button",
+                          "size": 14,
+                          "weight": 700,
+                          "line": 1,
+                          "color": "text-on-accent"
+                        },
+                        {
+                          "name": "Day",
+                          "text": "2",
+                          "style": "Heading",
+                          "size": 40,
+                          "weight": 800,
+                          "line": 1,
+                          "color": "text-on-accent"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "WednesdayMessage",
+                      "width": "fill",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "name": "WednesdayLabel",
+                          "text": "Wednesday night",
+                          "italic": true,
+                          "size": 17,
+                          "line": 1.2,
+                          "color": "text-brand"
+                        },
+                        {
+                          "name": "WednesdayTitle",
+                          "text": "Valuable Wednesday Night",
+                          "style": "Heading",
+                          "size": 22,
+                          "weight": 600,
+                          "line": 1.2,
+                          "color": "text-high-contrast"
+                        },
+                        {
+                          "name": "WednesdayMeta",
+                          "text": "Playing · Pastor Deborah Powe",
+                          "style": "Field",
+                          "size": 15,
+                          "line": 1.2,
+                          "color": "text-main"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "State=Empty": {
+          "name": "WeekPanel",
+          "width": 558,
+          "bg": "background-main",
+          "border": "border-subtle",
+          "edge": "all",
+          "radius": 12,
+          "pad": 24,
+          "gap": 24,
+          "children": [
+            {
+              "name": "PanelHeader",
+              "width": "fill",
+              "gap": 12,
+              "children": [
+                {
+                  "name": "Kicker",
+                  "instance": "Tag",
+                  "props": {
+                    "Label": "week of"
+                  }
+                },
+                {
+                  "name": "WeekTitle",
+                  "text": "DEC 27, 2026",
+                  "style": "Heading",
+                  "size": 22,
+                  "weight": 800,
+                  "line": 0.95,
+                  "color": "text-high-contrast"
+                },
+                {
+                  "name": "WeekNavigation",
+                  "row": true,
+                  "gap": 12,
+                  "children": [
+                    {
+                      "name": "PreviousWeek",
+                      "instance": "Button",
+                      "props": {
+                        "Type": "outline",
+                        "Shape": "circle",
+                        "Show icon": false,
+                        "Show arrow": true,
+                        "Arrow": "←"
+                      }
+                    },
+                    {
+                      "name": "NextWeek",
+                      "instance": "Button",
+                      "props": {
+                        "Type": "outline",
+                        "Shape": "circle",
+                        "Show icon": false,
+                        "Show arrow": true,
+                        "Arrow": "→"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "EmptyMessage",
+              "text": "No services streamed this week.",
+              "style": "Field",
+              "size": 15,
+              "line": 1.75,
+              "color": "text-main"
+            }
+          ]
+        }
+      },
+      "source": "src/components/WeekPanel.astro"
+    }
+  ],
+  [
+    {
+      "name": "SermonPlayer",
+      "variants": {
+        "State=Paused": {
+          "name": "SermonPlayer",
+          "width": 558,
+          "height": 314,
+          "dark": true,
+          "bg": "clr-neutral-1000",
+          "justify": "MAX",
+          "image": "https://i.ytimg.com/vi_webp/s_ns8jEYAzk/maxresdefault.webp",
+          "children": [
+            {
+              "name": "PlayerControls",
+              "width": "fill",
+              "pad": [
+                16,
+                24
+              ],
+              "gap": 20,
+              "gradient": true,
+              "children": [
+                {
+                  "name": "Timeline",
+                  "width": "fill",
+                  "height": 4,
+                  "bg": "border-subtle",
+                  "radius": 2
+                },
+                {
+                  "name": "ControlBar",
+                  "width": "fill",
+                  "row": true,
+                  "align": "CENTER",
+                  "justify": "SPACE_BETWEEN",
+                  "children": [
+                    {
+                      "name": "PlaybackControls",
+                      "row": true,
+                      "align": "CENTER",
+                      "gap": 20,
+                      "children": [
+                        {
+                          "name": "Play",
+                          "svg": "videojs:playIcon",
+                          "width": 18,
+                          "color": "text-on-media"
+                        },
+                        {
+                          "name": "Back",
+                          "svg": "videojs:seekIcon",
+                          "width": 18,
+                          "color": "text-on-media"
+                        },
+                        {
+                          "name": "Forward",
+                          "svg": "videojs:seekIcon",
+                          "width": 18,
+                          "color": "text-on-media"
+                        },
+                        {
+                          "name": "Audio",
+                          "svg": "videojs:volumeHighIcon",
+                          "width": 18,
+                          "color": "text-on-media"
+                        },
+                        {
+                          "name": "Time",
+                          "text": "0:00 / 0:00",
+                          "style": "Body",
+                          "size": 14,
+                          "color": "text-on-media"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "DisplayControls",
+                      "row": true,
+                      "align": "CENTER",
+                      "gap": 20,
+                      "children": [
+                        {
+                          "name": "Rate",
+                          "text": "1×",
+                          "style": "Button",
+                          "size": 12,
+                          "color": "text-on-media"
+                        },
+                        {
+                          "name": "Next",
+                          "svg": "<svg viewBox=\"0 0 18 18\" width=\"18\" height=\"18\" fill=\"currentColor\"><path d=\"M3 4.04c0-1.13 1.25-1.8 2.2-1.2l7.4 4.96a1.44 1.44 0 0 1 0 2.4l-7.4 4.96c-.95.6-2.2-.07-2.2-1.2zM14 3a1 1 0 0 1 2 0v12a1 1 0 0 1-2 0z\"/></svg>",
+                          "width": 18,
+                          "color": "text-on-media"
+                        },
+                        {
+                          "name": "Theater",
+                          "svg": "<svg viewBox=\"0 0 18 18\" width=\"18\" height=\"18\" fill=\"currentColor\"><path d=\"M3 4h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2m0 1.75a.25.25 0 0 0-.25.25v6c0 .14.11.25.25.25h12a.25.25 0 0 0 .25-.25V6a.25.25 0 0 0-.25-.25z\"/></svg>",
+                          "width": 18,
+                          "color": "text-on-media"
+                        },
+                        {
+                          "name": "Fullscreen",
+                          "svg": "videojs:fullscreenEnterIcon",
+                          "width": 18,
+                          "color": "text-on-media"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "State=Live": {
+          "name": "SermonPlayer",
+          "width": 558,
+          "height": 314,
+          "dark": true,
+          "bg": "clr-neutral-1000",
+          "justify": "MAX",
+          "image": "src/assets/images/media-strip.png",
+          "children": [
+            {
+              "name": "PlayerControls",
+              "width": "fill",
+              "pad": [
+                16,
+                24
+              ],
+              "gap": 20,
+              "gradient": true,
+              "children": [
+                {
+                  "name": "ControlBar",
+                  "width": "fill",
+                  "row": true,
+                  "align": "CENTER",
+                  "justify": "SPACE_BETWEEN",
+                  "children": [
+                    {
+                      "name": "PlaybackControls",
+                      "row": true,
+                      "align": "CENTER",
+                      "gap": 20,
+                      "children": [
+                        {
+                          "name": "Pause",
+                          "svg": "videojs:pauseIcon",
+                          "width": 18,
+                          "color": "text-on-media"
+                        },
+                        {
+                          "name": "Audio",
+                          "svg": "videojs:volumeHighIcon",
+                          "width": 18,
+                          "color": "text-on-media"
+                        },
+                        {
+                          "name": "Time",
+                          "text": "LIVE",
+                          "style": "Body",
+                          "size": 14,
+                          "color": "text-on-media"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "DisplayControls",
+                      "row": true,
+                      "align": "CENTER",
+                      "gap": 20,
+                      "children": [
+                        {
+                          "name": "Fullscreen",
+                          "svg": "videojs:fullscreenEnterIcon",
+                          "width": 18,
+                          "color": "text-on-media"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "source": "src/components/SermonPlayer.astro"
+    },
+    {
+      "name": "SermonArchive",
+      "root": {
+        "name": "SermonArchive",
+        "width": 1310,
+        "pad": [
+          54,
+          64
+        ],
+        "dark": true,
+        "bg": "background-dark",
+        "gap": 24,
+        "children": [
+          {
+            "name": "ArchiveHeader",
+            "row": true,
+            "align": "CENTER",
+            "justify": "SPACE_BETWEEN",
+            "width": "fill",
+            "children": [
+              {
+                "name": "ArchiveStatement",
+                "row": true,
+                "align": "CENTER",
+                "gap": 8,
+                "children": [
+                  {
+                    "name": "ArchiveTag",
+                    "instance": "Tag",
+                    "props": {
+                      "Label": "week by week"
+                    }
+                  },
+                  {
+                    "name": "ArchiveTitle",
+                    "text": "Every Sunday and Wednesday, in order.",
+                    "style": "Heading",
+                    "size": 40,
+                    "weight": 600,
+                    "line": 1.2,
+                    "color": "text-main",
+                    "accents": [
+                      "in order."
+                    ],
+                    "accentColor": "text-high-contrast"
+                  }
+                ]
+              },
+              {
+                "name": "Year2026",
+                "instance": "Button",
+                "props": {
+                  "Label": "2026",
+                  "Type": "default"
+                }
+              }
+            ]
+          },
+          {
+            "name": "ArchiveMeta",
+            "text": "2026 · 3 uploads · 2 messages · 1 Wednesday nights · 0 special services",
+            "style": "Field",
+            "size": 15,
+            "color": "text-main"
+          },
+          {
+            "name": "WeekGrid",
+            "instance": "WeekGrid",
+            "width": 1182,
+            "archive": true
+          },
+          {
+            "name": "SeptemberHeading",
+            "text": "September",
+            "style": "Heading",
+            "size": 22,
+            "weight": 600,
+            "color": "text-high-contrast"
+          },
+          {
+            "name": "SeptemberSermons",
+            "width": "fill",
+            "children": [
+              {
+                "name": "Delightful Sunday",
+                "instance": "ListCItem",
+                "width": "fill",
+                "props": {
+                  "Date": "Sun, Sep 6",
+                  "Label": "Message",
+                  "Title": "Delightful Sunday",
+                  "Speaker": "",
+                  "State": "Default"
+                }
+              },
+              {
+                "name": "Valuable Wednesday Night",
+                "instance": "ListCItem",
+                "width": "fill",
+                "props": {
+                  "Date": "Wed, Sep 2",
+                  "Label": "Wednesday night",
+                  "Title": "Valuable Wednesday Night",
+                  "Speaker": "Pastor Deborah Powe",
+                  "State": "Default"
+                }
+              }
+            ]
+          },
+          {
+            "name": "AugustHeading",
+            "text": "August",
+            "style": "Heading",
+            "size": 22,
+            "weight": 600,
+            "color": "text-high-contrast"
+          },
+          {
+            "name": "AugustSermons",
+            "width": "fill",
+            "children": [
+              {
+                "name": "Content in All Things",
+                "instance": "ListCItem",
+                "width": "fill",
+                "props": {
+                  "Date": "Sun, Aug 30",
+                  "Label": "Message",
+                  "Title": "Content in All Things",
+                  "Speaker": "Pastor Rashida Powe",
+                  "State": "Current"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source": "src/components/SermonArchive.astro"
+    }
+  ]
+]

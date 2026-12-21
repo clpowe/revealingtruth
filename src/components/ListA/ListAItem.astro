@@ -24,11 +24,13 @@ const { index, title, href, metadata } = Astro.props;
       <h4 class="title font-display">{title}</h4>
     </div>
 
-    <div class="meta">
-      <p>{metadata?.time}</p>
-      <p>{metadata?.location}</p>
-      <p>{metadata?.phone}</p>
-    </div>
+    {metadata && (
+      <div class="meta">
+        {metadata.time && <p>{metadata.time}</p>}
+        {metadata.location && <p>{metadata.location}</p>}
+        {metadata.phone && <p>{metadata.phone}</p>}
+      </div>
+    )}
   </a>
 </li>
 
@@ -68,12 +70,17 @@ const { index, title, href, metadata } = Astro.props;
   }
 
   .meta {
-    grid-column: 2;
     display: grid;
     font-family: var(--ff-ui);
     font-size: var(--font-size-sm);
     line-height: 1.8;
     color: var(--text-main);
-    text-align: end;
+    text-align: start;
+  }
+
+  @media (width > 720px) {
+    .meta {
+      text-align: end;
+    }
   }
 </style>

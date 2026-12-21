@@ -323,8 +323,41 @@ const menuId = `site-menu`;
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .site-menu {
+      translate: 0 0;
+      opacity: 0;
+      transition:
+        opacity var(--duration-fast) var(--ease-out),
+        display var(--duration-fast) allow-discrete,
+        overlay var(--duration-fast) allow-discrete;
+    }
+
+    .site-menu:popover-open {
+      opacity: 1;
+      transition-duration: var(--duration-fast);
+    }
+
+    @starting-style {
+      .site-menu:popover-open {
+        opacity: 0;
+        translate: 0 0;
+      }
+    }
+
+    .site-menu::backdrop,
+    .site-menu:popover-open::backdrop {
+      transition-duration: var(--duration-fast);
+    }
+
     .site-menu:popover-open .site-menu__item {
+      transition: opacity var(--duration-fast) var(--ease-out);
       transition-delay: 0s;
+    }
+
+    @starting-style {
+      .site-menu:popover-open .site-menu__item {
+        translate: 0 0;
+      }
     }
   }
 

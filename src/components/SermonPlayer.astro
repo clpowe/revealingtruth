@@ -620,6 +620,12 @@ const watchURL = `https://www.youtube.com/watch?v=${id}`;
     scale: 1;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .sermon-player__thumb {
+      transition: none;
+    }
+  }
+
   /* Can't play: covers the frame ---------------------------------------- */
   .sermon-player__error {
     position: absolute;

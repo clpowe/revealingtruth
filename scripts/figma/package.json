@@ -1,0 +1,16 @@
+{
+  "name": "rtm-figma",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.ts",
+    "check": "tsc --noEmit && node build.ts --check && node --test test.ts"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.143.0",
+    "@types/node": "^24.19.5",
+    "esbuild": "^0.28.2",
+    "postcss": "^8.5.35",
+    "typescript": "^7.1.2"
+  }
+}

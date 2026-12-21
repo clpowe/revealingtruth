@@ -60,6 +60,12 @@ const props = Astro.props;
     scale: 1;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .checkbox__input::before {
+      transition: none;
+    }
+  }
+
   .checkbox:hover .checkbox__input {
     border-color: var(--text-high-contrast);
   }
