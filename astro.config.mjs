@@ -1,4 +1,7 @@
 // @ts-check
+import react from "@astrojs/react";
+import emdash from "emdash/astro";
+import { d1, r2 } from "@emdash-cms/cloudflare";
 import { defineConfig, fontProviders } from "astro/config";
 import cloudflare from "@astrojs/cloudflare";
 
@@ -44,8 +47,18 @@ export default defineConfig({
   ],
 
   integrations: [
+    react(),
+    emdash({
+      database: d1({ binding: "PRAYER_DB", session: "auto", coalesce: true }),
+      storage: r2({ binding: "MEDIA" }),
+      migrations: { runtime: "auto" },
+      toolbar: "client",
+    }),
     sitemap({
-      filter: (page) => !page.includes("/components") && !page.includes("/prayer/thank-you"),
+      filter: (page) =>
+        !page.includes("/components") &&
+        !page.includes("/prayer/thank-you") &&
+        !page.includes("/_emdash"),
     }),
   ],
 
@@ -54,4 +67,3 @@ export default defineConfig({
     actionBodySizeLimit: 16 * 1024,
   },
 });
-

@@ -5,6 +5,7 @@ export const prerender = true;
 const getRobotsTxt = (sitemapURL: URL) => `User-agent: *
 Allow: /
 Disallow: /components
+Disallow: /_emdash/
 
 Sitemap: ${sitemapURL.href}
 `;
