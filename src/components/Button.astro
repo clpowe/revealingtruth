@@ -93,4 +93,17 @@ const Element = href ? "a" : "button";
   .button:active {
     scale: 0.97;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .button {
+      transition:
+        color var(--duration-fast) var(--ease-out),
+        background-color var(--duration-fast) var(--ease-out),
+        border-color var(--duration-fast) var(--ease-out);
+    }
+
+    .button:active {
+      scale: none;
+    }
+  }
 </style>

@@ -1,0 +1,396 @@
+{
+  "shadow": [
+    [
+      4,
+      12,
+      0,
+      0.06
+    ],
+    [
+      32,
+      64,
+      -24,
+      0.35
+    ]
+  ],
+  "properties": {
+    "Button": {
+      "Label": "TEXT",
+      "Icon": "INSTANCE_SWAP"
+    },
+    "Field": {
+      "Placeholder": "TEXT"
+    },
+    "Checkbox": {
+      "Label": "TEXT",
+      "Show label": "BOOLEAN"
+    },
+    "Tag": {
+      "Label": "TEXT"
+    }
+  },
+  "inventory": [
+    {
+      "source": "src/components/Button.astro",
+      "slots": true,
+      "dependencies": []
+    },
+    {
+      "source": "src/components/CampusGallery.astro",
+      "slots": true,
+      "dependencies": [
+        "Button",
+        "Media",
+        "Tag"
+      ]
+    },
+    {
+      "source": "src/components/CampusHero.astro",
+      "slots": false,
+      "dependencies": [
+        "Tag"
+      ]
+    },
+    {
+      "source": "src/components/CampusLeadership.astro",
+      "slots": false,
+      "dependencies": [
+        "Media",
+        "Milestone",
+        "Tag"
+      ]
+    },
+    {
+      "source": "src/components/CampusVisit.astro",
+      "slots": false,
+      "dependencies": [
+        "Button",
+        "Tag"
+      ]
+    },
+    {
+      "source": "src/components/Checkbox.astro",
+      "slots": true,
+      "dependencies": []
+    },
+    {
+      "source": "src/components/Citation.astro",
+      "slots": true,
+      "dependencies": []
+    },
+    {
+      "source": "src/components/ConnectForm.astro",
+      "slots": false,
+      "dependencies": [
+        "Tag",
+        "Button",
+        "Field"
+      ]
+    },
+    {
+      "source": "src/components/ConnectWidget.astro",
+      "slots": false,
+      "dependencies": [
+        "ConnectForm",
+        "MenuToggle"
+      ]
+    },
+    {
+      "source": "src/components/Field.astro",
+      "slots": false,
+      "dependencies": []
+    },
+    {
+      "source": "src/components/Hero.astro",
+      "slots": true,
+      "dependencies": []
+    },
+    {
+      "source": "src/components/Icon.astro",
+      "slots": false,
+      "dependencies": []
+    },
+    {
+      "source": "src/components/Ledger.astro",
+      "slots": false,
+      "dependencies": []
+    },
+    {
+      "source": "src/components/ListA/ListA.astro",
+      "slots": false,
+      "dependencies": []
+    },
+    {
+      "source": "src/components/ListA/ListAItem.astro",
+      "slots": false,
+      "dependencies": []
+    },
+    {
+      "source": "src/components/ListB/ListB.astro",
+      "slots": true,
+      "dependencies": []
+    },
+    {
+      "source": "src/components/ListB/ListBItem.astro",
+      "slots": true,
+      "dependencies": []
+    },
+    {
+      "source": "src/components/ListC/ListC.astro",
+      "slots": false,
+      "dependencies": []
+    },
+    {
+      "source": "src/components/ListC/ListCItem.astro",
+      "slots": false,
+      "dependencies": []
+    },
+    {
+      "source": "src/components/Media.astro",
+      "slots": false,
+      "dependencies": []
+    },
+    {
+      "source": "src/components/MediaStrip.astro",
+      "slots": false,
+      "dependencies": [
+        "Media"
+      ]
+    },
+    {
+      "source": "src/components/MenuToggle.astro",
+      "slots": false,
+      "dependencies": []
+    },
+    {
+      "source": "src/components/Milestone.astro",
+      "slots": true,
+      "dependencies": []
+    },
+    {
+      "source": "src/components/SEO.astro",
+      "slots": false,
+      "dependencies": []
+    },
+    {
+      "source": "src/components/SermonArchive.astro",
+      "slots": false,
+      "dependencies": [
+        "Tag",
+        "Statement",
+        "Button",
+        "ListC"
+      ]
+    },
+    {
+      "source": "src/components/SermonPlayer.astro",
+      "slots": false,
+      "dependencies": [
+        "Button"
+      ]
+    },
+    {
+      "source": "src/components/SiteFooter.astro",
+      "slots": false,
+      "dependencies": []
+    },
+    {
+      "source": "src/components/SiteHeader.astro",
+      "slots": false,
+      "dependencies": [
+        "Button",
+        "MenuToggle"
+      ]
+    },
+    {
+      "source": "src/components/SocialFollow.astro",
+      "slots": false,
+      "dependencies": [
+        "Icon"
+      ]
+    },
+    {
+      "source": "src/components/Statement.astro",
+      "slots": true,
+      "dependencies": []
+    },
+    {
+      "source": "src/components/Tag.astro",
+      "slots": true,
+      "dependencies": []
+    },
+    {
+      "source": "src/components/Testimony.astro",
+      "slots": true,
+      "dependencies": []
+    },
+    {
+      "source": "src/components/WeekGrid.astro",
+      "slots": false,
+      "dependencies": []
+    },
+    {
+      "source": "src/components/WeekPanel.astro",
+      "slots": false,
+      "dependencies": [
+        "Tag",
+        "Button"
+      ]
+    },
+    {
+      "source": "src/components/posthog.astro",
+      "slots": false,
+      "dependencies": []
+    }
+  ],
+  "icons": {
+    "youtube": "<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>YouTube</title><path d=\"M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z\"/></svg>",
+    "instagram": "<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>Instagram</title><path d=\"M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077\"/></svg>",
+    "facebook": "<svg role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>Facebook</title><path d=\"M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z\"/></svg>"
+  },
+  "button": {
+    "display": "inline-flex",
+    "align-items": "center",
+    "justify-content": "center",
+    "gap": "0.5em",
+    "padding": "0.85em 2em",
+    "font-family": "var(--ff-ui)",
+    "font-size": "var(--font-size-sm)",
+    "font-weight": "var(--fw-bold)",
+    "line-height": "1.2",
+    "text-decoration": "none",
+    "color": "var(--button-color, var(--background-main))",
+    "background-color": "var(--button-background, var(--text-high-contrast))",
+    "border": "var(--border-width-2) solid var(--button-border, transparent)",
+    "border-radius": "var(--border-radius-pill)",
+    "transition": "color var(--duration-fast) var(--ease-out),\n        background-color var(--duration-fast) var(--ease-out),\n        border-color var(--duration-fast) var(--ease-out)"
+  },
+  "field": {
+    "display": "block",
+    "inline-size": "100%",
+    "padding": "0.85em 1.5em",
+    "font-family": "var(--ff-ui)",
+    "font-size": "var(--font-size-sm)",
+    "line-height": "var(--lh-heading)",
+    "color": "var(--text-high-contrast)",
+    "background-color": "var(--background-main)",
+    "border": "var(--border-width-hairline) solid var(--border-subtle)",
+    "border-radius": "var(--border-radius-pill)",
+    "outline": "var(--border-width-2) solid transparent",
+    "outline-offset": "3px",
+    "transition": "border-color var(--duration-fast) var(--ease-out),\n      outline-color var(--duration-fast) var(--ease-out)"
+  },
+  "checkbox": {
+    "display": "inline-flex",
+    "align-items": "center",
+    "gap": "var(--size-300)",
+    "font-family": "var(--ff-ui)",
+    "font-size": "var(--font-size-sm)",
+    "line-height": "var(--lh-heading)",
+    "color": "var(--text-main)",
+    "cursor": "pointer"
+  },
+  "tag": {
+    "display": "inline-flex",
+    "align-items": "center",
+    "padding": "0.05em 0.55em",
+    "font-family": "var(--ff-accent)",
+    "font-size": "22px",
+    "font-style": "italic",
+    "font-weight": "var(--fw-regular)",
+    "line-height": "1.2",
+    "white-space": "nowrap",
+    "color": "var(--tag-color, var(--background-main))",
+    "background-color": "var(--tag-background, var(--text-high-contrast))",
+    "border-radius": "var(--border-radius-pill)"
+  },
+  "title": {
+    "font-family": "var(--ff-heading)",
+    "font-size": "var(--font-size-heading-sm)",
+    "font-weight": "var(--fw-semi-bold)",
+    "line-height": "var(--lh-heading)",
+    "color": "var(--text-high-contrast)"
+  },
+  "outline": {
+    "--button-color": "var(--text-high-contrast)",
+    "--button-background": "transparent",
+    "--button-border": "currentColor"
+  },
+  "accent": {
+    "--button-color": "var(--text-on-accent)",
+    "--button-background": "var(--background-accent)"
+  },
+  "circle": {
+    "inline-size": "2.5rem",
+    "block-size": "2.5rem",
+    "padding": "0",
+    "border-width": "var(--border-width-hairline)",
+    "font-size": "var(--font-size-regular)"
+  },
+  "box": {
+    "appearance": "none",
+    "display": "grid",
+    "place-items": "center",
+    "flex-shrink": "0",
+    "inline-size": "1.25rem",
+    "block-size": "1.25rem",
+    "background-color": "var(--background-main)",
+    "border": "var(--border-width-hairline) solid var(--text-main)",
+    "border-radius": "var(--border-radius-1)",
+    "cursor": "pointer",
+    "transition": "background-color var(--duration-fast) var(--ease-out),\n      border-color var(--duration-fast) var(--ease-out)"
+  },
+  "tick": "polygon(14% 44%, 0 58%, 40% 100%, 100% 22%, 86% 8%, 40% 72%)",
+  "area": {
+    "min-block-size": "7rem",
+    "padding-block": "1.1em",
+    "border-radius": "var(--border-radius-3)",
+    "resize": "vertical"
+  },
+  "form": {
+    "display": "grid",
+    "gap": "var(--size-300)"
+  },
+  "labels": [
+    "Name",
+    "Email",
+    "Phone (optional)",
+    "How can we help?"
+  ],
+  "families": {
+    "Button": {
+      "Type": [
+        "default",
+        "accent",
+        "outline"
+      ],
+      "Shape": [
+        "pill",
+        "circle"
+      ]
+    },
+    "Field": {
+      "Multiline": [
+        "False",
+        "True"
+      ],
+      "State": [
+        "Default",
+        "Hover",
+        "Focus"
+      ]
+    },
+    "Checkbox": {
+      "Checked": [
+        "False",
+        "True"
+      ]
+    },
+    "ConnectForm": {
+      "Sent": [
+        "False",
+        "True"
+      ]
+    }
+  }
+}

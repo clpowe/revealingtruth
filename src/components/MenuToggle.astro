@@ -143,4 +143,12 @@ const {
       rotate: 0deg;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-toggle__bars,
+    .menu-toggle__bars::before,
+    .menu-toggle__bars::after {
+      transition: none;
+    }
+  }
 </style>

@@ -246,6 +246,16 @@ const legend: { state: WeekGridState | "current"; name: string }[] = [
     scale: 1.2;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    a.week-grid__cell {
+      transition: none;
+    }
+
+    a.week-grid__cell:hover {
+      scale: none;
+    }
+  }
+
   a.week-grid__cell:focus-visible {
     outline: var(--border-width-2) solid var(--focus-ring);
     outline-offset: 2px;
