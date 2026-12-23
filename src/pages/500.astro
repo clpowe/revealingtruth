@@ -1,0 +1,33 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+
+// This page never reads the CMS, so it can still render while the CMS is down
+Astro.response.status = 500;
+---
+
+<BaseLayout
+  title="Something went wrong"
+  description="We couldn’t load this page right now. Please try again in a few minutes."
+  position="static"
+  noindex
+>
+  <main class="section">
+    <div class="wrapper flow" data-width="narrow">
+      <h1 class="font-display text-high-contrast">
+        Something went <span class="font-accent text-brand">wrong</span>
+      </h1>
+      <p>
+        We couldn’t load this page right now. Please try again in a few minutes.
+      </p>
+      <div class="cluster">
+        <Button type="accent" href="/">
+          Back to home
+        </Button>
+        <Button type="outline" href="/live">
+          Watch live
+        </Button>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

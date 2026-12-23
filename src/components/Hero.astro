@@ -1,6 +1,8 @@
 ---
 import { Image } from "astro:assets";
-import type { ImageMetadata } from "astro";
+import type { EditProxy } from "emdash";
+import { Image as EmDashImage } from "emdash/ui";
+import { isEmDashImage, type AnyImage } from "../lib/emdash-media";
 
 interface VideoSource {
   src: string;
@@ -9,20 +11,25 @@ interface VideoSource {
 }
 
 interface Props {
-  image: ImageMetadata;
+  image: AnyImage;
   alt: string;
   video?: VideoSource[];
   /** "compact" gives interior pages a shorter opening band */
   size?: "compact";
+  editAttrs?: EditProxy;
 }
 
-const { image, alt, video, size } = Astro.props;
+const { image, alt, video, size, editAttrs } = Astro.props;
 ---
 
-<section class="hero media-overlay" data-theme="dark" data-size={size}>
+<section class="hero media-overlay" data-theme="dark" data-size={size} {...editAttrs}>
   {/* The image is the LCP element and the video's poster: priority makes it
       eager, high fetchpriority and responsive, which a poster attribute is not */}
-  <Image class="media" src={image} alt={alt} layout="full-width" priority />
+  {isEmDashImage(image) ? (
+    <EmDashImage class="media" image={image} alt={alt} priority />
+  ) : (
+    <Image class="media" src={image} alt={alt} layout="full-width" priority />
+  )}
   {video?.length ? (
     <video
       class="media"

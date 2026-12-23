@@ -846,19 +846,23 @@ const listAData: Item[] = [
         </p>
       </header>
       <div class="fig-content-b">
-        <CampusVisit
-          campus={tampaLocation.index}
-          title={tampaLocation.title}
-          name={`RTC ${tampaLocation.title}`}
-          map={tampa.map}
-          coordinates={tampa.coordinates}
-          addressLines={tampa.addressLines}
-          gatheringLabel={tampa.gatheringLabel}
-          time={tampa.time}
-          phone={tampaLocation.metadata.phone}
-          telephone={seo.telephone}
-          directionsHref={tampaDirections}
-        />
+        {
+          tampa.map && tampa.addressLines && tampa.gatheringLabel && (
+            <CampusVisit
+              campus={tampaLocation.index}
+              title={tampaLocation.title}
+              name={`RTC ${tampaLocation.title}`}
+              map={tampa.map}
+              coordinates={tampa.coordinates}
+              addressLines={tampa.addressLines}
+              gatheringLabel={tampa.gatheringLabel}
+              time={tampa.time}
+              phone={tampaLocation.metadata.phone}
+              telephone={seo.telephone}
+              directionsHref={tampaDirections}
+            />
+          )
+        }
       </div>
     </article>
   </section>

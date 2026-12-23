@@ -3,7 +3,6 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.14.0",
   "scripts": {
     "dev": "wrangler types && portless run astro dev",
     "build": "wrangler types && astro build",
@@ -11,7 +10,8 @@
     "deploy": "pnpm run build && wrangler deploy",
     "cf-typegen": "wrangler types",
     "astro": "astro",
-    "test": "vitest run"
+    "test": "vitest run",
+    "typecheck": "astro check"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.0",
@@ -37,8 +37,12 @@
     "portless": "0.18.1",
     "prettier": "^3.9.10",
     "prettier-plugin-astro": "^1.1.1",
-    "typescript": "^7.0.2",
+    "typescript": "^6.0.3",
     "vitest": "^5.1.0",
     "wrangler": "^4.151.1"
+  },
+  "packageManager": "pnpm@12.14.0",
+  "emdash": {
+    "seed": "seed/seed.json"
   }
 }

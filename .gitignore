@@ -172,3 +172,9 @@ dist
 
 # emdash
 .emdash/migrations.json
+
+# macOS
+.DS_Store
+
+# local uploads
+uploads/

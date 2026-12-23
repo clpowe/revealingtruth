@@ -3,7 +3,67 @@
 
 /// <reference types="emdash/locals" />
 
-import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock } from "emdash";
+import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock, ReferencePage } from "emdash";
+
+export interface Leader {
+  id: string;
+  slug: string | null;
+  status: string;
+  display_name: string;
+  role: string;
+  name_before: string;
+  name_accent: string;
+  name_after?: string;
+  bio: PortableTextBlock[];
+  photo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  photo_focus?: string;
+  milestones?: { "value": string; "note": string }[];
+  sort_order?: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Campuse {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  code: "tp" | "wc" | "sp";
+  sort_order?: number;
+  short_time: string;
+  time: string;
+  gathering_label?: string;
+  full_address: string;
+  address_line_1?: string;
+  address_line_2?: string;
+  phone: string;
+  rotates_weekly?: boolean;
+  lat?: number;
+  lng?: number;
+  map_zoom?: number;
+  hero_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  hero_focus?: string;
+  hero_scale?: number;
+  hero_gathering: string;
+  hero_address: string;
+  welcome_before: string;
+  welcome_accent: string;
+  welcome_after: string;
+  invitation: string;
+  note_title: string;
+  note: string;
+  gallery?: { "image": { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } }; "caption": string; "focus"?: string | null }[];
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
 
 export interface Page {
   id: string;
@@ -11,6 +71,10 @@ export interface Page {
   status: string;
   title: string;
   content?: PortableTextBlock[];
+  updated_label?: string;
+  hero_poster?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  hero_video_desktop?: { id: string; url?: string; src?: string; filename?: string; mimeType?: string; size?: number; provider?: string; meta?: Record<string, unknown> };
+  hero_video_mobile?: { id: string; url?: string; src?: string; filename?: string; mimeType?: string; size?: number; provider?: string; meta?: Record<string, unknown> };
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -35,9 +99,18 @@ export interface Post {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface CampuseReferences {
+  pastors: ReferencePage<Leader>;
+}
+
 declare module "emdash" {
   interface EmDashCollections {
+    leaders: Leader;
+    campuses: Campuse;
     pages: Page;
     posts: Post;
+  }
+  interface EmDashCollectionReferences {
+    campuses: CampuseReferences;
   }
 }

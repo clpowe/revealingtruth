@@ -1,20 +1,78 @@
 ---
 import type { ComponentProps } from "astro/types";
 import { Font } from "astro:assets";
+import { createPublicPageContext } from "emdash/page";
+import { EmDashBodyEnd, EmDashHead } from "emdash/ui/hooks";
 import "../styles/global.css";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SEO from "../components/SEO.astro";
 import ConnectWidget from "../components/ConnectWidget.astro";
 import PostHog from "../components/posthog.astro";
+import { seo } from "../config/seo";
+import { canonicalUrl } from "../lib/canonical-url";
 
-type Props = ComponentProps<typeof SEO> &
+type Props = Omit<ComponentProps<typeof SEO>, "emdashHead" | "panelImage"> &
   ComponentProps<typeof SiteHeader> & {
     /** The corner Connect widget; off where the page is the form itself */
     connect?: boolean;
+    /**
+     * The CMS entry this page rendered, with its database row id. Enables
+     * EmDash's head and body hooks, which share their metadata with SEO.astro.
+     */
+    entry?: {
+      collection: string;
+      slug: string | null;
+      data: {
+        id: string;
+        seo?: { title?: string | null; image?: string | null };
+      };
+    };
   };
 
-const { position, connect = true, ...seoProps } = Astro.props;
+const { position, connect = true, entry, ...seoProps } = Astro.props;
+const {
+  title,
+  description = seo.defaultDescription,
+  image = seo.defaultImage,
+  noindex = false,
+} = seoProps;
+
+// A set SEO panel title replaces the template title in <title>
+const pageTitle = entry?.data.seo?.title || title;
+const fullTitle =
+  pageTitle && pageTitle !== seo.siteName
+    ? `${pageTitle}${seo.titleSeparator}${seo.siteName}`
+    : seo.siteName;
+
+const seoArgs = {
+  ...seoProps,
+  title: pageTitle,
+  emdashHead: Boolean(entry),
+  panelImage: Boolean(entry?.data.seo?.image),
+};
+
+// Same absolute URLs SEO.astro computes, for the EmDash head hook
+const origin = Astro.site ?? Astro.url;
+const imageSrc = typeof image === "string" ? image : image.src;
+const pageContext = entry
+  ? createPublicPageContext({
+      Astro,
+      kind: "content",
+      pageType: "website",
+      title: fullTitle,
+      pageTitle: fullTitle,
+      description,
+      canonical: canonicalUrl(Astro.url.pathname, origin),
+      image: new URL(imageSrc, origin).href,
+      content: {
+        collection: entry.collection,
+        id: entry.data.id,
+        slug: entry.slug,
+      },
+      seo: { robots: noindex ? "noindex, nofollow" : null },
+    })
+  : null;
 ---
 
 <!doctype html>
@@ -22,7 +80,8 @@ const { position, connect = true, ...seoProps } = Astro.props;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <SEO {...seoProps} />
+    <SEO {...seoArgs} />
+    {pageContext && <EmDashHead page={pageContext} />}
     <Font cssVariable="--font-archivo" preload />
     <Font
       cssVariable="--font-instrument-serif"
@@ -38,5 +97,6 @@ const { position, connect = true, ...seoProps } = Astro.props;
     <slot />
     <SiteFooter />
     {connect && <ConnectWidget />}
+    {pageContext && <EmDashBodyEnd page={pageContext} />}
   </body>
 </html>

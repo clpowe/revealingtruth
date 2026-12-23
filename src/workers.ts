@@ -7,6 +7,7 @@ import {
   PluginBridge,
 } from "@emdash-cms/cloudflare/worker";
 import { syncSermons } from "./config/sermon-sync";
+import { hasEditorCookie, isPrivateCacheControl } from "./lib/edge-cache";
 
 export { EmDashRoom, EmDashRoomSite, PluginBridge };
 
@@ -29,7 +30,11 @@ export default class extends EmDashWorker {
 
     const url = new URL(request.url);
     const ttl = cachedPages[url.pathname.replace(/\/$/, "")];
-    if (request.method !== "GET" || !ttl || request.headers.has("cookie")) {
+    if (
+      request.method !== "GET" ||
+      !ttl ||
+      hasEditorCookie(request.headers.get("cookie"))
+    ) {
       return super.fetch(request);
     }
 
@@ -40,13 +45,19 @@ export default class extends EmDashWorker {
 
     const response = await super.fetch(request);
     // A cookie may mean the page was personal
-    if (response.status !== 200 || response.headers.has("Set-Cookie")) {
+    if (
+      response.status !== 200 ||
+      response.headers.has("Set-Cookie") ||
+      isPrivateCacheControl(response.headers.get("Cache-Control"))
+    ) {
       return response;
     }
 
     const fresh = new Response(response.body, response);
     // The edge keeps it; browsers check back each visit
     fresh.headers.set("Cache-Control", `public, max-age=0, s-maxage=${ttl}`);
+    // The adapter stamps no-store on pages without route-cache intent
+    fresh.headers.set("Cloudflare-CDN-Cache-Control", `public, max-age=${ttl}`);
     fresh.headers.set("X-Rendered-At", new Date().toISOString());
     this.ctx.waitUntil(edgeCache().put(key, fresh.clone()));
     return fresh;

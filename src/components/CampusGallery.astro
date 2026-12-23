@@ -1,5 +1,5 @@
 ---
-import type { ImageMetadata } from "astro";
+import type { AnyImage } from "../lib/emdash-media";
 import Button from "./Button.astro";
 import Media from "./Media.astro";
 import Tag from "./Tag.astro";
@@ -7,7 +7,7 @@ import Tag from "./Tag.astro";
 interface Props {
   tag?: string;
   tampa?: boolean;
-  photos: { image: ImageMetadata; caption: string; focus?: string }[];
+  photos: { image: AnyImage; caption: string; focus?: string }[];
 }
 
 const { tag, tampa, photos } = Astro.props;

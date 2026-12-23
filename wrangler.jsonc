@@ -30,11 +30,6 @@
       "id": "0c35895496a3421daf82962c5f58354c",
       "remote": true,
     },
-    {
-      "binding": "revealingtruth_session_staging",
-      "id": "04599742bec64fddb6b0770c7f68d616",
-      "remote": true,
-    },
   ],
   "r2_buckets": [
     {
@@ -63,7 +58,7 @@
       },
       {
         "binding": "SESSION",
-        "id": "<paste-staging-session-kv-id-from-step-3>",
+        "id": "04599742bec64fddb6b0770c7f68d616",
       },
     ],
     "d1_databases": [

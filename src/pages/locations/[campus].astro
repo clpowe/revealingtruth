@@ -1,8 +1,15 @@
 ---
-export const prerender = true;
+import {
+  decodeSlug,
+  getEmDashCollection,
+  getEmDashEntry,
+  getSiteSettingsWithCacheHint,
+} from "emdash";
 import CampusGallery from "../../components/CampusGallery.astro";
 import CampusHero from "../../components/CampusHero.astro";
-import CampusLeadership from "../../components/CampusLeadership.astro";
+import CampusLeadership, {
+  type LeadershipProfile,
+} from "../../components/CampusLeadership.astro";
 import CampusVisit from "../../components/CampusVisit.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Tag from "../../components/Tag.astro";
@@ -10,56 +17,184 @@ import Statement from "../../components/Statement.astro";
 import Button from "../../components/Button.astro";
 import Icon from "../../components/Icon.astro";
 import { campusPages } from "../../config/campus-pages";
-import { locations } from "../../config/locations";
 import { seo } from "../../config/seo";
+import { cmsFailure } from "../../lib/cms-failure";
 
-export function getStaticPaths() {
-  return locations.map((location) => ({
-    params: { campus: location.href.split("/").pop()! },
-    props: { location },
-  }));
+const slug = decodeSlug(Astro.params.campus);
+if (!slug) return Astro.rewrite("/404");
+
+const [
+  { entry, error, cacheHint },
+  { entries: allCampuses, error: listError, cacheHint: listCacheHint },
+  settings,
+] = await Promise.all([
+  getEmDashEntry("campuses", slug, { references: { pastors: true } }),
+  getEmDashCollection("campuses", { orderBy: { sort_order: "asc" } }),
+  // Site settings drive the noindex of EmDashHead, so a failed lookup is fatal
+  getSiteSettingsWithCacheHint().then(
+    (value) => ({ value }),
+    (settingsError: unknown) => ({ error: settingsError }),
+  ),
+]);
+
+if (error) cmsFailure(Astro.cache, "campus: entry query failed", error);
+if (listError)
+  cmsFailure(Astro.cache, "campus: campuses query failed", listError);
+if (allCampuses.length === 0) {
+  cmsFailure(Astro.cache, "campus: campuses collection is empty");
+}
+if ("error" in settings) {
+  cmsFailure(
+    Astro.cache,
+    "campus: site settings lookup failed",
+    settings.error,
+  );
 }
 
-const { location } = Astro.props;
-const campus = campusPages[location.index];
-const otherCampuses = locations.filter(
-  (other) => other.index !== location.index,
-);
-const tampa = location.index === "tp";
-const weeklyLocation = location.index === "sp";
+// A slug the collection lacks is a 404. It is not a CMS failure, so no error
+// is raised, but the 404 is kept out of the cache
+if (!entry) {
+  Astro.cache.set(false);
+  return Astro.rewrite("/404");
+}
+
+// Settings tag first, so the page is purged when settings change
+Astro.cache.set(settings.value.cacheHint);
+Astro.cache.set(cacheHint);
+Astro.cache.set(listCacheHint);
+
+const { data, edit } = entry;
+// campusPages supplies artwork only (photos, galleries, the static map) for
+// blank optional media in the CMS. Text and layout come from the CMS alone.
+const fallback = campusPages[data.code];
+if (!fallback) {
+  cmsFailure(Astro.cache, `campus: unknown campus code "${data.code}"`);
+}
+const tampa = data.code === "tp";
+const weeklyLocation = data.rotates_weekly === true;
+
 const visitHref = weeklyLocation
   ? "mailto:info@revealingtruth.org"
   : "https://www.google.com/maps/search/?api=1&query=" +
-    encodeURIComponent(location.metadata.location);
+    encodeURIComponent(data.full_address);
 const visitLabel = weeklyLocation
   ? "Ask where we’re meeting this Sunday"
   : "Get directions";
-const name = "RTC " + location.title;
+const name = "RTC " + data.title;
 const description =
-  campus.welcome.before + campus.welcome.accent + campus.welcome.after;
+  data.welcome_before + data.welcome_accent + data.welcome_after;
+
+// The CMS sets the address and coordinates. CampusVisit needs both
+const addressLines: [string, string] | undefined =
+  data.address_line_1 && data.address_line_2
+    ? [data.address_line_1, data.address_line_2]
+    : undefined;
+
+const coordinates =
+  typeof data.lat === "number" && typeof data.lng === "number"
+    ? { lat: data.lat, lng: data.lng, zoom: data.map_zoom ?? 15 }
+    : undefined;
+
+// EmDash returns no pastors both when none are linked and when their lookup
+// fails, so an empty list is an error rather than a section that vanishes
+if (!entry.references?.pastors.entries.length) {
+  cmsFailure(Astro.cache, `campus: ${data.slug} has no published pastors`);
+}
+if (!weeklyLocation && !(addressLines && coordinates && data.gathering_label)) {
+  cmsFailure(
+    Astro.cache,
+    `campus: ${data.slug} needs a gathering label, both address lines, latitude and longitude`,
+  );
+}
+
+// The static hero's focus and scale belong to the static image, not to a CMS one
+const heroImage = data.hero_image ?? fallback.hero;
+const heroFocus =
+  data.hero_focus ?? (data.hero_image ? "50% 50%" : fallback.heroFocus);
+const heroScale =
+  data.hero_scale ?? (data.hero_image ? undefined : fallback.heroScale);
+
+const gallery = data.gallery?.length
+  ? data.gallery.map((item) => ({
+      image: item.image,
+      caption: item.caption,
+      focus: item.focus ?? undefined,
+    }))
+  : fallback.gallery;
+
+// Static photos belong to a person, so they are matched by name, not position
+const nameKey = (name: { before: string; accent: string; after?: string }) =>
+  [name.before, name.accent, name.after ?? ""]
+    .join(" ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+
+const pastors: LeadershipProfile[] = entry.references.pastors.entries.map(
+  ({ data: leader, edit: leaderEdit }) => {
+    const name = {
+      before: leader.name_before,
+      accent: leader.name_accent,
+      after: leader.name_after,
+    };
+    const fallbackPastor = fallback.pastors.find(
+      (pastor) => nameKey(pastor.name) === nameKey(name),
+    );
+    const photo = leader.photo
+      ? {
+          image: leader.photo,
+          alt: leader.photo.alt || leader.display_name,
+          focus: leader.photo_focus ?? fallbackPastor?.photo?.focus,
+        }
+      : fallbackPastor?.photo;
+
+    return {
+      role: leader.role,
+      name,
+      bio: leader.bio,
+      photo,
+      milestones: leader.milestones,
+      edit: leaderEdit,
+    };
+  },
+);
+
+const otherCampuses = allCampuses
+  .map((campus) => campus.data)
+  .filter((campus) => campus.slug && campus.slug !== data.slug);
 ---
 
-<BaseLayout title={name} description={description}>
-  <main>
+<BaseLayout
+  title={name}
+  description={description}
+  entry={{
+    collection: "campuses",
+    slug: data.slug,
+    data,
+  }}
+>
+  <main {...edit}>
     <CampusHero
-      image={campus.hero}
-      focus={campus.heroFocus}
-      scale={campus.heroScale}
-      tag={`locations · ${location.index}`}
-      title={location.title}
-      gathering={campus.heroGathering}
-      address={campus.heroAddress}
+      image={heroImage}
+      focus={heroFocus}
+      scale={heroScale}
+      tag={`locations · ${data.code}`}
+      title={data.title}
+      gathering={data.hero_gathering}
+      address={data.hero_address}
       addressHref={weeklyLocation ? undefined : visitHref}
     />
     <section class="section" data-padding="compact">
       <div class="wrapper welcome equal-columns" data-align="start">
         <div class="flow welcome-intro">
           <Statement>
-            {campus.welcome.before}
-            <span class="font-accent text-brand">{campus.welcome.accent}</span>
-            {campus.welcome.after}
+            <span {...edit.welcome_before}>{data.welcome_before}</span>
+            <span class="font-accent text-brand" {...edit.welcome_accent}>
+              {data.welcome_accent}
+            </span>
+            <span {...edit.welcome_after}>{data.welcome_after}</span>
           </Statement>
-          <p>{campus.invitation}</p>
+          <p {...edit.invitation}>{data.invitation}</p>
           {!weeklyLocation && (
             <div class="cluster">
               <Button href={visitHref}>{visitLabel}</Button>
@@ -79,24 +214,26 @@ const description =
                 ? "weekly updates"
                 : "campus pastors"}
           </Tag>
-          <h2 class="font-display text-high-contrast">{campus.noteTitle}</h2>
-          <p>{campus.note}</p>
+          <h2 class="font-display text-high-contrast" {...edit.note_title}>
+            {data.note_title}
+          </h2>
+          <p {...edit.note}>{data.note}</p>
           {weeklyLocation && <Button href={visitHref}>{visitLabel}</Button>}
         </div>
       </div>
     </section>
 
-    {!weeklyLocation && campus.map && campus.addressLines && (
+    {!weeklyLocation && fallback.map && addressLines && coordinates && data.gathering_label && (
       <CampusVisit
-        campus={location.index}
-        title={location.title}
+        campus={data.code}
+        title={data.title}
         name={name}
-        map={campus.map}
-        coordinates={campus.coordinates}
-        addressLines={campus.addressLines}
-        gatheringLabel={campus.gatheringLabel ?? "Sunday gathering"}
-        time={campus.time}
-        phone={location.metadata.phone}
+        map={fallback.map}
+        coordinates={coordinates}
+        addressLines={addressLines}
+        gatheringLabel={data.gathering_label}
+        time={data.time}
+        phone={data.phone}
         telephone={seo.telephone}
         directionsHref={visitHref}
       />
@@ -104,16 +241,16 @@ const description =
 
     <CampusGallery
       tampa={tampa}
-      tag={tampa ? "inside the campus" : location.title}
-      photos={campus.gallery}
+      tag={tampa ? "inside the campus" : data.title}
+      photos={gallery}
     />
 
-    <CampusLeadership title={location.title} pastors={campus.pastors} />
+    <CampusLeadership title={data.title} pastors={pastors} />
 
     <section class="section" data-theme="dark" aria-labelledby="campus-callout">
       <div class="wrapper campus-callout-layout">
         <div class="flow campus-callout-intro">
-          <Tag>{tampa ? "midweek online" : "Sunday at " + campus.time}</Tag>
+          <Tag>{tampa ? "midweek online" : "Sunday at " + data.time}</Tag>
           <h2
             class="font-display text-high-contrast campus-callout-heading"
             id="campus-callout"
@@ -127,9 +264,13 @@ const description =
             {tampa
               ? "Let’s get into the Word together, right where you are! Join RTC Tampa Wednesdays at 7:00 PM for our fully online midweek service."
               : weeklyLocation
-                ? "Reach out to find out where we’re gathering this Sunday at 11:00 AM in St. Petersburg and the surrounding area."
-                : "Pastors Benjamin and Greta look forward to welcoming you at 9:00 AM at " +
-                  location.metadata.location +
+                ? "Reach out to find out where we’re gathering this Sunday at " +
+                  data.time +
+                  " in St. Petersburg and the surrounding area."
+                : "Pastors Benjamin and Greta look forward to welcoming you at " +
+                  data.time +
+                  " at " +
+                  data.full_address +
                   "."}
           </p>
         </div>
@@ -165,40 +306,33 @@ const description =
           More Revealing Truth campuses
         </h2>
         <ul class="campus-directory-list equal-columns" role="list">
-          {otherCampuses.map((other) => {
-            const { time, addressLines } = campusPages[other.index];
-
-            return (
-              <li>
-                <a class="campus-directory-link" href={other.href}>
-                  <span
-                    class="campus-directory-index font-accent"
-                    aria-hidden="true"
-                  >
-                    {other.index}
+          {otherCampuses.map((other) => (
+            <li>
+              <a class="campus-directory-link" href={`/locations/${other.slug}`}>
+                <span class="campus-directory-index font-accent" aria-hidden="true">
+                  {other.code}
+                </span>
+                <span class="campus-directory-details">
+                  <span class="campus-directory-name font-display text-high-contrast">
+                    {other.title}
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path d="M2 8h11M8 3l5 5-5 5" />
+                    </svg>
                   </span>
-                  <span class="campus-directory-details">
-                    <span class="campus-directory-name font-display text-high-contrast">
-                      {other.title}
-                      <svg
-                        aria-hidden="true"
-                        viewBox="0 0 16 16"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                      >
-                        <path d="M2 8h11M8 3l5 5-5 5" />
-                      </svg>
-                    </span>
-                    <span class="campus-directory-meta">
-                      {other.index === "tp" ? "Sundays" : "Sunday"} · {time} ·{" "}
-                      {addressLines?.[0] ?? other.metadata.location}
-                    </span>
+                  <span class="campus-directory-meta">
+                    {other.code === "tp" ? "Sundays" : "Sunday"} · {other.time} ·{" "}
+                    {other.address_line_1 ?? other.full_address}
                   </span>
-                </a>
-              </li>
-            );
-          })}
+                </span>
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
     </nav>

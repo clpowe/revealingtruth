@@ -1,6 +1,13 @@
 ---
+import {
+  getEmDashCollection,
+  getEmDashEntry,
+  getSiteSettingsWithCacheHint,
+} from "emdash";
 import Hero from "../components/Hero.astro";
 import { heroVideo } from "../config/hero-video";
+import { cmsFailure } from "../lib/cms-failure";
+import { getMediaFileUrl } from "../lib/emdash-media";
 import SocialFollow from "../components/SocialFollow.astro";
 import Tag from "../components/Tag.astro";
 import Statement from "../components/Statement.astro";
@@ -15,13 +22,79 @@ import Testimony from "../components/Testimony.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { homeStructuredData } from "../config/structured-data";
 import { seo } from "../config/seo";
-import { locations } from "../config/locations";
 
 import pastorBryanImage from "../assets/images/PastorBryan.jpg";
 import mediaStripImage from "../assets/images/media-strip.png";
 import bryanandRashida from "../assets/images/bryan-rashida-powe.png";
 import pastordeborahPowe from "../assets/images/pastordeborahpowe.png";
 import testimonialImage from "../assets/images/testimonial.png";
+
+const [
+  { entry: homePage, error: homeError, cacheHint: homeCacheHint },
+  { entries: campusEntries, error: campusError, cacheHint: campusCacheHint },
+  settings,
+] = await Promise.all([
+  getEmDashEntry("pages", "home"),
+  getEmDashCollection("campuses", { orderBy: { sort_order: "asc" } }),
+  // Site settings drive the noindex of EmDashHead, so a failed lookup is fatal
+  getSiteSettingsWithCacheHint().then(
+    (value) => ({ value }),
+    (error: unknown) => ({ error }),
+  ),
+]);
+
+if (homeError)
+  cmsFailure(Astro.cache, "index: home entry query failed", homeError);
+if (!homePage) cmsFailure(Astro.cache, "index: home entry is missing");
+if (campusError)
+  cmsFailure(Astro.cache, "index: campuses query failed", campusError);
+if (campusEntries.length === 0)
+  cmsFailure(Astro.cache, "index: campuses collection is empty");
+if ("error" in settings)
+  cmsFailure(Astro.cache, "index: site settings lookup failed", settings.error);
+
+// Settings tag first, so the page is purged when settings change
+Astro.cache.set(settings.value.cacheHint);
+Astro.cache.set(homeCacheHint);
+Astro.cache.set(campusCacheHint);
+
+const locationItems: Item[] = campusEntries.map(({ data: campus }) => ({
+  index: campus.code,
+  title: campus.title,
+  href: `/locations/${campus.slug}`,
+  metadata: {
+    time: campus.short_time,
+    location: campus.full_address,
+    phone: campus.phone,
+  },
+}));
+
+// Artwork stays a fallback for blank optional media: hero_poster and the
+// hero video. Neither has been uploaded yet, so removing them would leave the
+// hero empty.
+const heroImage = homePage.data.hero_poster ?? pastorBryanImage;
+const desktopVideoUrl = getMediaFileUrl(
+  homePage.data.hero_video_desktop,
+  Astro.locals.emdash?.getPublicMediaUrl,
+);
+const mobileVideoUrl = getMediaFileUrl(
+  homePage.data.hero_video_mobile,
+  Astro.locals.emdash?.getPublicMediaUrl,
+);
+const cmsVideo: NonNullable<typeof heroVideo> = [];
+if (mobileVideoUrl) {
+  cmsVideo.push({
+    src: mobileVideoUrl,
+    type: homePage.data.hero_video_mobile?.mimeType ?? "video/mp4",
+    media: "(max-width: 767px)",
+  });
+}
+if (desktopVideoUrl) {
+  cmsVideo.push({
+    src: desktopVideoUrl,
+    type: homePage.data.hero_video_desktop?.mimeType ?? "video/mp4",
+  });
+}
 
 const ministries: Item[] = [
   { index: "ck", title: "Creative Kids", href: "/kids-students/creative-kids" },
@@ -31,7 +104,13 @@ const ministries: Item[] = [
 ];
 ---
 
-<BaseLayout>
+<BaseLayout
+  entry={{
+    collection: "pages",
+    slug: "home",
+    data: homePage.data,
+  }}
+>
   <script
     slot="head"
     type="application/ld+json"
@@ -39,7 +118,12 @@ const ministries: Item[] = [
     set:html={JSON.stringify(homeStructuredData).replace(/</g, "\\u003c")}
   />
   <main>
-    <Hero image={pastorBryanImage} alt="" video={heroVideo}>
+    <Hero
+      image={heroImage}
+      alt=""
+      video={cmsVideo.length ? cmsVideo : heroVideo}
+      editAttrs={homePage.edit}
+    >
       Experience <br />
       <span class="font-accent text-brand">new</span> life!
       <SocialFollow
@@ -84,7 +168,7 @@ const ministries: Item[] = [
           Sunday. We saved you a seat.
         </Statement>
       </div>
-      <ListA items={locations} />
+      <ListA items={locationItems} />
     </section>
 
     <Testimony
