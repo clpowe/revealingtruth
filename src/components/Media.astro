@@ -1,7 +1,6 @@
 ---
-import { Image } from "astro:assets";
-import { Image as EmDashImage } from "emdash/ui";
-import { isEmDashImage, type AnyImage } from "../lib/emdash-media";
+import type { AnyImage } from "../lib/emdash-media";
+import SiteImage from "./SiteImage.astro";
 
 interface Props {
   src: AnyImage;
@@ -14,26 +13,14 @@ interface Props {
 const { src, alt, shape, sizes, style } = Astro.props;
 ---
 
-{isEmDashImage(src) ? (
-  <EmDashImage
-    class="media"
-    image={src}
-    alt={alt}
-    data-shape={shape}
-    sizes={sizes}
-    style={style}
-  />
-) : (
-  <Image
-    class="media"
-    src={src}
-    alt={alt}
-    data-shape={shape}
-    layout="full-width"
-    sizes={sizes}
-    style={style}
-  />
-)}
+<SiteImage
+  class="media"
+  image={src}
+  alt={alt}
+  data-shape={shape}
+  sizes={sizes}
+  style={style}
+/>
 
 <style>
   .media {

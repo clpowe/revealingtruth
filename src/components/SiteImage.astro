@@ -1,0 +1,49 @@
+---
+import { Image } from "astro:assets";
+import { Image as EmDashImage } from "emdash/ui";
+import { isEmDashImage, type AnyImage } from "../lib/emdash-media";
+
+interface Props {
+  image: AnyImage;
+  alt: string;
+  class?: string;
+  sizes?: string;
+  style?: string;
+  priority?: boolean;
+  "data-shape"?: string;
+  /** Scoped-style attribute from the parent, forwarded to the <img> */
+  [scopeAttr: `data-astro-cid-${string}`]: string | undefined;
+}
+
+// Renders either a CMS image or a bundled one; every prop goes to both.
+const { image, alt, sizes, style, priority, class: className, ...rest } =
+  Astro.props;
+const dataShape = Astro.props["data-shape"];
+---
+
+{
+  isEmDashImage(image) ? (
+    <EmDashImage
+      {...rest}
+      class={className}
+      image={image}
+      alt={alt}
+      sizes={sizes}
+      style={style}
+      priority={priority}
+      data-shape={dataShape}
+    />
+  ) : (
+    <Image
+      {...rest}
+      class={className}
+      src={image}
+      alt={alt}
+      layout="full-width"
+      sizes={sizes}
+      style={style}
+      priority={priority}
+      data-shape={dataShape}
+    />
+  )
+}

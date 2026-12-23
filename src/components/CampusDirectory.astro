@@ -1,0 +1,144 @@
+---
+interface Props {
+  campuses: {
+    slug: string | null;
+    code: string;
+    title: string;
+    time: string;
+    full_address: string;
+    address_line_1?: string;
+  }[];
+}
+
+const { campuses } = Astro.props;
+---
+
+<nav class="campus-directory" aria-labelledby="campus-directory-heading">
+  <div class="wrapper flow">
+    <h2 class="campus-directory-heading" id="campus-directory-heading">
+      More Revealing Truth campuses
+    </h2>
+    <ul class="campus-directory-list equal-columns" role="list">
+      {campuses.map((other) => (
+        <li>
+          <a class="campus-directory-link" href={`/locations/${other.slug}`}>
+            <span class="campus-directory-index font-accent" aria-hidden="true">
+              {other.code}
+            </span>
+            <span class="campus-directory-details">
+              <span class="campus-directory-name font-display text-high-contrast">
+                {other.title}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M2 8h11M8 3l5 5-5 5" />
+                </svg>
+              </span>
+              <span class="campus-directory-meta">
+                {other.code === "tp" ? "Sundays" : "Sunday"} · {other.time} ·{" "}
+                {other.address_line_1 ?? other.full_address}
+              </span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</nav>
+
+<style>
+  .campus-directory {
+    --flow-space: var(--size-400);
+    padding-block: clamp(var(--size-600), 3.25vw, var(--size-700));
+  }
+
+  .campus-directory > .wrapper {
+    --wrapper-padding: clamp(var(--size-500), 4.5vw, var(--size-800));
+  }
+
+  .campus-directory-heading {
+    color: var(--text-main);
+    font-family: var(--ff-ui);
+    font-size: 0.625rem;
+    font-weight: var(--fw-bold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .campus-directory-list {
+    --column-gap: 0;
+  }
+
+  .campus-directory-list li + li {
+    margin-block-start: var(--size-400);
+    padding-block-start: var(--size-400);
+    border-block-start: var(--border-width-hairline) solid var(--border-subtle);
+  }
+
+  .campus-directory-link {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: var(--size-400);
+    align-items: baseline;
+    color: var(--text-high-contrast);
+    text-decoration: none;
+  }
+
+  .campus-directory-link:is(:hover, :focus-visible) .campus-directory-name {
+    color: var(--text-brand);
+  }
+
+  .campus-directory-link:focus-visible {
+    outline: var(--border-width-2) solid var(--text-brand);
+    outline-offset: var(--size-100);
+  }
+
+  .campus-directory-index {
+    font-size: var(--font-size-regular);
+  }
+
+  .campus-directory-details {
+    display: grid;
+    gap: var(--size-200);
+  }
+
+  .campus-directory-name {
+    display: flex;
+    align-items: center;
+    gap: var(--size-100);
+    font-size: clamp(1.125rem, 5.5vw, 1.25rem);
+    line-height: var(--lh-heading);
+  }
+
+  .campus-directory-name svg {
+    flex-shrink: 0;
+    inline-size: 0.85em;
+    block-size: 0.85em;
+  }
+
+  .campus-directory-meta {
+    color: var(--text-main);
+    font-family: var(--ff-ui);
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  @media (width > 720px) {
+    .campus-directory-list li:first-child {
+      padding-inline-end: var(--size-500);
+    }
+
+    .campus-directory-list li + li {
+      margin-block-start: 0;
+      padding-block-start: 0;
+      padding-inline-start: var(--size-500);
+      border-block-start: 0;
+      border-inline-start: var(--border-width-hairline) solid
+        var(--border-subtle);
+    }
+  }
+</style>

@@ -1,12 +1,8 @@
 ---
-import {
-  getEmDashCollection,
-  getEmDashEntry,
-  getSiteSettingsWithCacheHint,
-} from "emdash";
+import { getEmDashCollection, getEmDashEntry } from "emdash";
 import Hero from "../components/Hero.astro";
 import { heroVideo } from "../config/hero-video";
-import { cmsFailure } from "../lib/cms-failure";
+import { loadCmsPage } from "../lib/cms-page";
 import { getMediaFileUrl } from "../lib/emdash-media";
 import SocialFollow from "../components/SocialFollow.astro";
 import Tag from "../components/Tag.astro";
@@ -29,34 +25,18 @@ import bryanandRashida from "../assets/images/bryan-rashida-powe.png";
 import pastordeborahPowe from "../assets/images/pastordeborahpowe.png";
 import testimonialImage from "../assets/images/testimonial.png";
 
-const [
-  { entry: homePage, error: homeError, cacheHint: homeCacheHint },
-  { entries: campusEntries, error: campusError, cacheHint: campusCacheHint },
-  settings,
-] = await Promise.all([
-  getEmDashEntry("pages", "home"),
-  getEmDashCollection("campuses", { orderBy: { sort_order: "asc" } }),
-  // Site settings drive the noindex of EmDashHead, so a failed lookup is fatal
-  getSiteSettingsWithCacheHint().then(
-    (value) => ({ value }),
-    (error: unknown) => ({ error }),
-  ),
-]);
+const {
+  home: { entry: homePage },
+  campuses: { entries: campusEntries },
+} = await loadCmsPage(Astro.cache, "index", {
+  home: getEmDashEntry("pages", "home"),
+  campuses: getEmDashCollection("campuses", { orderBy: { sort_order: "asc" } }),
+});
 
-if (homeError)
-  cmsFailure(Astro.cache, "index: home entry query failed", homeError);
-if (!homePage) cmsFailure(Astro.cache, "index: home entry is missing");
-if (campusError)
-  cmsFailure(Astro.cache, "index: campuses query failed", campusError);
-if (campusEntries.length === 0)
-  cmsFailure(Astro.cache, "index: campuses collection is empty");
-if ("error" in settings)
-  cmsFailure(Astro.cache, "index: site settings lookup failed", settings.error);
-
-// Settings tag first, so the page is purged when settings change
-Astro.cache.set(settings.value.cacheHint);
-Astro.cache.set(homeCacheHint);
-Astro.cache.set(campusCacheHint);
+if (!homePage) throw new Error("index: home entry is missing");
+if (campusEntries.length === 0) {
+  throw new Error("index: campuses collection is empty");
+}
 
 const locationItems: Item[] = campusEntries.map(({ data: campus }) => ({
   index: campus.code,

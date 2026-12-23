@@ -1,0 +1,29 @@
+---
+import type { PageMeta } from "../lib/page-meta";
+
+/**
+ * Shared metadata for pages without a CMS entry. Pages with one get the same
+ * tags from EmDashHead.
+ */
+interface Props {
+  meta: PageMeta;
+}
+
+const { fullTitle, description, canonical, image, noindex, type } =
+  Astro.props.meta;
+---
+
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={image} />
+<meta property="og:type" content={type} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />

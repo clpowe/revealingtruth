@@ -7,15 +7,6 @@ import cloudflare from "@astrojs/cloudflare";
 import { cacheCloudflare } from "@astrojs/cloudflare/cache";
 
 import sitemap from "@astrojs/sitemap";
-import { readFileSync } from "node:fs";
-
-// Campus pages render on demand (see routeRules), so the sitemap lists them
-// from the seed rather than from prerendered routes
-/** @type {{ content: { campuses: { slug: string }[] } }} */
-const seed = JSON.parse(
-  readFileSync(new URL("./seed/seed.json", import.meta.url), "utf8"),
-);
-const campusSlugs = seed.content.campuses.map((campus) => campus.slug);
 
 // https://astro.build/config
 export default defineConfig({
@@ -34,6 +25,8 @@ export default defineConfig({
       swr: 86400,
       tags: ["campuses", "leaders", "all"],
     },
+    // The cache key includes the query string, so ?v=, ?week= and ?year= each get their own copy
+    "/sermons": { maxAge: 300 },
   },
 
   fonts: [
@@ -78,9 +71,6 @@ export default defineConfig({
       toolbar: "client",
     }),
     sitemap({
-      customPages: campusSlugs.map(
-        (slug) => `https://www.revealingtruth.org/locations/${slug}/`,
-      ),
       filter: (page) =>
         !page.includes("/components") &&
         !page.includes("/prayer/thank-you") &&

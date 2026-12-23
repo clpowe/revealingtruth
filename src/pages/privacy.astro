@@ -1,34 +1,19 @@
 ---
-import { getEmDashEntry, getSiteSettingsWithCacheHint } from "emdash";
+import { getEmDashEntry } from "emdash";
 import { PortableText } from "emdash/ui";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { cmsFailure } from "../lib/cms-failure";
+import { loadCmsPage } from "../lib/cms-page";
 
-const [{ entry, error, cacheHint }, settings] = await Promise.all([
-  getEmDashEntry("pages", "privacy"),
-  // Site settings drive the noindex of EmDashHead, so a failed lookup is fatal
-  getSiteSettingsWithCacheHint().then(
-    (value) => ({ value }),
-    (settingsError: unknown) => ({ error: settingsError }),
-  ),
-]);
+const {
+  entry: { entry },
+} = await loadCmsPage(Astro.cache, "privacy", {
+  entry: getEmDashEntry("pages", "privacy"),
+});
 
-if (error) cmsFailure(Astro.cache, "privacy: entry query failed", error);
-if (!entry) cmsFailure(Astro.cache, "privacy: entry is missing");
+if (!entry) throw new Error("privacy: entry is missing");
 if (!entry.data.content?.length) {
-  cmsFailure(Astro.cache, "privacy: entry has no content");
+  throw new Error("privacy: entry has no content");
 }
-if ("error" in settings) {
-  cmsFailure(
-    Astro.cache,
-    "privacy: site settings lookup failed",
-    settings.error,
-  );
-}
-
-// Settings tag first, so the page is purged when settings change
-Astro.cache.set(settings.value.cacheHint);
-Astro.cache.set(cacheHint);
 
 const page = entry.data;
 const updatedRaw = page.updated_label?.trim() ?? "";

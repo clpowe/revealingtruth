@@ -191,6 +191,43 @@
           "options": { "rows": 4 }
         },
         {
+          "slug": "note_tag",
+          "label": "Note Tag (small label above the note; blank shows none)",
+          "type": "string"
+        },
+        {
+          "slug": "callout_hosts",
+          "label": "Banner Hosts (e.g. Pastors Benjamin and Greta; blank says We)",
+          "type": "string"
+        },
+        {
+          "slug": "callout_tag",
+          "label": "Banner Tag (blank says Sunday at the service time)",
+          "type": "string"
+        },
+        {
+          "slug": "callout_heading",
+          "label": "Banner Heading (blank says Join us)",
+          "type": "string"
+        },
+        {
+          "slug": "callout_heading_accent",
+          "label": "Banner Heading Accent (blank says this Sunday)",
+          "type": "string"
+        },
+        {
+          "slug": "callout_text",
+          "label": "Banner Text (blank writes the Sunday invitation)",
+          "type": "text",
+          "options": { "rows": 3 }
+        },
+        {
+          "slug": "callout_social",
+          "label": "Banner Shows YouTube and Facebook Buttons",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
           "slug": "gallery",
           "label": "Campus Gallery",
           "type": "repeater",
@@ -409,6 +446,12 @@
           "invitation": "Come on your own, bring the family, or invite someone to sit with you. We’d love to meet you.",
           "note_title": "Coming with children?",
           "note": "Creative Kids serves children ages 6 weeks through 5th grade during both Sunday gatherings. Start in the lobby and we’ll help you find the right check-in desk.",
+          "note_tag": "creative kids",
+          "callout_tag": "midweek online",
+          "callout_heading": "Wednesdays at",
+          "callout_heading_accent": "7:00 PM",
+          "callout_text": "Let’s get into the Word together, right where you are! Join RTC Tampa Wednesdays at 7:00 PM for our fully online midweek service.",
+          "callout_social": true,
           "pastors": ["$ref:leader-deborah-powe", "$ref:leader-bryan-rashida-powe"]
         }
       },
@@ -440,6 +483,8 @@
           "invitation": "At RTC Wesley Chapel, we’d love to get to know you as we worship together and learn how to put God’s Word into practice throughout the week.",
           "note_title": "Pastors Benjamin & Greta Smith",
           "note": "Pastors Benjamin and Greta look forward to welcoming you. They’ve served the Wesley Chapel community since 2017.",
+          "note_tag": "campus pastors",
+          "callout_hosts": "Pastors Benjamin and Greta",
           "pastors": ["$ref:leader-benjamin-greta-smith"]
         }
       },
@@ -466,6 +511,7 @@
           "invitation": "Come worship with us, get into God’s Word, and get to know the people you’ll be doing life with. We’d love to see you there!",
           "note_title": "How Sunday locations work",
           "note": "Our St. Petersburg campus meets at local community and park spaces across the city. Email info@revealingtruth.org and we’ll share this Sunday’s exact location.",
+          "note_tag": "weekly updates",
           "pastors": ["$ref:leader-lamar-yeneka-mills"]
         }
       }
