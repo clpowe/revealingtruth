@@ -1,7 +1,6 @@
 ---
-import { Image } from "astro:assets";
-import { Image as EmDashImage } from "emdash/ui";
-import { isEmDashImage, type AnyImage } from "../lib/emdash-media";
+import type { AnyImage } from "../lib/emdash-media";
+import SiteImage from "./SiteImage.astro";
 import Tag from "./Tag.astro";
 
 interface Props {
@@ -28,26 +27,15 @@ const mediaStyle = [
 
 <section class="campus-hero" data-theme="dark">
   <div class="campus-hero__media-frame">
-    {isEmDashImage(image) ? (
-      <EmDashImage
-        class="campus-hero__media"
-        image={image}
-        alt=""
-        sizes="(width > 1080px) 72vw, 100vw"
-        style={mediaStyle}
-        priority
-      />
-    ) : (
-      <Image
-        class="campus-hero__media"
-        src={image}
-        alt=""
-        layout="full-width"
-        sizes="(width > 1080px) 72vw, 100vw"
-        style={mediaStyle}
-        priority
-      />
-    )}
+    {/* LCP element: priority emits eager loading, sync decoding, and fetchpriority="high" */}
+    <SiteImage
+      class="campus-hero__media"
+      image={image}
+      alt=""
+      sizes="(width > 1080px) 72vw, 100vw"
+      style={mediaStyle}
+      priority
+    />
   </div>
 
   <div class="campus-hero__content wrapper">

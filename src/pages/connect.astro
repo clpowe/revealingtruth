@@ -8,7 +8,7 @@ import { connectInput, type ConnectInput } from "../config/prayers.ts";
    and this page renders its result. Rendered per request for that reason */
 export const prerender = false;
 
-const result = Astro.getActionResult(actions.submitPrayerRequest);
+const result = Astro.getActionResult(actions.submit_prayer_request);
 const sent = result?.data?.ok === true;
 const fieldNames = connectInput.keyof().options;
 
@@ -18,7 +18,9 @@ let values: Partial<Record<keyof ConnectInput, string>> = {};
 
 if (result?.error) {
   if (isInputError(result.error)) {
-    const fields = result.error.fields as Partial<Record<keyof ConnectInput, string[]>>;
+    const fields = result.error.fields as Partial<
+      Record<keyof ConnectInput, string[]>
+    >;
     invalid = fieldNames.filter((name) => fields[name]?.length);
     errors = invalid.flatMap((name) => fields[name] ?? []);
   } else {
@@ -34,7 +36,8 @@ if (result?.error) {
   }
 }
 
-if (result?.error) Astro.response.status = isInputError(result.error) ? 400 : 500;
+if (result?.error)
+  Astro.response.status = isInputError(result.error) ? 400 : 500;
 ---
 
 <BaseLayout

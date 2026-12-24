@@ -1,0 +1,5 @@
+exclude:
+  - worker-configuration.d.ts
+  - pnpm-lock.yaml
+  - "**/*.png"
+  - "**/*.svg"

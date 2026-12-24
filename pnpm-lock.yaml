@@ -178,6 +178,9 @@ importers:
       '@emdash-cms/cloudflare':
         specifier: ^1.8.0
         version: 1.8.0(4b1d2feae941602a00917b01d293f2f9)
+      '@emdash-cms/plugin-forms':
+        specifier: 0.2.17
+        version: 0.2.17(1b7bc2eb3ebedb4b68c69a2c68fbb0bf)
       '@formkit/tempo':
         specifier: ^1.1.0
         version: 1.1.0
@@ -824,6 +827,16 @@ packages:
 
   '@emdash-cms/internal-utils@0.1.0':
     resolution: {integrity: sha512-yXVx+RpaWrtwheXFDqzLRyP5/bNVvMStWdC1ZDPkHiURJNaOG5K152o7fbKJOWKpNxJ0oztFdP1QNxbBUXRBAw==}
+
+  '@emdash-cms/plugin-forms@0.2.17':
+    resolution: {integrity: sha512-GShCVh3ENh+vH3kbLW0EMCtjx7Bq/Z456jI6vIYnyqqTkxZpC07J8taMl0+sHJZridXNRHXwyBOy8FGrZdSkig==}
+    peerDependencies:
+      '@cloudflare/kumo': 2.19.0
+      '@lingui/react': ^5.9.4
+      '@phosphor-icons/react': ^2.1.10
+      astro: '>=6.0.0-beta.0'
+      emdash: '>=1.8.0'
+      react: ^18.0.0 || ^19.0.0
 
   '@emdash-cms/plugin-types@0.6.1':
     resolution: {integrity: sha512-Dlgn7+ke8g4ld+tIPl9dFpXTkzOMnoIkWs2nGF70/75u9eSuiUmScoN2RqJ4kEegZUeQxmhdbQqs70IRp3ytjQ==}
@@ -5013,6 +5026,17 @@ snapshots:
       parse5: 7.3.0
 
   '@emdash-cms/internal-utils@0.1.0': {}
+
+  '@emdash-cms/plugin-forms@0.2.17(1b7bc2eb3ebedb4b68c69a2c68fbb0bf)':
+    dependencies:
+      '@cloudflare/kumo': 2.19.0(@date-fns/tz@1.5.0)(@phosphor-icons/react@2.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.4)(date-fns@4.4.0)(echarts@6.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)
+      '@lingui/react': 5.9.5(react@19.3.1)
+      '@phosphor-icons/react': 2.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      astro: 7.4.0(@types/node@24.19.2)(esbuild@0.28.2)(yaml@2.9.1)
+      emdash: 1.8.0(@astrojs/react@7.1.10(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.3.4(@types/node@24.19.2)(esbuild@0.28.2)(yaml@2.9.1)))(@atcute/cbor@2.3.8(@atcute/cid@2.5.0))(@atcute/cid@2.5.0)(@atcute/identity@2.0.2(@atcute/lexicons@2.1.1)(typescript@6.0.3))(@date-fns/tz@1.5.0)(@floating-ui/dom@1.8.1)(@tiptap/extensions@3.32.0(@tiptap/core@3.32.0(@tiptap/pm@3.32.0))(@tiptap/pm@3.32.0))(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(astro@7.4.0(@types/node@24.19.2)(esbuild@0.28.2)(yaml@2.9.1))(date-fns@4.4.0)(echarts@6.1.0)(prosemirror-model@1.25.13)(prosemirror-state@1.4.4)(prosemirror-view@1.44.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@10.2.2)(typescript@6.0.3)
+      mime: 4.1.2
+      react: 19.3.1
+      ulidx: 2.4.1
 
   '@emdash-cms/plugin-types@0.6.1':
     dependencies:

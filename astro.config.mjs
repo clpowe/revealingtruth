@@ -1,21 +1,13 @@
 // @ts-check
 import react from "@astrojs/react";
 import emdash from "emdash/astro";
+import { formsPlugin } from "@emdash-cms/plugin-forms";
 import { d1, r2 } from "@emdash-cms/cloudflare";
 import { defineConfig, fontProviders } from "astro/config";
 import cloudflare from "@astrojs/cloudflare";
 import { cacheCloudflare } from "@astrojs/cloudflare/cache";
 
 import sitemap from "@astrojs/sitemap";
-import { readFileSync } from "node:fs";
-
-// Campus pages render on demand (see routeRules), so the sitemap lists them
-// from the seed rather than from prerendered routes
-/** @type {{ content: { campuses: { slug: string }[] } }} */
-const seed = JSON.parse(
-  readFileSync(new URL("./seed/seed.json", import.meta.url), "utf8"),
-);
-const campusSlugs = seed.content.campuses.map((campus) => campus.slug);
 
 // https://astro.build/config
 export default defineConfig({
@@ -34,6 +26,8 @@ export default defineConfig({
       swr: 86400,
       tags: ["campuses", "leaders", "all"],
     },
+    // The cache key includes the query string, so ?v=, ?week= and ?year= each get their own copy
+    "/sermons": { maxAge: 300 },
   },
 
   fonts: [
@@ -75,12 +69,10 @@ export default defineConfig({
       database: d1({ binding: "PRAYER_DB", session: "auto", coalesce: true }),
       storage: r2({ binding: "MEDIA" }),
       migrations: { runtime: "auto" },
+      plugins: [formsPlugin()],
       toolbar: "client",
     }),
     sitemap({
-      customPages: campusSlugs.map(
-        (slug) => `https://www.revealingtruth.org/locations/${slug}/`,
-      ),
       filter: (page) =>
         !page.includes("/components") &&
         !page.includes("/prayer/thank-you") &&

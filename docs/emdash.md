@@ -18,14 +18,18 @@ Still in code, not the CMS:
 
 - `src/config/locations.ts` drives the site header and `/about`, `/live`. A campus time or
   address change must be made both there and in the CMS.
-- `src/config/campus-pages.ts` supplies campus photos, and
+- `src/config/campus-artwork.ts` supplies campus photos, and
   `src/config/hero-video.ts` the hero video, while those optional fields are
   blank in the CMS. Gallery captions and photo descriptions come with the photos.
+  Bundled leader photos are matched by entry id, so a leader created in the admin
+  needs an uploaded photo.
   St. Petersburg has no map image, so it needs one there before "rotates weekly"
-  is turned off, or its map section is left out.
-- `src/pages/locations/[campus].astro` holds the wording of the dark banner near
-  the bottom of each campus page, including Tampa's Wednesday time and the Wesley
-  Chapel pastors' names.
+  is turned off, or its page shows the error page.
+- A new campus also needs a new option in the `code` field and artwork in
+  `src/config/campus-artwork.ts`.
+
+The wording of the dark banner near the bottom of each campus page is in the CMS.
+Blank banner fields show a general Sunday invitation.
 
 ## When the CMS fails
 
@@ -41,6 +45,8 @@ These therefore take pages down until they are put right:
 - Leaving a campus with no published pastors.
 - Blanking the gathering label, an address line, latitude or longitude of a campus
   that doesn't rotate weekly.
+- Turning off "rotates weekly" for a campus with no map image in
+  `src/config/campus-artwork.ts`.
 
 Hero video details: `docs/hero-video.md`.
 
@@ -50,6 +56,41 @@ Hero video details: `docs/hero-video.md`.
 2. `pnpm exec wrangler types` after changing bindings in `wrangler.jsonc`.
 3. Put `EMDASH_ENCRYPTION_KEY` in `.dev.vars` for local runs. Do not commit it.
 4. `pnpm dev`, then open `/_emdash/admin` and finish setup locally.
+
+## Adding the campus banner fields to an existing site
+
+Seeding only happens at setup. On a site that is already set up, add these seven
+fields to `campuses`. Use the admin's content type editor, or:
+
+```sh
+pnpm exec emdash schema add-field campuses <field> --type=<type> --label "<label>" --url <site>
+```
+
+| Field | Type | Label |
+| --- | --- | --- |
+| `note_tag` | string | Note Tag (small label above the note; blank shows none) |
+| `callout_hosts` | string | Banner Hosts (e.g. Pastors Benjamin and Greta; blank says We) |
+| `callout_tag` | string | Banner Tag (blank says Sunday at the service time) |
+| `callout_heading` | string | Banner Heading (blank says Join us) |
+| `callout_heading_accent` | string | Banner Heading Accent (blank says this Sunday) |
+| `callout_text` | text | Banner Text (blank writes the Sunday invitation) |
+| `callout_social` | boolean | Banner Shows YouTube and Facebook Buttons |
+
+Then fill in the campuses. Do this before deploying the code that reads these
+fields. Otherwise the pages show the general defaults until you do: Tampa loses
+its Wednesday banner and the tag above each note is missing.
+
+Do the same locally. `pnpm dev` regenerates `emdash-env.d.ts` from the local
+database, so without the fields it drops their types and `pnpm typecheck` fails.
+
+- Tampa: `note_tag` "creative kids", `callout_tag` "midweek online",
+  `callout_heading` "Wednesdays at", `callout_heading_accent` "7:00 PM",
+  `callout_text` "Let’s get into the Word together, right where you are! Join RTC
+  Tampa Wednesdays at 7:00 PM for our fully online midweek service.",
+  `callout_social` on.
+- Wesley Chapel: `note_tag` "campus pastors", `callout_hosts` "Pastors Benjamin
+  and Greta".
+- St. Petersburg: `note_tag` "weekly updates".
 
 ## Staging
 
@@ -136,8 +177,8 @@ Do these in order.
     `/connect`. Use `pnpm wrangler tail` to see both crons run: `* * * * *`
     (EmDash) and `0 10 * * *` (sermon sync).
 
-The sitemap lists the campuses in `seed/seed.json`. A campus added only in the
-CMS works at its URL but is missing from the sitemap until it is added there too.
+`/sitemap-campuses.xml` lists the campuses live from the CMS, so a campus added
+there appears without a deploy.
 
 ## Storage and backups
 

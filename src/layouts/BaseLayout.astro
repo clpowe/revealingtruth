@@ -7,70 +7,57 @@ import "../styles/global.css";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SEO from "../components/SEO.astro";
+import SocialMeta from "../components/SocialMeta.astro";
 import ConnectWidget from "../components/ConnectWidget.astro";
 import PostHog from "../components/posthog.astro";
-import { seo } from "../config/seo";
-import { canonicalUrl } from "../lib/canonical-url";
+import {
+  resolvePageMeta,
+  type PageSeoProps,
+  type SeoPanel,
+} from "../lib/page-meta";
 
-type Props = Omit<ComponentProps<typeof SEO>, "emdashHead" | "panelImage"> &
+type Props = PageSeoProps &
   ComponentProps<typeof SiteHeader> & {
     /** The corner Connect widget; off where the page is the form itself */
     connect?: boolean;
     /**
      * The CMS entry this page rendered, with its database row id. Enables
-     * EmDash's head and body hooks, which share their metadata with SEO.astro.
+     * EmDash's head and body hooks, which then render the shared metadata.
      */
     entry?: {
       collection: string;
       slug: string | null;
       data: {
         id: string;
-        seo?: { title?: string | null; image?: string | null };
+        seo?: SeoPanel;
       };
     };
   };
 
 const { position, connect = true, entry, ...seoProps } = Astro.props;
-const {
-  title,
-  description = seo.defaultDescription,
-  image = seo.defaultImage,
-  noindex = false,
-} = seoProps;
-
-// A set SEO panel title replaces the template title in <title>
-const pageTitle = entry?.data.seo?.title || title;
-const fullTitle =
-  pageTitle && pageTitle !== seo.siteName
-    ? `${pageTitle}${seo.titleSeparator}${seo.siteName}`
-    : seo.siteName;
-
-const seoArgs = {
-  ...seoProps,
-  title: pageTitle,
-  emdashHead: Boolean(entry),
-  panelImage: Boolean(entry?.data.seo?.image),
-};
-
-// Same absolute URLs SEO.astro computes, for the EmDash head hook
-const origin = Astro.site ?? Astro.url;
-const imageSrc = typeof image === "string" ? image : image.src;
+// Falls back to the request origin when `site` is unset in astro.config
+const meta = resolvePageMeta(
+  seoProps,
+  Astro.url.pathname,
+  Astro.site ?? Astro.url,
+  entry?.data.seo,
+);
 const pageContext = entry
   ? createPublicPageContext({
       Astro,
       kind: "content",
       pageType: "website",
-      title: fullTitle,
-      pageTitle: fullTitle,
-      description,
-      canonical: canonicalUrl(Astro.url.pathname, origin),
-      image: new URL(imageSrc, origin).href,
+      title: meta.fullTitle,
+      pageTitle: meta.fullTitle,
+      description: meta.description,
+      canonical: meta.canonical,
+      image: meta.image,
       content: {
         collection: entry.collection,
         id: entry.data.id,
         slug: entry.slug,
       },
-      seo: { robots: noindex ? "noindex, nofollow" : null },
+      seo: { robots: meta.noindex ? "noindex, nofollow" : null },
     })
   : null;
 ---
@@ -80,8 +67,12 @@ const pageContext = entry
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <SEO {...seoArgs} />
-    {pageContext && <EmDashHead page={pageContext} />}
+    <SEO meta={meta} />
+    {pageContext ? (
+      <EmDashHead page={pageContext} />
+    ) : (
+      <SocialMeta meta={meta} />
+    )}
     <Font cssVariable="--font-archivo" preload />
     <Font
       cssVariable="--font-instrument-serif"

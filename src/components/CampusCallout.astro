@@ -1,0 +1,148 @@
+---
+import type { EditProxy } from "emdash";
+import { seo } from "../config/seo";
+import Button from "./Button.astro";
+import Icon from "./Icon.astro";
+import Tag from "./Tag.astro";
+
+// Blank CMS values fall back to the Sunday wording written here
+interface Props {
+  title: string;
+  time: string;
+  fullAddress: string;
+  weekly: boolean;
+  visitHref: string;
+  visitLabel: string;
+  hosts?: string;
+  tag?: string;
+  heading?: string;
+  headingAccent?: string;
+  text?: string;
+  // YouTube and Facebook buttons, for a service held online
+  social: boolean;
+  edit: EditProxy;
+}
+
+const {
+  title,
+  time,
+  fullAddress,
+  weekly,
+  visitHref,
+  visitLabel,
+  hosts,
+  tag,
+  heading,
+  headingAccent,
+  text,
+  social,
+  edit,
+} = Astro.props;
+
+const defaultText = weekly
+  ? `Reach out to find out where we’re gathering this Sunday at ${time} in ${title} and the surrounding area.`
+  : `${hosts || "We"} look forward to welcoming you at ${time} at ${fullAddress}.`;
+---
+
+<section class="section" data-theme="dark" aria-labelledby="campus-callout">
+  <div class="wrapper campus-callout-layout">
+    <div class="flow campus-callout-intro">
+      <Tag>
+        {tag ? <span {...edit.callout_tag}>{tag}</span> : "Sunday at " + time}
+      </Tag>
+      <h2
+        class="font-display text-high-contrast campus-callout-heading"
+        id="campus-callout"
+      >
+        {heading ? (
+          <span {...edit.callout_heading}>{heading}</span>
+        ) : (
+          "Join us"
+        )}{" "}
+        <span
+          class="font-accent text-brand"
+          {...(headingAccent ? edit.callout_heading_accent : {})}
+        >
+          {headingAccent || "this Sunday"}
+        </span>
+      </h2>
+      <p
+        class="campus-callout-description text-high-contrast"
+        {...(text ? edit.callout_text : {})}
+      >
+        {text || defaultText}
+      </p>
+    </div>
+    <div class="cluster campus-callout-actions">
+      {social ? (
+        <>
+          <Button type="accent" href={seo.social.youtube}>
+            <Icon name="youtube" /> YouTube
+          </Button>
+          <Button type="outline" href={seo.social.facebook}>
+            <Icon name="facebook" /> Facebook
+          </Button>
+        </>
+      ) : (
+        <>
+          <Button type="accent" href={visitHref}>
+            {visitLabel}
+          </Button>
+          {!weekly && (
+            <Button type="outline" href="/live">
+              Watch online
+            </Button>
+          )}
+        </>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .campus-callout-layout {
+    display: grid;
+    align-items: center;
+    gap: var(--size-500);
+  }
+
+  .campus-callout-intro {
+    --flow-space: var(--size-400);
+  }
+
+  .campus-callout-heading {
+    font-size: clamp(var(--fs-600), 8.5vw, var(--fs-800));
+    text-wrap: balance;
+  }
+
+  .campus-callout-description {
+    max-inline-size: 65ch;
+  }
+
+  .campus-callout-actions {
+    --cluster-gap: var(--size-300);
+    --icon-size: 1rem;
+
+    padding-block-start: var(--size-500);
+    border-block-start: var(--border-width-hairline) solid var(--border-subtle);
+  }
+
+  .campus-callout-actions :global(.button) {
+    padding-inline: 1.75em;
+    text-align: center;
+  }
+
+  @media (width > 1080px) {
+    .campus-callout-layout {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--size-700);
+    }
+
+    .campus-callout-actions {
+      padding-block: var(--size-200);
+      padding-inline-start: var(--size-600);
+      border-block-start: 0;
+      border-inline-start: var(--border-width-hairline) solid var(--text-brand);
+    }
+  }
+</style>

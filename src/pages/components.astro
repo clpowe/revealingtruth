@@ -38,13 +38,28 @@ import pastorBryanImage from "../assets/images/PastorBryan.jpg";
 import mediaimage from "../assets/images/media-strip.png";
 import testimonialImage from "../assets/images/testimonial.png";
 
-import { campusPages } from "../config/campus-pages";
+import { campusArtwork } from "../config/campus-artwork";
+import { campusCoordinates } from "../config/campus-maps";
 import { locations } from "../config/locations";
 import { seo } from "../config/seo";
 import type { Sermon } from "../config/sermons";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const tampa = campusPages.tp;
+const tampa = campusArtwork.tp;
+// Demo text for the campus hero and visit blocks. It is not the CMS copy
+const tampaDemoText: {
+  heroGathering: string;
+  heroAddress: string;
+  addressLines: [string, string];
+  gatheringLabel: string;
+  time: string;
+} = {
+  heroGathering: "Sunday Gatherings · 9:00 AM & 11:00 AM",
+  heroAddress: "5201 N. Armenia Avenue, Tampa, FL 33603",
+  addressLines: ["5201 N. Armenia Avenue", "Tampa, FL 33603"],
+  gatheringLabel: "Sunday gatherings",
+  time: "9:00 AM & 11:00 AM",
+};
 const tampaLocation = locations[0];
 const tampaDirections = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(tampaLocation.metadata.location)}`;
 const socialLinks: ComponentProps<typeof SocialFollow>["links"] = [
@@ -828,8 +843,8 @@ const listAData: Item[] = [
           focus={tampa.heroFocus}
           tag="locations · tp"
           title={tampaLocation.title}
-          gathering={tampa.heroGathering}
-          address={tampa.heroAddress}
+          gathering={tampaDemoText.heroGathering}
+          address={tampaDemoText.heroAddress}
           addressHref={tampaDirections}
         />
       </div>
@@ -846,23 +861,19 @@ const listAData: Item[] = [
         </p>
       </header>
       <div class="fig-content-b">
-        {
-          tampa.map && tampa.addressLines && tampa.gatheringLabel && (
-            <CampusVisit
-              campus={tampaLocation.index}
-              title={tampaLocation.title}
-              name={`RTC ${tampaLocation.title}`}
-              map={tampa.map}
-              coordinates={tampa.coordinates}
-              addressLines={tampa.addressLines}
-              gatheringLabel={tampa.gatheringLabel}
-              time={tampa.time}
-              phone={tampaLocation.metadata.phone}
-              telephone={seo.telephone}
-              directionsHref={tampaDirections}
-            />
-          )
-        }
+        <CampusVisit
+          campus={tampaLocation.index}
+          title={tampaLocation.title}
+          name={`RTC ${tampaLocation.title}`}
+          map={tampa.map}
+          coordinates={campusCoordinates.tp}
+          addressLines={tampaDemoText.addressLines}
+          gatheringLabel={tampaDemoText.gatheringLabel}
+          time={tampaDemoText.time}
+          phone={tampaLocation.metadata.phone}
+          telephone={seo.telephone}
+          directionsHref={tampaDirections}
+        />
       </div>
     </article>
   </section>
