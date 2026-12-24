@@ -3,7 +3,6 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.14.0",
   "scripts": {
     "dev": "wrangler types && portless run astro dev",
     "build": "wrangler types && astro build",
@@ -11,11 +10,15 @@
     "deploy": "pnpm run build && wrangler deploy",
     "cf-typegen": "wrangler types",
     "astro": "astro",
-    "test": "vitest run"
+    "test": "vitest run",
+    "typecheck": "astro check"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.0",
+    "@astrojs/react": "^7.1.10",
     "@astrojs/sitemap": "^3.7.4",
+    "@emdash-cms/cloudflare": "^1.8.0",
+    "@emdash-cms/plugin-forms": "0.2.17",
     "@formkit/tempo": "^1.1.0",
     "@protomaps/basemaps": "^5.7.2",
     "@splidejs/splide": "^4.1.4",
@@ -23,17 +26,24 @@
     "@videojs/html": "10.3.0",
     "@videojs/youtube-video": "10.3.0",
     "astro": "^7.4.0",
+    "emdash": "^1.8.0",
     "maplibre-gl": "^6.20.0",
     "ofetch": "^1.5.1",
-    "pmtiles": "^4.5.0"
+    "pmtiles": "^4.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "portless": "0.18.1",
     "prettier": "^3.9.10",
     "prettier-plugin-astro": "^1.1.1",
-    "typescript": "^7.0.2",
+    "typescript": "^6.0.3",
     "vitest": "^5.1.0",
     "wrangler": "^4.151.1"
+  },
+  "packageManager": "pnpm@12.14.0",
+  "emdash": {
+    "seed": "seed/seed.json"
   }
 }

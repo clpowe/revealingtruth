@@ -31,9 +31,19 @@
       "remote": true,
     },
   ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "revealingtruth-media",
+    },
+  ],
   "triggers": {
-    // Refresh the sermons archive (see src/workers.ts)
-    "crons": ["0 10 * * *"],
+    // "* * * * *" = EmDash scheduled publishing & maintenance
+    // "0 10 * * *" = Refresh the sermons archive (see src/workers.ts)
+    "crons": ["* * * * *", "0 10 * * *"],
+  },
+  "limits": {
+    "cpu_ms": 300000,
   },
   /**
    * Worker Previews (e.g. the "staging" alias) do NOT inherit top-level bindings.
@@ -46,6 +56,10 @@
         "binding": "LIVE_KV",
         "id": "a0517ac050064b52be7d3866e98a1cf4",
       },
+      {
+        "binding": "SESSION",
+        "id": "04599742bec64fddb6b0770c7f68d616",
+      },
     ],
     "d1_databases": [
       {
@@ -53,6 +67,12 @@
         "database_name": "revealingtruth-prayer-staging",
         "database_id": "59d02d5c-1a8a-42b1-a86d-ffee81d028bc",
         "migrations_dir": "migrations",
+      },
+    ],
+    "r2_buckets": [
+      {
+        "binding": "MEDIA",
+        "bucket_name": "revealingtruth-media",
       },
     ],
   },
@@ -80,4 +100,3 @@
    */
   // "services": [  {   "binding": "MY_SERVICE",   "service": "my-service"  } ]
 }
-

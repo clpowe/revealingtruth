@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+
+Astro.response.status = 404;
+---
+
+<BaseLayout
+  title="Page Not Found"
+  description="The page you were looking for could not be found."
+  position="static"
+>
+  <main class="section">
+    <div class="wrapper flow" data-width="narrow">
+      <h1 class="font-display text-high-contrast">
+        Page <span class="font-accent text-brand">not found</span>
+      </h1>
+      <p>We couldn’t find that page. Head back home or explore our campuses.</p>
+      <div class="cluster">
+        <Button type="accent" href="/">
+          Back to home
+        </Button>
+        <Button type="outline" href="/about/#locations">
+          Our campuses
+        </Button>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

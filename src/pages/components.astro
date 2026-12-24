@@ -1,4 +1,6 @@
 ---
+export const prerender = true;
+
 import type { ComponentProps } from "astro/types";
 import Tag from "../components/Tag.astro";
 import Button from "../components/Button.astro";
@@ -36,13 +38,28 @@ import pastorBryanImage from "../assets/images/PastorBryan.jpg";
 import mediaimage from "../assets/images/media-strip.png";
 import testimonialImage from "../assets/images/testimonial.png";
 
-import { campusPages } from "../config/campus-pages";
+import { campusArtwork } from "../config/campus-artwork";
+import { campusCoordinates } from "../config/campus-maps";
 import { locations } from "../config/locations";
 import { seo } from "../config/seo";
 import type { Sermon } from "../config/sermons";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const tampa = campusPages.tp;
+const tampa = campusArtwork.tp;
+// Demo text for the campus hero and visit blocks. It is not the CMS copy
+const tampaDemoText: {
+  heroGathering: string;
+  heroAddress: string;
+  addressLines: [string, string];
+  gatheringLabel: string;
+  time: string;
+} = {
+  heroGathering: "Sunday Gatherings · 9:00 AM & 11:00 AM",
+  heroAddress: "5201 N. Armenia Avenue, Tampa, FL 33603",
+  addressLines: ["5201 N. Armenia Avenue", "Tampa, FL 33603"],
+  gatheringLabel: "Sunday gatherings",
+  time: "9:00 AM & 11:00 AM",
+};
 const tampaLocation = locations[0];
 const tampaDirections = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(tampaLocation.metadata.location)}`;
 const socialLinks: ComponentProps<typeof SocialFollow>["links"] = [
@@ -86,10 +103,18 @@ const weekGridData: WeekGridWeek[] = Array.from({ length: 53 }, (_, index) => {
     start,
     current,
     sunday: past
-      ? { state: start === "2026-04-05" ? "special" : "uploaded", href: "#", label: `Week of ${start}` }
+      ? {
+          state: start === "2026-04-05" ? "special" : "uploaded",
+          href: "#",
+          label: `Week of ${start}`,
+        }
       : { state: "empty" },
     wednesday: past
-      ? { state: current ? "playing" : "uploaded", href: "#", label: `Week of ${start}` }
+      ? {
+          state: current ? "playing" : "uploaded",
+          href: "#",
+          label: `Week of ${start}`,
+        }
       : { state: "empty" },
   };
 });
@@ -216,8 +241,12 @@ const listAData: Item[] = [
             <Button>Connect with us</Button>
             <Button type="accent">Connect with us</Button>
             <Button type="outline">Connect with us</Button>
-            <Button type="outline" shape="circle" label="Previous">←</Button>
-            <Button type="outline" shape="circle" label="Next">→</Button>
+            <Button type="outline" shape="circle" label="Previous">
+              ←
+            </Button>
+            <Button type="outline" shape="circle" label="Next">
+              →
+            </Button>
           </div>
         </figure>
         <figure class="flow">
@@ -226,8 +255,12 @@ const listAData: Item[] = [
             <Button>Connect with us</Button>
             <Button type="accent">Connect with us</Button>
             <Button type="outline">Connect with us</Button>
-            <Button type="outline" shape="circle" label="Previous">←</Button>
-            <Button type="outline" shape="circle" label="Next">→</Button>
+            <Button type="outline" shape="circle" label="Previous">
+              ←
+            </Button>
+            <Button type="outline" shape="circle" label="Next">
+              →
+            </Button>
           </div>
         </figure>
       </div>
@@ -250,14 +283,22 @@ const listAData: Item[] = [
           <figcaption>Light</figcaption>
           <div class="fig-content flow" data-theme="light">
             <Field label="Name" name="demo-name" />
-            <Field label="How can we help? (optional)" name="demo-message" multiline />
+            <Field
+              label="How can we help? (optional)"
+              name="demo-message"
+              multiline
+            />
           </div>
         </figure>
         <figure class="flow">
           <figcaption>Dark</figcaption>
           <div class="fig-content flow" data-theme="dark">
             <Field label="Name" name="demo-name" />
-            <Field label="How can we help? (optional)" name="demo-message" multiline />
+            <Field
+              label="How can we help? (optional)"
+              name="demo-message"
+              multiline
+            />
           </div>
         </figure>
       </div>
@@ -279,14 +320,18 @@ const listAData: Item[] = [
           <figcaption>Light · unchecked and checked</figcaption>
           <div class="fig-content cluster" data-theme="light">
             <Checkbox name="demo-sms">Text me updates</Checkbox>
-            <Checkbox name="demo-sms" checked>Text me updates</Checkbox>
+            <Checkbox name="demo-sms" checked>
+              Text me updates
+            </Checkbox>
           </div>
         </figure>
         <figure class="flow">
           <figcaption>Dark · unchecked and checked</figcaption>
           <div class="fig-content cluster" data-theme="dark">
             <Checkbox name="demo-sms">Text me updates</Checkbox>
-            <Checkbox name="demo-sms" checked>Text me updates</Checkbox>
+            <Checkbox name="demo-sms" checked>
+              Text me updates
+            </Checkbox>
           </div>
         </figure>
       </div>
@@ -299,14 +344,18 @@ const listAData: Item[] = [
         <h3 class="h3">Connect form</h3>
         <code>.connect__form · .connect__thanks</code>
         <p style="max-inline-size: 34em;">
-          The form used on the Connect page and in the Connect widget.
-          These previews show validation and confirmation.
+          The form used on the Connect page and in the Connect widget. These
+          previews show validation and confirmation.
         </p>
       </header>
       <div class="equal-columns" data-align="start">
         <figure class="flow">
           <figcaption>Validation error</figcaption>
-          <fieldset class="demo-fieldset fig-content" data-theme="light" disabled>
+          <fieldset
+            class="demo-fieldset fig-content"
+            data-theme="light"
+            disabled
+          >
             <ConnectForm
               titleId="connect-form-error-demo"
               errors={["Enter a valid email address."]}
@@ -335,9 +384,9 @@ const listAData: Item[] = [
         <h3 class="h3">Connect widget</h3>
         <code>.connect</code>
         <p style="max-inline-size: 34em;">
-          The pill in the bottom corner opens a contact card over the page.
-          Its X dismisses the pill for the rest of the session. The preview
-          shows the pill and card together.
+          The pill in the bottom corner opens a contact card over the page. Its
+          X dismisses the pill for the rest of the session. The preview shows
+          the pill and card together.
         </p>
       </header>
       <figure class="flow">
@@ -784,7 +833,8 @@ const listAData: Item[] = [
         <h3 class="h3">Campus hero</h3>
         <code>.campus-hero</code>
         <p style="max-inline-size: 34em;">
-          Campus photo, name, gathering time, and an optional link to directions.
+          Campus photo, name, gathering time, and an optional link to
+          directions.
         </p>
       </header>
       <div class="fig-content-b">
@@ -793,8 +843,8 @@ const listAData: Item[] = [
           focus={tampa.heroFocus}
           tag="locations · tp"
           title={tampaLocation.title}
-          gathering={tampa.heroGathering}
-          address={tampa.heroAddress}
+          gathering={tampaDemoText.heroGathering}
+          address={tampaDemoText.heroAddress}
           addressHref={tampaDirections}
         />
       </div>
@@ -816,10 +866,10 @@ const listAData: Item[] = [
           title={tampaLocation.title}
           name={`RTC ${tampaLocation.title}`}
           map={tampa.map}
-          coordinates={tampa.coordinates}
-          addressLines={tampa.addressLines}
-          gatheringLabel={tampa.gatheringLabel}
-          time={tampa.time}
+          coordinates={campusCoordinates.tp}
+          addressLines={tampaDemoText.addressLines}
+          gatheringLabel={tampaDemoText.gatheringLabel}
+          time={tampaDemoText.time}
           phone={tampaLocation.metadata.phone}
           telephone={seo.telephone}
           directionsHref={tampaDirections}
@@ -834,8 +884,8 @@ const listAData: Item[] = [
         <h3 class="h3">Campus gallery</h3>
         <code>[data-campus-gallery]</code>
         <p style="max-inline-size: 34em;">
-          Captioned photos arranged in a grid on desktop and a swipeable row
-          on mobile.
+          Captioned photos arranged in a grid on desktop and a swipeable row on
+          mobile.
         </p>
       </header>
       <div class="fig-content-b">
@@ -873,12 +923,12 @@ const listAData: Item[] = [
         <h3 class="h3">Sermon player</h3>
         <code>.sermon-player</code>
         <p style="max-inline-size: 34em;">
-          Video.js player for a YouTube sermon with our own controls: play,
-          back and forward 10s, mute, time, speed, next and fullscreen. The
-          poster hides YouTube's title bar until playback starts; when a video
-          won't embed, it offers Watch on YouTube instead. Keys: Space/K, M, F,
-          ← →. Inside a [data-theater] area it adds a theater toggle that
-          switches that area to the dark theme and remembers the choice.
+          Video.js player for a YouTube sermon with our own controls: play, back
+          and forward 10s, mute, time, speed, next and fullscreen. The poster
+          hides YouTube's title bar until playback starts; when a video won't
+          embed, it offers Watch on YouTube instead. Keys: Space/K, M, F, ← →.
+          Inside a [data-theater] area it adds a theater toggle that switches
+          that area to the dark theme and remembers the choice.
         </p>
       </header>
       <div class="equal-columns">
@@ -904,23 +954,38 @@ const listAData: Item[] = [
         <h3 class="h3">Week panel</h3>
         <code>.week-panel</code>
         <p style="max-inline-size: 34em;">
-          One week of services beside the sermon player: prev/next week
-          arrows, then a row per service with its day tile. The playing row's
-          tile fills with the accent and its meta starts with Playing.
+          One week of services beside the sermon player: prev/next week arrows,
+          then a row per service with its day tile. The playing row's tile fills
+          with the accent and its meta starts with Playing.
         </p>
       </header>
       <div class="equal-columns">
         <figure class="flow">
           <figcaption>Light</figcaption>
           <div class="fig-content" data-theme="light">
-            <WeekPanel heading="Aug 30, 2026" previous="#" next="#" items={weekPanelData} />
+            <WeekPanel
+              heading="Aug 30, 2026"
+              previous="#"
+              next="#"
+              items={weekPanelData}
+            />
           </div>
         </figure>
         <figure class="flow">
           <figcaption>Dark · empty week</figcaption>
           <div class="fig-content flow" data-theme="dark">
-            <WeekPanel heading="Aug 30, 2026" previous="#" next="#" items={weekPanelData} />
-            <WeekPanel heading="Dec 27, 2026" previous="#" next="#" items={[]} />
+            <WeekPanel
+              heading="Aug 30, 2026"
+              previous="#"
+              next="#"
+              items={weekPanelData}
+            />
+            <WeekPanel
+              heading="Dec 27, 2026"
+              previous="#"
+              next="#"
+              items={[]}
+            />
           </div>
         </figure>
       </div>
@@ -999,7 +1064,9 @@ const listAData: Item[] = [
         </div>
       </figure>
       <figure class="flow">
-        <figcaption>position="static" · in the flow, above an embedded player</figcaption>
+        <figcaption>
+          position="static" · in the flow, above an embedded player
+        </figcaption>
         <div class="fig-content-b">
           <SiteHeader position="static" />
         </div>
@@ -1041,8 +1108,9 @@ const listAData: Item[] = [
       <header class="flow">
         <h3 class="h3">SEO</h3>
         <p style="max-inline-size: 34em;">
-          BaseLayout uses <code>SEO.astro</code> to set the page title, canonical
-          URL, robots directives, and social-sharing metadata in the document head.
+          BaseLayout uses <code>SEO.astro</code> to set the page title,
+          canonical URL, robots directives, and social-sharing metadata in the
+          document head.
         </p>
       </header>
     </article>
@@ -1051,7 +1119,8 @@ const listAData: Item[] = [
         <h3 class="h3">PostHog</h3>
         <p style="max-inline-size: 34em;">
           BaseLayout loads <code>posthog.astro</code> in the document head to
-          initialize browser analytics when the public token and host are configured.
+          initialize browser analytics when the public token and host are
+          configured.
         </p>
       </header>
     </article>

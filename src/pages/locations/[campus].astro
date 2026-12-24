@@ -1,64 +1,163 @@
 ---
+import {
+  decodeSlug,
+  getEmDashCollection,
+  getEmDashEntry,
+} from "emdash";
+import CampusCallout from "../../components/CampusCallout.astro";
+import CampusDirectory from "../../components/CampusDirectory.astro";
 import CampusGallery from "../../components/CampusGallery.astro";
 import CampusHero from "../../components/CampusHero.astro";
-import CampusLeadership from "../../components/CampusLeadership.astro";
+import CampusLeadership, {
+  type LeadershipProfile,
+} from "../../components/CampusLeadership.astro";
 import CampusVisit from "../../components/CampusVisit.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Tag from "../../components/Tag.astro";
 import Statement from "../../components/Statement.astro";
 import Button from "../../components/Button.astro";
-import Icon from "../../components/Icon.astro";
-import { campusPages } from "../../config/campus-pages";
-import { locations } from "../../config/locations";
+import {
+  campusArtwork,
+  leaderPhotos,
+  type CampusArtwork,
+} from "../../config/campus-artwork";
 import { seo } from "../../config/seo";
+import { campusVisit } from "../../lib/campus-visit";
+import { loadCmsPage } from "../../lib/cms-page";
 
-export function getStaticPaths() {
-  return locations.map((location) => ({
-    params: { campus: location.href.split("/").pop()! },
-    props: { location },
-  }));
+const slug = decodeSlug(Astro.params.campus);
+if (!slug) {
+  Astro.cache.set(false);
+  return Astro.rewrite("/404");
 }
 
-const { location } = Astro.props;
-const campus = campusPages[location.index];
-const otherCampuses = locations.filter(
-  (other) => other.index !== location.index,
-);
-const tampa = location.index === "tp";
-const weeklyLocation = location.index === "sp";
+const {
+  entry: { entry },
+  campuses: { entries: allCampuses },
+} = await loadCmsPage(Astro.cache, "campus", {
+  entry: getEmDashEntry("campuses", slug, { references: { pastors: true } }),
+  campuses: getEmDashCollection("campuses", { orderBy: { sort_order: "asc" } }),
+});
+
+if (allCampuses.length === 0) {
+  throw new Error("campus: campuses collection is empty");
+}
+
+// A slug the collection lacks is a 404. It is not a CMS failure, so no error
+// is raised, but the 404 is kept out of the cache
+if (!entry) {
+  Astro.cache.set(false);
+  return Astro.rewrite("/404");
+}
+
+const { data, edit } = entry;
+// campusArtwork supplies artwork only (photos, galleries, the static map) for
+// blank optional media in the CMS. Text and layout come from the CMS alone.
+const artwork: CampusArtwork | undefined = campusArtwork[data.code];
+if (!artwork) {
+  throw new Error(`campus: unknown campus code "${data.code}"`);
+}
+const tampa = data.code === "tp";
+const weeklyLocation = data.rotates_weekly === true;
+
 const visitHref = weeklyLocation
   ? "mailto:info@revealingtruth.org"
   : "https://www.google.com/maps/search/?api=1&query=" +
-    encodeURIComponent(location.metadata.location);
+    encodeURIComponent(data.full_address);
 const visitLabel = weeklyLocation
   ? "Ask where we’re meeting this Sunday"
   : "Get directions";
-const name = "RTC " + location.title;
+const name = "RTC " + data.title;
 const description =
-  campus.welcome.before + campus.welcome.accent + campus.welcome.after;
+  data.welcome_before + data.welcome_accent + data.welcome_after;
+
+// EmDash returns no pastors both when none are linked and when their lookup
+// fails, so an empty list is an error rather than a section that vanishes
+if (!entry.references?.pastors.entries.length) {
+  throw new Error(`campus: ${data.slug} has no published pastors`);
+}
+const visit = campusVisit(data, artwork.map);
+
+// The static hero's focus and scale belong to the static image, not to a CMS one
+const heroImage = data.hero_image ?? artwork.hero;
+const heroFocus =
+  data.hero_focus ?? (data.hero_image ? "50% 50%" : artwork.heroFocus);
+const heroScale =
+  data.hero_scale ?? (data.hero_image ? undefined : artwork.heroScale);
+
+const gallery = data.gallery?.length
+  ? data.gallery.map((item) => ({
+      image: item.image,
+      caption: item.caption,
+      focus: item.focus ?? undefined,
+    }))
+  : artwork.gallery;
+
+// Bundled photos belong to a person, so they are keyed by the leader's entry id
+// (not position or name). Renaming a leader keeps the photo.
+const pastors: LeadershipProfile[] = entry.references.pastors.entries.map(
+  ({ data: leader, edit: leaderEdit }) => {
+    const name = {
+      before: leader.name_before,
+      accent: leader.name_accent,
+      after: leader.name_after,
+    };
+    const bundledPhoto = leaderPhotos[leader.id];
+    const photo = leader.photo
+      ? {
+          image: leader.photo,
+          alt: leader.photo.alt || leader.display_name,
+          focus: leader.photo_focus ?? bundledPhoto?.focus,
+        }
+      : bundledPhoto;
+
+    return {
+      role: leader.role,
+      name,
+      bio: leader.bio,
+      photo,
+      milestones: leader.milestones,
+      edit: leaderEdit,
+    };
+  },
+);
+
+const otherCampuses = allCampuses
+  .map((campus) => campus.data)
+  .filter((campus) => campus.slug && campus.slug !== data.slug);
 ---
 
-<BaseLayout title={name} description={description}>
-  <main>
+<BaseLayout
+  title={name}
+  description={description}
+  entry={{
+    collection: "campuses",
+    slug: data.slug,
+    data,
+  }}
+>
+  <main {...edit}>
     <CampusHero
-      image={campus.hero}
-      focus={campus.heroFocus}
-      scale={campus.heroScale}
-      tag={`locations · ${location.index}`}
-      title={location.title}
-      gathering={campus.heroGathering}
-      address={campus.heroAddress}
+      image={heroImage}
+      focus={heroFocus}
+      scale={heroScale}
+      tag={`locations · ${data.code}`}
+      title={data.title}
+      gathering={data.hero_gathering}
+      address={data.hero_address}
       addressHref={weeklyLocation ? undefined : visitHref}
     />
     <section class="section" data-padding="compact">
       <div class="wrapper welcome equal-columns" data-align="start">
         <div class="flow welcome-intro">
           <Statement>
-            {campus.welcome.before}
-            <span class="font-accent text-brand">{campus.welcome.accent}</span>
-            {campus.welcome.after}
+            <span {...edit.welcome_before}>{data.welcome_before}</span>
+            <span class="font-accent text-brand" {...edit.welcome_accent}>
+              {data.welcome_accent}
+            </span>
+            <span {...edit.welcome_after}>{data.welcome_after}</span>
           </Statement>
-          <p>{campus.invitation}</p>
+          <p {...edit.invitation}>{data.invitation}</p>
           {!weeklyLocation && (
             <div class="cluster">
               <Button href={visitHref}>{visitLabel}</Button>
@@ -71,31 +170,28 @@ const description =
           )}
         </div>
         <div class="flow welcome-note" id={tampa ? "creative-kids" : undefined}>
-          <Tag>
-            {tampa
-              ? "creative kids"
-              : weeklyLocation
-                ? "weekly updates"
-                : "campus pastors"}
-          </Tag>
-          <h2 class="font-display text-high-contrast">{campus.noteTitle}</h2>
-          <p>{campus.note}</p>
+          {data.note_tag && (
+            <Tag>
+              <span {...edit.note_tag}>{data.note_tag}</span>
+            </Tag>
+          )}
+          <h2 class="font-display text-high-contrast" {...edit.note_title}>
+            {data.note_title}
+          </h2>
+          <p {...edit.note}>{data.note}</p>
           {weeklyLocation && <Button href={visitHref}>{visitLabel}</Button>}
         </div>
       </div>
     </section>
 
-    {!weeklyLocation && campus.map && campus.addressLines && (
+    {visit && (
       <CampusVisit
-        campus={location.index}
-        title={location.title}
+        {...visit}
+        campus={data.code}
+        title={data.title}
         name={name}
-        map={campus.map}
-        coordinates={campus.coordinates}
-        addressLines={campus.addressLines}
-        gatheringLabel={campus.gatheringLabel ?? "Sunday gathering"}
-        time={campus.time}
-        phone={location.metadata.phone}
+        time={data.time}
+        phone={data.phone}
         telephone={seo.telephone}
         directionsHref={visitHref}
       />
@@ -103,104 +199,29 @@ const description =
 
     <CampusGallery
       tampa={tampa}
-      tag={tampa ? "inside the campus" : location.title}
-      photos={campus.gallery}
+      tag={tampa ? "inside the campus" : data.title}
+      photos={gallery}
     />
 
-    <CampusLeadership title={location.title} pastors={campus.pastors} />
+    <CampusLeadership title={data.title} pastors={pastors} />
 
-    <section class="section" data-theme="dark" aria-labelledby="campus-callout">
-      <div class="wrapper campus-callout-layout">
-        <div class="flow campus-callout-intro">
-          <Tag>{tampa ? "midweek online" : "Sunday at " + campus.time}</Tag>
-          <h2
-            class="font-display text-high-contrast campus-callout-heading"
-            id="campus-callout"
-          >
-            {tampa ? "Wednesdays at" : "Join us"}{" "}
-            <span class="font-accent text-brand">
-              {tampa ? "7:00 PM" : "this Sunday"}
-            </span>
-          </h2>
-          <p class="campus-callout-description text-high-contrast">
-            {tampa
-              ? "Let’s get into the Word together, right where you are! Join RTC Tampa Wednesdays at 7:00 PM for our fully online midweek service."
-              : weeklyLocation
-                ? "Reach out to find out where we’re gathering this Sunday at 11:00 AM in St. Petersburg and the surrounding area."
-                : "Pastors Benjamin and Greta look forward to welcoming you at 9:00 AM at " +
-                  location.metadata.location +
-                  "."}
-          </p>
-        </div>
-        <div class="cluster campus-callout-actions">
-          {tampa ? (
-            <>
-              <Button type="accent" href={seo.social.youtube}>
-                <Icon name="youtube" /> YouTube
-              </Button>
-              <Button type="outline" href={seo.social.facebook}>
-                <Icon name="facebook" /> Facebook
-              </Button>
-            </>
-          ) : (
-            <>
-              <Button type="accent" href={visitHref}>
-                {visitLabel}
-              </Button>
-              {!weeklyLocation && (
-                <Button type="outline" href="/live">
-                  Watch online
-                </Button>
-              )}
-            </>
-          )}
-        </div>
-      </div>
-    </section>
+    <CampusCallout
+      title={data.title}
+      time={data.time}
+      fullAddress={data.full_address}
+      weekly={weeklyLocation}
+      visitHref={visitHref}
+      visitLabel={visitLabel}
+      hosts={data.callout_hosts}
+      tag={data.callout_tag}
+      heading={data.callout_heading}
+      headingAccent={data.callout_heading_accent}
+      text={data.callout_text}
+      social={data.callout_social === true}
+      edit={edit}
+    />
 
-    <nav class="campus-directory" aria-labelledby="campus-directory-heading">
-      <div class="wrapper flow">
-        <h2 class="campus-directory-heading" id="campus-directory-heading">
-          More Revealing Truth campuses
-        </h2>
-        <ul class="campus-directory-list equal-columns" role="list">
-          {otherCampuses.map((other) => {
-            const { time, addressLines } = campusPages[other.index];
-
-            return (
-              <li>
-                <a class="campus-directory-link" href={other.href}>
-                  <span
-                    class="campus-directory-index font-accent"
-                    aria-hidden="true"
-                  >
-                    {other.index}
-                  </span>
-                  <span class="campus-directory-details">
-                    <span class="campus-directory-name font-display text-high-contrast">
-                      {other.title}
-                      <svg
-                        aria-hidden="true"
-                        viewBox="0 0 16 16"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                      >
-                        <path d="M2 8h11M8 3l5 5-5 5" />
-                      </svg>
-                    </span>
-                    <span class="campus-directory-meta">
-                      {other.index === "tp" ? "Sundays" : "Sunday"} · {time} ·{" "}
-                      {addressLines?.[0] ?? other.metadata.location}
-                    </span>
-                  </span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </nav>
+    <CampusDirectory campuses={otherCampuses} />
   </main>
 </BaseLayout>
 
@@ -228,128 +249,7 @@ const description =
     text-align: center;
   }
 
-  .campus-callout-layout {
-    display: grid;
-    align-items: center;
-    gap: var(--size-500);
-  }
-
-  .campus-callout-intro {
-    --flow-space: var(--size-400);
-  }
-
-  .campus-callout-heading {
-    font-size: clamp(var(--fs-600), 8.5vw, var(--fs-800));
-    text-wrap: balance;
-  }
-
-  .campus-callout-description {
-    max-inline-size: 65ch;
-  }
-
-  .campus-callout-actions {
-    --cluster-gap: var(--size-300);
-    --icon-size: 1rem;
-
-    padding-block-start: var(--size-500);
-    border-block-start: var(--border-width-hairline) solid var(--border-subtle);
-  }
-
-  .campus-callout-actions :global(.button) {
-    padding-inline: 1.75em;
-    text-align: center;
-  }
-
-  .campus-directory {
-    --flow-space: var(--size-400);
-    padding-block: clamp(var(--size-600), 3.25vw, var(--size-700));
-  }
-
-  .campus-directory > .wrapper {
-    --wrapper-padding: clamp(var(--size-500), 4.5vw, var(--size-800));
-  }
-
-  .campus-directory-heading {
-    color: var(--text-main);
-    font-family: var(--ff-ui);
-    font-size: 0.625rem;
-    font-weight: var(--fw-bold);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .campus-directory-list {
-    --column-gap: 0;
-  }
-
-  .campus-directory-list li + li {
-    margin-block-start: var(--size-400);
-    padding-block-start: var(--size-400);
-    border-block-start: var(--border-width-hairline) solid var(--border-subtle);
-  }
-
-  .campus-directory-link {
-    display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
-    gap: var(--size-400);
-    align-items: baseline;
-    color: var(--text-high-contrast);
-    text-decoration: none;
-  }
-
-  .campus-directory-link:is(:hover, :focus-visible) .campus-directory-name {
-    color: var(--text-brand);
-  }
-
-  .campus-directory-link:focus-visible {
-    outline: var(--border-width-2) solid var(--text-brand);
-    outline-offset: var(--size-100);
-  }
-
-  .campus-directory-index {
-    font-size: var(--font-size-regular);
-  }
-
-  .campus-directory-details {
-    display: grid;
-    gap: var(--size-200);
-  }
-
-  .campus-directory-name {
-    display: flex;
-    align-items: center;
-    gap: var(--size-100);
-    font-size: clamp(1.125rem, 5.5vw, 1.25rem);
-    line-height: var(--lh-heading);
-  }
-
-  .campus-directory-name svg {
-    flex-shrink: 0;
-    inline-size: 0.85em;
-    block-size: 0.85em;
-  }
-
-  .campus-directory-meta {
-    color: var(--text-main);
-    font-family: var(--ff-ui);
-    font-size: 0.75rem;
-    line-height: 1.4;
-  }
-
   @media (width > 720px) {
-    .campus-directory-list li:first-child {
-      padding-inline-end: var(--size-500);
-    }
-
-    .campus-directory-list li + li {
-      margin-block-start: 0;
-      padding-block-start: 0;
-      padding-inline-start: var(--size-500);
-      border-block-start: 0;
-      border-inline-start: var(--border-width-hairline) solid
-        var(--border-subtle);
-    }
-
     .welcome {
       --column-gap: clamp(var(--size-600), 5vw, var(--size-900));
       grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
@@ -361,20 +261,6 @@ const description =
       border-block-start: 0;
       border-inline-start: var(--border-width-hairline) solid
         var(--border-subtle);
-    }
-  }
-
-  @media (width > 1080px) {
-    .campus-callout-layout {
-      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-      gap: var(--size-700);
-    }
-
-    .campus-callout-actions {
-      padding-block: var(--size-200);
-      padding-inline-start: var(--size-600);
-      border-block-start: 0;
-      border-inline-start: var(--border-width-hairline) solid var(--text-brand);
     }
   }
 </style>

@@ -1,20 +1,65 @@
 ---
 import type { ComponentProps } from "astro/types";
 import { Font } from "astro:assets";
+import { createPublicPageContext } from "emdash/page";
+import { EmDashBodyEnd, EmDashHead } from "emdash/ui/hooks";
 import "../styles/global.css";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SEO from "../components/SEO.astro";
+import SocialMeta from "../components/SocialMeta.astro";
 import ConnectWidget from "../components/ConnectWidget.astro";
 import PostHog from "../components/posthog.astro";
+import {
+  resolvePageMeta,
+  type PageSeoProps,
+  type SeoPanel,
+} from "../lib/page-meta";
 
-type Props = ComponentProps<typeof SEO> &
+type Props = PageSeoProps &
   ComponentProps<typeof SiteHeader> & {
     /** The corner Connect widget; off where the page is the form itself */
     connect?: boolean;
+    /**
+     * The CMS entry this page rendered, with its database row id. Enables
+     * EmDash's head and body hooks, which then render the shared metadata.
+     */
+    entry?: {
+      collection: string;
+      slug: string | null;
+      data: {
+        id: string;
+        seo?: SeoPanel;
+      };
+    };
   };
 
-const { position, connect = true, ...seoProps } = Astro.props;
+const { position, connect = true, entry, ...seoProps } = Astro.props;
+// Falls back to the request origin when `site` is unset in astro.config
+const meta = resolvePageMeta(
+  seoProps,
+  Astro.url.pathname,
+  Astro.site ?? Astro.url,
+  entry?.data.seo,
+);
+const pageContext = entry
+  ? createPublicPageContext({
+      Astro,
+      kind: "content",
+      pageType: "website",
+      title: meta.fullTitle,
+      pageTitle: meta.fullTitle,
+      description: meta.description,
+      canonical: meta.canonical,
+      image: meta.image,
+      content: {
+        collection: entry.collection,
+        id: entry.data.id,
+        slug: entry.slug,
+      },
+      seo: { robots: meta.noindex ? "noindex, nofollow" : null },
+    })
+  : null;
 ---
 
 <!doctype html>
@@ -22,7 +67,12 @@ const { position, connect = true, ...seoProps } = Astro.props;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <SEO {...seoProps} />
+    <SEO meta={meta} />
+    {pageContext ? (
+      <EmDashHead page={pageContext} />
+    ) : (
+      <SocialMeta meta={meta} />
+    )}
     <Font cssVariable="--font-archivo" preload />
     <Font
       cssVariable="--font-instrument-serif"
@@ -38,5 +88,6 @@ const { position, connect = true, ...seoProps } = Astro.props;
     <slot />
     <SiteFooter />
     {connect && <ConnectWidget />}
+    {pageContext && <EmDashBodyEnd page={pageContext} />}
   </body>
 </html>

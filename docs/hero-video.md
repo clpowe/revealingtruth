@@ -1,15 +1,37 @@
 # Hero video
 
-The hero plays ordinary MP4 files from the `revealingtruth-media` R2 bucket.
-Its existing styling and priority image are unchanged. The browser selects a
-720p rendition on viewports up to 767px and a 1080p rendition otherwise, once
+## Where the hero video comes from
+
+Hero videos are managed in EmDash: Pages > Home. The fields are defined in
+`seed/seed.json` (the `pages` collection):
+
+- `hero_video_desktop`: 1080p MP4 for desktop (file field, `video/mp4` or `video/webm`)
+- `hero_video_mobile`: 720p MP4 for viewports up to 767px (optional)
+- `hero_poster`: image shown before playback starts (also the reduced-motion and Save-Data image)
+
+When the Home page has a published video, the homepage uses it. Uploads made in
+EmDash are served from `/_emdash/api/media/file/` through the Worker, which reads
+the `revealingtruth-media` R2 bucket through the `MEDIA` binding in `wrangler.jsonc`.
+
+`src/config/hero-video.ts` is the fallback. It is used only when the Home page
+has no published video, and it points at the public `r2.dev` files under
+`hero/`. Changing it does not change the CMS video.
+
+Note: if only `hero_video_mobile` is set, desktop viewers get no video, because
+the code only adds a desktop source when `hero_video_desktop` is set. Set both.
+
+The encode and upload steps below still apply to the fallback files. CMS
+uploads can use the same encoded MP4s.
+
+The hero still uses the existing styling and priority image. The browser selects
+a 720p rendition on viewports up to 767px and a 1080p rendition otherwise, once
 per page load. It never switches downloads when the viewport resizes.
 
-Current public preview origin:
+Current fallback public origin:
 `https://pub-67c32fbe2c6e4b858c94913f928e6e5f.r2.dev`.
 The bucket's development URL is enabled for these public media files.
 
-## Encode and upload
+## Encode and upload (fallback files)
 
 FFmpeg and FFprobe are required. Encode from the original 1080p source:
 
@@ -34,14 +56,19 @@ this in the build environment variables, not just Worker runtime variables.
 This is a public build-time setting; restart development or rebuild after
 changing it. An explicitly empty value renders only the existing image.
 
-The bucket must permit public reads for the browser to play these videos.
+The bucket must permit public reads for the browser to play the fallback files.
 For previews, its public `r2.dev` URL can be enabled. That endpoint is rate
 limited and has no Cloudflare CDN cache. Before launch, attach a custom domain
 to the bucket, configure caching, and replace the environment value with that
 domain. Disable the development URL when it is no longer needed.
 
-No Worker proxy or R2 binding is needed: the browser requests the files
-directly. Ordinary video playback does not require cross-origin credentials.
+The `r2.dev` URL exposes the whole bucket, including EmDash `backups/` and
+`transfers/` objects. See `docs/emdash.md` before relying on it.
+
+Fallback files need no Worker proxy: the browser requests them directly from
+`r2.dev` (no R2 binding involved). CMS uploads are the opposite: they go through
+`/_emdash/api/media/file/`, which needs the Worker and the `MEDIA` binding.
+Ordinary video playback does not require cross-origin credentials.
 
 ## Playback behavior
 

@@ -1,10 +1,10 @@
 ---
-import { Image } from "astro:assets";
-import type { ImageMetadata } from "astro";
+import type { AnyImage } from "../lib/emdash-media";
+import SiteImage from "./SiteImage.astro";
 import Tag from "./Tag.astro";
 
 interface Props {
-  image: ImageMetadata;
+  image: AnyImage;
   focus: string;
   /** Slight zoom when a source photo carries baked-in rounded corners */
   scale?: number;
@@ -28,11 +28,10 @@ const mediaStyle = [
 <section class="campus-hero" data-theme="dark">
   <div class="campus-hero__media-frame">
     {/* LCP element: priority emits eager loading, sync decoding, and fetchpriority="high" */}
-    <Image
+    <SiteImage
       class="campus-hero__media"
-      src={image}
+      image={image}
       alt=""
-      layout="full-width"
       sizes="(width > 1080px) 72vw, 100vw"
       style={mediaStyle}
       priority

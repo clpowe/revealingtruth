@@ -17,7 +17,7 @@ Descriptions here come from an earlier review; confirm each against the code bef
 - A cron (`*/5 * * * *`) calls `refreshSermons` in `src/workers.ts`, which calls `syncSermons` in `src/config/sermons.ts` (389 lines). It reads the channel's live-streams playlist from the YouTube API, re-reads every page once a day to catch renames and deletions, keeps three calendar years, and stores everything as one JSON blob in KV under `sermonsKey`.
 - On every page render, `toSermons()` derives each sermon's details: kind (Sunday, Wednesday, special) from stream day, time and length; title, series, part and speaker from the YouTube title with regexes; series part numbers from date gaps (a 35-day gap ends a series). Streams under 35 minutes are excluded.
 - Wrong guesses are corrected in `src/config/sermon-overrides.ts`, which requires a deploy.
-- `src/pages/sermons.astro` and `src/config/sermon-view.ts` render the archive. `src/workers.ts` edge-caches `/sermons` for 5 minutes.
+- `src/pages/sermons.astro` and `src/config/sermon-view.ts` render the archive. The `/sermons` route rule in `astro.config.mjs` caches it for 5 minutes.
 - Tests: `src/config/sermons.test.ts`, `src/config/sermon-view.test.ts`.
 
 ## Decisions already made

@@ -1,14 +1,25 @@
 ---
 import { Image } from "astro:assets";
+import type { EditProxy, PortableTextBlock } from "emdash";
+import { PortableText } from "emdash/ui";
 import logo from "../assets/logo/revealing-truth-logo.svg";
-import type { CampusPastor } from "../config/campus-pages";
+import type { AnyImage } from "../lib/emdash-media";
 import Media from "./Media.astro";
 import Milestone from "./Milestone.astro";
 import Tag from "./Tag.astro";
 
+export interface LeadershipProfile {
+  role: string;
+  name: { before: string; accent: string; after?: string };
+  bio: PortableTextBlock[];
+  photo?: { image: AnyImage; alt: string; focus?: string };
+  milestones?: { value: string; note: string }[];
+  edit: EditProxy;
+}
+
 interface Props {
   title: string;
-  pastors: CampusPastor[];
+  pastors: LeadershipProfile[];
 }
 
 const { title, pastors } = Astro.props;
@@ -28,15 +39,17 @@ const { title, pastors } = Astro.props;
       </a>
     </header>
     <div class="campus-leadership__profiles equal-columns" data-align="start">
-      {pastors.map(({ name, role, bio, photo, milestones }) => (
-        <article class="campus-leadership__profile">
+      {pastors.map(({ name, role, bio, photo, milestones, edit }) => (
+        <article class="campus-leadership__profile" {...edit}>
           {photo ? (
             <Media
               src={photo.image}
               alt={photo.alt}
               shape="rounded"
               sizes="(width > 1440px) 624px, (width > 720px) 50vw, 100vw"
-              style={photo.focus ? `object-position: ${photo.focus};` : undefined}
+              style={
+                photo.focus ? `object-position: ${photo.focus};` : undefined
+              }
             />
           ) : (
             <div class="campus-leadership__photo-placeholder">
@@ -45,16 +58,24 @@ const { title, pastors } = Astro.props;
           )}
           <div class="campus-leadership__bio">
             <div class="campus-leadership__identity flow">
-              <Tag>{role}</Tag>
+              <span class="campus-leadership__role" {...edit.role}>
+                <Tag>{role}</Tag>
+              </span>
               <h3 class="campus-leadership__name text-high-contrast">
-                {name.before} <span class="font-accent">{name.accent}</span>
-                {name.after && ` ${name.after}`}
+                <span {...edit.name_before}>{name.before}</span>{" "}
+                <span class="font-accent" {...edit.name_accent}>
+                  {name.accent}
+                </span>
+                {name.after && (
+                  <>
+                    {" "}
+                    <span {...edit.name_after}>{name.after}</span>
+                  </>
+                )}
               </h3>
             </div>
-            <div class="campus-leadership__story flow">
-              {bio.map((paragraph) => (
-                <p>{paragraph}</p>
-              ))}
+            <div class="campus-leadership__story flow" {...edit.bio}>
+              <PortableText value={bio} />
               {milestones?.map(({ value, note }) => (
                 <Milestone value={value}>{note}</Milestone>
               ))}
@@ -129,6 +150,10 @@ const { title, pastors } = Astro.props;
 
   .campus-leadership__identity {
     --flow-space: var(--size-300);
+  }
+
+  .campus-leadership__role {
+    display: inline-flex;
   }
 
   .campus-leadership__story {

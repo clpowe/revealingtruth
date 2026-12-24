@@ -2,16 +2,20 @@ import type { APIRoute } from "astro";
 
 export const prerender = true;
 
-const getRobotsTxt = (sitemapURL: URL) => `User-agent: *
+const getRobotsTxt = (sitemapURLs: URL[]) => `User-agent: *
 Allow: /
 Disallow: /components
+Disallow: /_emdash/
 
-Sitemap: ${sitemapURL.href}
+${sitemapURLs.map((sitemapURL) => `Sitemap: ${sitemapURL.href}`).join("\n")}
 `;
 
 export const GET: APIRoute = ({ site }) => {
-  const sitemapURL = new URL("sitemap-index.xml", site);
-  return new Response(getRobotsTxt(sitemapURL), {
+  const sitemapURLs = [
+    new URL("sitemap-index.xml", site),
+    new URL("sitemap-campuses.xml", site),
+  ];
+  return new Response(getRobotsTxt(sitemapURLs), {
     headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
 };

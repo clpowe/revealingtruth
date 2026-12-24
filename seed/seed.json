@@ -1,0 +1,843 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "defaultLocale": "en",
+  "meta": {
+    "name": "Revealing Truth Church",
+    "description": "Pilot content model for campuses, leadership, homepage hero video, and pages."
+  },
+  "settings": {
+    "title": "Revealing Truth Church",
+    "tagline": "Revealing Truth Church gathers in Tampa, Wesley Chapel and St. Petersburg. Join us Sunday for worship, Bible teaching and a church family to grow with.",
+    "timezone": "America/New_York",
+    "social": {
+      "facebook": "https://www.facebook.com/revealingtruth",
+      "instagram": "https://www.instagram.com/revealingtruth",
+      "youtube": "https://www.youtube.com/revealingtruthonline"
+    }
+  },
+  "relations": [
+    {
+      "slug": "campus_pastors",
+      "parentCollection": "campuses",
+      "childCollection": "leaders",
+      "parentLabel": "Campuses",
+      "parentLabelSingular": "Campus",
+      "childLabel": "Pastors",
+      "childLabelSingular": "Pastor",
+      "maxChildrenPerParent": null,
+      "maxParentsPerChild": null
+    }
+  ],
+  "collections": [
+    {
+      "slug": "leaders",
+      "label": "Leaders",
+      "labelSingular": "Leader",
+      "description": "Pastoral leadership profiles shown on campus and about pages.",
+      "routable": false,
+      "supports": ["drafts", "revisions"],
+      "titleField": "display_name",
+      "sortOrder": 1,
+      "admin": {
+        "listColumns": ["role", "sort_order"]
+      },
+      "fields": [
+        { "slug": "display_name", "label": "Display Name", "type": "string", "required": true },
+        { "slug": "role", "label": "Role", "type": "string", "required": true },
+        {
+          "slug": "name_before",
+          "label": "Name (Before Accent)",
+          "type": "string",
+          "required": true
+        },
+        { "slug": "name_accent", "label": "Name (Accent)", "type": "string", "required": true },
+        { "slug": "name_after", "label": "Name (After Accent)", "type": "string" },
+        { "slug": "bio", "label": "Biography", "type": "portableText", "required": true },
+        {
+          "slug": "photo",
+          "label": "Photo",
+          "type": "image",
+          "validation": { "allowedMimeTypes": ["image/"] }
+        },
+        { "slug": "photo_focus", "label": "Photo Focus (CSS object-position)", "type": "string" },
+        {
+          "slug": "milestones",
+          "label": "Milestones",
+          "type": "repeater",
+          "validation": {
+            "maxItems": 10,
+            "subFields": [
+              { "slug": "value", "label": "Year / Value", "type": "string", "required": true },
+              { "slug": "note", "label": "Note", "type": "text", "required": true }
+            ]
+          }
+        },
+        {
+          "slug": "sort_order",
+          "label": "Sort Order",
+          "type": "integer",
+          "defaultValue": 0,
+          "indexed": true
+        }
+      ]
+    },
+    {
+      "slug": "campuses",
+      "label": "Campuses",
+      "labelSingular": "Campus",
+      "description": "Church locations, service times, addresses, galleries, and campus leadership.",
+      "urlPattern": "/locations/{slug}",
+      "routable": true,
+      "supports": ["drafts", "revisions", "seo"],
+      "titleField": "title",
+      "sortOrder": 2,
+      "admin": {
+        "listColumns": ["code", "short_time", "sort_order"]
+      },
+      "fields": [
+        { "slug": "title", "label": "Campus Name", "type": "string", "required": true },
+        {
+          "slug": "code",
+          "label": "Campus Code",
+          "type": "select",
+          "required": true,
+          "validation": { "options": ["tp", "wc", "sp"] }
+        },
+        {
+          "slug": "sort_order",
+          "label": "Sort Order",
+          "type": "integer",
+          "defaultValue": 0,
+          "indexed": true
+        },
+        {
+          "slug": "short_time",
+          "label": "Short Service Time (List Card)",
+          "type": "string",
+          "required": true
+        },
+        { "slug": "time", "label": "Service Times", "type": "string", "required": true },
+        { "slug": "gathering_label", "label": "Gathering Label", "type": "string" },
+        { "slug": "full_address", "label": "Full Address", "type": "string", "required": true },
+        { "slug": "address_line_1", "label": "Address Line 1", "type": "string" },
+        { "slug": "address_line_2", "label": "Address Line 2", "type": "string" },
+        { "slug": "phone", "label": "Phone", "type": "string", "required": true },
+        {
+          "slug": "rotates_weekly",
+          "label": "Meeting Location Varies Weekly",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        { "slug": "lat", "label": "Map Latitude", "type": "number" },
+        { "slug": "lng", "label": "Map Longitude", "type": "number" },
+        { "slug": "map_zoom", "label": "Map Zoom", "type": "integer", "defaultValue": 15 },
+        {
+          "slug": "hero_image",
+          "label": "Hero Image",
+          "type": "image",
+          "validation": { "allowedMimeTypes": ["image/"] }
+        },
+        {
+          "slug": "hero_focus",
+          "label": "Hero Focus (CSS object-position)",
+          "type": "string",
+          "defaultValue": "50% 50%"
+        },
+        { "slug": "hero_scale", "label": "Hero Scale", "type": "number" },
+        {
+          "slug": "hero_gathering",
+          "label": "Hero Gathering Text",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "hero_address",
+          "label": "Hero Address Text",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "welcome_before",
+          "label": "Welcome Headline (Before Accent)",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "welcome_accent",
+          "label": "Welcome Headline (Accent)",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "welcome_after",
+          "label": "Welcome Headline (After Accent)",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "invitation",
+          "label": "Invitation Paragraph",
+          "type": "text",
+          "required": true,
+          "options": { "rows": 4 }
+        },
+        { "slug": "note_title", "label": "Note Heading", "type": "string", "required": true },
+        {
+          "slug": "note",
+          "label": "Note Body",
+          "type": "text",
+          "required": true,
+          "options": { "rows": 4 }
+        },
+        {
+          "slug": "note_tag",
+          "label": "Note Tag (small label above the note; blank shows none)",
+          "type": "string"
+        },
+        {
+          "slug": "callout_hosts",
+          "label": "Banner Hosts (e.g. Pastors Benjamin and Greta; blank says We)",
+          "type": "string"
+        },
+        {
+          "slug": "callout_tag",
+          "label": "Banner Tag (blank says Sunday at the service time)",
+          "type": "string"
+        },
+        {
+          "slug": "callout_heading",
+          "label": "Banner Heading (blank says Join us)",
+          "type": "string"
+        },
+        {
+          "slug": "callout_heading_accent",
+          "label": "Banner Heading Accent (blank says this Sunday)",
+          "type": "string"
+        },
+        {
+          "slug": "callout_text",
+          "label": "Banner Text (blank writes the Sunday invitation)",
+          "type": "text",
+          "options": { "rows": 3 }
+        },
+        {
+          "slug": "callout_social",
+          "label": "Banner Shows YouTube and Facebook Buttons",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "slug": "gallery",
+          "label": "Campus Gallery",
+          "type": "repeater",
+          "validation": {
+            "maxItems": 16,
+            "subFields": [
+              {
+                "slug": "image",
+                "label": "Photo",
+                "type": "image",
+                "required": true,
+                "validation": { "allowedMimeTypes": ["image/"] }
+              },
+              { "slug": "caption", "label": "Caption", "type": "string", "required": true },
+              { "slug": "focus", "label": "Photo Focus (e.g. 50% 30%)", "type": "string" }
+            ]
+          }
+        },
+        {
+          "slug": "pastors",
+          "label": "Campus Pastors",
+          "type": "reference",
+          "validation": { "relation": "campus_pastors" }
+        }
+      ]
+    },
+    {
+      "slug": "pages",
+      "label": "Pages",
+      "labelSingular": "Page",
+      "description": "Site pages, including the Homepage hero media and Privacy Policy.",
+      "urlPattern": "/{slug}",
+      "routable": true,
+      "supports": ["drafts", "revisions", "seo"],
+      "titleField": "title",
+      "sortOrder": 3,
+      "fields": [
+        { "slug": "title", "label": "Title", "type": "string", "required": true },
+        { "slug": "updated_label", "label": "Last Updated Date (YYYY-MM-DD)", "type": "string" },
+        { "slug": "content", "label": "Content", "type": "portableText" },
+        {
+          "slug": "hero_poster",
+          "label": "Hero Poster Image (Home)",
+          "type": "image",
+          "validation": { "allowedMimeTypes": ["image/"] }
+        },
+        {
+          "slug": "hero_video_desktop",
+          "label": "Hero Video — Desktop 1080p (Home)",
+          "type": "file",
+          "validation": { "allowedMimeTypes": ["video/mp4", "video/webm"] }
+        },
+        {
+          "slug": "hero_video_mobile",
+          "label": "Hero Video — Mobile 720p (Home, optional)",
+          "type": "file",
+          "validation": { "allowedMimeTypes": ["video/mp4", "video/webm"] }
+        }
+      ]
+    }
+  ],
+  "content": {
+    "leaders": [
+      {
+        "id": "leader-deborah-powe",
+        "status": "published",
+        "data": {
+          "display_name": "Pastor Deborah H. Powe",
+          "role": "co-founder & overseer",
+          "name_before": "Pastor",
+          "name_accent": "Deborah",
+          "name_after": "H. Powe",
+          "bio": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Pastor Deborah co-founded the church with the late Pastor Greg Powe in 1991. She continues to teach God’s Word and help people understand the depth of His love and grace."
+                }
+              ]
+            }
+          ],
+          "sort_order": 1
+        }
+      },
+      {
+        "id": "leader-bryan-rashida-powe",
+        "status": "published",
+        "data": {
+          "display_name": "Pastors Bryan & Rashida Powe",
+          "role": "senior pastors",
+          "name_before": "Pastors Bryan & Rashida",
+          "name_accent": "Powe",
+          "bio": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Pastors Bryan and Rashida are passionate about helping people know God personally, experience His love, and use the gifts He’s given them to share that love with others."
+                }
+              ]
+            }
+          ],
+          "sort_order": 2
+        }
+      },
+      {
+        "id": "leader-benjamin-greta-smith",
+        "status": "published",
+        "data": {
+          "display_name": "Pastors Benjamin & Greta Smith",
+          "role": "campus pastors",
+          "name_before": "Pastors Benjamin & Greta",
+          "name_accent": "Smith",
+          "photo_focus": "50% 25%",
+          "bio": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Pastors Benjamin and Greta Smith have led RTC Wesley Chapel since 2017. Before becoming campus pastors, they served in several areas of Revealing Truth Church, including leading ministries for children and young people from the nursery through college."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "As parents, grandparents, and godparents, the Smiths care deeply about helping families grow stronger. That heart for families continues to shape how they serve the Wesley Chapel community."
+                }
+              ]
+            }
+          ],
+          "milestones": [
+            { "value": "2017", "note": "Leading RTC Wesley Chapel as campus pastors" }
+          ],
+          "sort_order": 3
+        }
+      },
+      {
+        "id": "leader-lamar-yeneka-mills",
+        "status": "published",
+        "data": {
+          "display_name": "Pastors Lamar & Yeneka Mills",
+          "role": "campus pastors",
+          "name_before": "Pastors Lamar & Yeneka",
+          "name_accent": "Mills",
+          "photo_focus": "50% 12%",
+          "bio": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Pastors Lamar and Yeneka Mills have served as the St. Petersburg Campus Pastors of Revealing Truth Church since 2017. They love teaching God’s Word in a way people can understand and put into practice."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Pastor Lamar grew up in St. Petersburg and graduated from Lakewood High School. Both pastors joined the church in 2005 and served in prayer, new member orientation, and youth ministry. Since the campus relaunched, they’ve partnered with day care centers and elementary schools to serve local children and families."
+                }
+              ]
+            }
+          ],
+          "milestones": [
+            {
+              "value": "2005",
+              "note": "Joined RTC and served in prayer, orientation, and youth ministry"
+            },
+            { "value": "2017", "note": "Became St. Petersburg campus pastors" }
+          ],
+          "sort_order": 4
+        }
+      }
+    ],
+    "campuses": [
+      {
+        "id": "campus-tampa",
+        "slug": "tampa",
+        "status": "published",
+        "data": {
+          "title": "Tampa",
+          "code": "tp",
+          "sort_order": 1,
+          "short_time": "Sun 9:00 & 11:00AM",
+          "time": "9:00 AM & 11:00 AM",
+          "gathering_label": "Sunday gatherings",
+          "full_address": "5201 N. Armenia Ave. Tampa, FL 33603",
+          "address_line_1": "5201 N. Armenia Avenue",
+          "address_line_2": "Tampa, FL 33603",
+          "phone": "(813) 354-1135",
+          "rotates_weekly": false,
+          "lat": 27.993877,
+          "lng": -82.484392,
+          "map_zoom": 15,
+          "hero_focus": "78% 15%",
+          "hero_gathering": "Sunday Gatherings · 9:00 AM & 11:00 AM",
+          "hero_address": "5201 N. Armenia Avenue, Tampa, FL 33603",
+          "welcome_before": "At RTC Tampa, we gather to ",
+          "welcome_accent": "worship,",
+          "welcome_after": " get into the Word, and encourage one another as we follow Jesus.",
+          "invitation": "Come on your own, bring the family, or invite someone to sit with you. We’d love to meet you.",
+          "note_title": "Coming with children?",
+          "note": "Creative Kids serves children ages 6 weeks through 5th grade during both Sunday gatherings. Start in the lobby and we’ll help you find the right check-in desk.",
+          "note_tag": "creative kids",
+          "callout_tag": "midweek online",
+          "callout_heading": "Wednesdays at",
+          "callout_heading_accent": "7:00 PM",
+          "callout_text": "Let’s get into the Word together, right where you are! Join RTC Tampa Wednesdays at 7:00 PM for our fully online midweek service.",
+          "callout_social": true,
+          "pastors": ["$ref:leader-deborah-powe", "$ref:leader-bryan-rashida-powe"]
+        }
+      },
+      {
+        "id": "campus-wesley-chapel",
+        "slug": "wesley-chapel",
+        "status": "published",
+        "data": {
+          "title": "Wesley Chapel",
+          "code": "wc",
+          "sort_order": 2,
+          "short_time": "Sun 9:00AM",
+          "time": "9:00 AM",
+          "gathering_label": "Sunday gathering",
+          "full_address": "2644 Cypress Ridge Blvd, Suite 102, Wesley Chapel, FL 33544",
+          "address_line_1": "2644 Cypress Ridge Blvd, Suite 102",
+          "address_line_2": "Wesley Chapel, FL 33544",
+          "phone": "(813) 354-1135",
+          "rotates_weekly": false,
+          "lat": 28.192523,
+          "lng": -82.377772,
+          "map_zoom": 15,
+          "hero_focus": "60% 35%",
+          "hero_gathering": "Sunday Gathering · 9:00 AM",
+          "hero_address": "2644 Cypress Ridge Blvd, Suite 102, Wesley Chapel, FL 33544",
+          "welcome_before": "There’s something special about seeing a ",
+          "welcome_accent": "familiar face",
+          "welcome_after": " on a Sunday morning.",
+          "invitation": "At RTC Wesley Chapel, we’d love to get to know you as we worship together and learn how to put God’s Word into practice throughout the week.",
+          "note_title": "Pastors Benjamin & Greta Smith",
+          "note": "Pastors Benjamin and Greta look forward to welcoming you. They’ve served the Wesley Chapel community since 2017.",
+          "note_tag": "campus pastors",
+          "callout_hosts": "Pastors Benjamin and Greta",
+          "pastors": ["$ref:leader-benjamin-greta-smith"]
+        }
+      },
+      {
+        "id": "campus-st-petersburg",
+        "slug": "st-petersburg",
+        "status": "published",
+        "data": {
+          "title": "St. Petersburg",
+          "code": "sp",
+          "sort_order": 3,
+          "short_time": "Sun 11:00AM",
+          "time": "11:00 AM",
+          "full_address": "Meeting location varies by week",
+          "phone": "(813) 354-1135",
+          "rotates_weekly": true,
+          "hero_focus": "50% 50%",
+          "hero_scale": 1.07,
+          "hero_gathering": "Sunday Gathering · 11:00 AM",
+          "hero_address": "Meeting Location · Varies by week",
+          "welcome_before": "Led by Pastors Lamar and Yeneka Mills, RTC St. Petersburg gathers in ",
+          "welcome_accent": "St. Petersburg",
+          "welcome_after": " and the surrounding area.",
+          "invitation": "Come worship with us, get into God’s Word, and get to know the people you’ll be doing life with. We’d love to see you there!",
+          "note_title": "How Sunday locations work",
+          "note": "Our St. Petersburg campus meets at local community and park spaces across the city. Email info@revealingtruth.org and we’ll share this Sunday’s exact location.",
+          "note_tag": "weekly updates",
+          "pastors": ["$ref:leader-lamar-yeneka-mills"]
+        }
+      }
+    ],
+    "pages": [
+      {
+        "id": "page-home",
+        "slug": "home",
+        "status": "published",
+        "data": {
+          "title": "Home"
+        }
+      },
+      {
+        "id": "page-privacy",
+        "slug": "privacy",
+        "status": "published",
+        "data": {
+          "title": "Privacy Policy",
+          "updated_label": "2026-10-24",
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Revealing Truth Ministries (“Revealing Truth Church,” “we,” “us”) respects your privacy. This policy explains what information we collect through revealingtruth.org, how we use it, and the choices you have. We keep it short because we collect very little."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [{ "_type": "span", "text": "The short version" }]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "You can browse this website without giving us any personal information."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "We don’t use advertising trackers, analytics cookies or marketing pixels."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                { "_type": "span", "text": "We never sell, rent or trade your information." }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Online giving is handled by Pushpay. We never see your card or bank details."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [{ "_type": "span", "text": "Information we collect" }]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [{ "_type": "span", "text": "When you visit the site" }]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Like every website, our hosting provider, Cloudflare, receives basic technical information each time a page loads: your IP address, browser and device type, the page requested and the time of the request. This is used to deliver the site, keep it secure and fix errors. These logs are kept for a short period and are not used to identify you."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [{ "_type": "span", "text": "When you give online" }]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_key": "pushpay-privacy",
+                  "_type": "link",
+                  "href": "https://pushpay.com/legal-center/privacy/"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Our Give button takes you to Pushpay, a payment provider built for churches. Pushpay collects your payment details directly and processes them under its own "
+                },
+                { "_type": "span", "text": "privacy policy", "marks": ["pushpay-privacy"] },
+                {
+                  "_type": "span",
+                  "text": ". We receive your name, contact details and gift history so we can process your gift, send giving statements for tax purposes and answer questions about your giving. We do not receive or store your card or bank account numbers."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h3",
+              "children": [{ "_type": "span", "text": "When you contact us" }]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "If you call, write or talk with us, we keep the information you choose to share, such as your name, phone number, email address or a prayer request, so we can respond and care for you. Prayer requests are shared only with the pastors and prayer team who need them, and never posted publicly without your permission."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [{ "_type": "span", "text": "Cookies" }]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "This website does not set cookies of its own. Cloudflare may set a strictly necessary security cookie to tell people apart from automated bot traffic. It contains no personal information and is not used for advertising. Our fonts are hosted on our own site, so loading a page does not send your information to font services."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [{ "_type": "span", "text": "Who we share information with" }]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "We share information only with services that help us run the church:"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "markDefs": [
+                {
+                  "_key": "cf-privacy",
+                  "_type": "link",
+                  "href": "https://www.cloudflare.com/privacypolicy/"
+                }
+              ],
+              "children": [
+                { "_type": "span", "text": "Cloudflare", "marks": ["strong"] },
+                { "_type": "span", "text": " hosts this website and its videos (" },
+                { "_type": "span", "text": "privacy policy", "marks": ["cf-privacy"] },
+                { "_type": "span", "text": ")." }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "listItem": "bullet",
+              "level": 1,
+              "markDefs": [
+                {
+                  "_key": "pushpay-privacy-2",
+                  "_type": "link",
+                  "href": "https://pushpay.com/legal-center/privacy/"
+                }
+              ],
+              "children": [
+                { "_type": "span", "text": "Pushpay", "marks": ["strong"] },
+                { "_type": "span", "text": " processes online gifts (" },
+                { "_type": "span", "text": "privacy policy", "marks": ["pushpay-privacy-2"] },
+                { "_type": "span", "text": ")." }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "We may also disclose information if the law requires it, or to protect the safety of someone in our church community."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Links to our YouTube, Instagram and Facebook pages take you to those services, where their own privacy policies apply."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [{ "_type": "span", "text": "Children" }]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "This website is not directed at children under 13, and we do not knowingly collect personal information from them online. Information for Creative Kids and student ministries comes from parents or guardians. If you believe a child has sent us personal information, contact us and we will delete it."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [{ "_type": "span", "text": "How long we keep information" }]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "We keep giving records as long as the law requires for tax and accounting purposes. Other information is kept only as long as we need it to serve you, then deleted."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [{ "_type": "span", "text": "Keeping it safe" }]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "This site is served only over an encrypted connection (HTTPS), and we limit access to personal information to staff and volunteers who need it. No system is perfectly secure, but we take reasonable care to protect what you share with us."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [{ "_type": "span", "text": "Your choices" }]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "You can ask us at any time to see, correct or delete the information we hold about you, or to stop contacting you. We will respond within 30 days. Giving records we are required by law to keep can’t be deleted, but we will not use them for anything else."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [{ "_type": "span", "text": "Changes to this policy" }]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "If we change how we handle information, for example by adding a sign-up form, we will update this page and the date at the top."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [{ "_type": "span", "text": "Contact us" }]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "markDefs": [{ "_key": "rtc-tel", "_type": "link", "href": "tel:+18133541135" }],
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Revealing Truth Ministries\n5201 N. Armenia Ave, Tampa, FL 33603\n"
+                },
+                { "_type": "span", "text": "813-354-1135", "marks": ["rtc-tel"] }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

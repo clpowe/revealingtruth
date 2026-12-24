@@ -1,14 +1,34 @@
 // @ts-check
+import react from "@astrojs/react";
+import emdash from "emdash/astro";
+import { formsPlugin } from "@emdash-cms/plugin-forms";
+import { d1, r2 } from "@emdash-cms/cloudflare";
 import { defineConfig, fontProviders } from "astro/config";
 import cloudflare from "@astrojs/cloudflare";
+import { cacheCloudflare } from "@astrojs/cloudflare/cache";
 
 import sitemap from "@astrojs/sitemap";
 
 // https://astro.build/config
 export default defineConfig({
+  output: "server",
   adapter: cloudflare(),
   site: "https://www.revealingtruth.org/",
-  session: false,
+
+  cache: {
+    provider: cacheCloudflare(),
+  },
+  routeRules: {
+    "/": { maxAge: 3600, swr: 86400, tags: ["pages", "all"] },
+    "/privacy": { maxAge: 86400, swr: 604800, tags: ["pages", "all"] },
+    "/locations/[campus]": {
+      maxAge: 3600,
+      swr: 86400,
+      tags: ["campuses", "leaders", "all"],
+    },
+    // The cache key includes the query string, so ?v=, ?week= and ?year= each get their own copy
+    "/sermons": { maxAge: 300 },
+  },
 
   fonts: [
     {
@@ -44,8 +64,19 @@ export default defineConfig({
   ],
 
   integrations: [
+    react(),
+    emdash({
+      database: d1({ binding: "PRAYER_DB", session: "auto", coalesce: true }),
+      storage: r2({ binding: "MEDIA" }),
+      migrations: { runtime: "auto" },
+      plugins: [formsPlugin()],
+      toolbar: "client",
+    }),
     sitemap({
-      filter: (page) => !page.includes("/components") && !page.includes("/prayer/thank-you"),
+      filter: (page) =>
+        !page.includes("/components") &&
+        !page.includes("/prayer/thank-you") &&
+        !page.includes("/_emdash"),
     }),
   ],
 
@@ -54,4 +85,3 @@ export default defineConfig({
     actionBodySizeLimit: 16 * 1024,
   },
 });
-
