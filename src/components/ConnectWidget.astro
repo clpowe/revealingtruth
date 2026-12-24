@@ -378,7 +378,9 @@ const persist = inline ? undefined : "connect-widget";
       status.textContent = "";
 
       try {
-        const { error } = await actions.submitPrayerRequest(new FormData(form));
+        const { error } = await actions.submit_prayer_request(
+          new FormData(form),
+        );
         if (error) {
           // textContent, never innerHTML: messages always show as plain text
           status.textContent = isInputError(error)

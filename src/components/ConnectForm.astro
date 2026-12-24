@@ -19,8 +19,15 @@ interface Props {
   values?: Partial<Record<keyof ConnectInput, string>>;
 }
 
-const { titleId, sent = false, errors = [], invalid = [], values = {} } = Astro.props;
-const isInvalid = (field: keyof ConnectInput) => invalid.includes(field) || undefined;
+const {
+  titleId,
+  sent = false,
+  errors = [],
+  invalid = [],
+  values = {},
+} = Astro.props;
+const isInvalid = (field: keyof ConnectInput) =>
+  invalid.includes(field) || undefined;
 ---
 
 {/* Posts to /connect, which renders the result: the path when script is
@@ -29,7 +36,7 @@ const isInvalid = (field: keyof ConnectInput) => invalid.includes(field) || unde
   class="connect__form"
   aria-labelledby={titleId}
   method="POST"
-  action={`/connect${actions.submitPrayerRequest}`}
+  action={`/connect${actions.submit_prayer_request}`}
   hidden={sent}
 >
   <header class="connect__header flow">
@@ -75,10 +82,22 @@ const isInvalid = (field: keyof ConnectInput) => invalid.includes(field) || unde
     value={values.message}
     aria-invalid={isInvalid("message")}
   />
+  <input
+    type="text"
+    name="_hp"
+    tabindex="-1"
+    autocomplete="off"
+    aria-hidden="true"
+    hidden
+  />
   <Button type="accent">Send</Button>
   {/* Script writes here with textContent; the server renders one line per
       message. Kept on one line: any whitespace inside would defeat :empty */}
-  <p class="connect__status" role="alert">{errors.map((error) => <span class="connect__error">{error}</span>)}</p>
+  <p class="connect__status" role="alert">
+    {errors.map((error) => (
+      <span class="connect__error">{error}</span>
+    ))}
+  </p>
 </form>
 <div class="connect__thanks flow" hidden={!sent}>
   <Tag>connect</Tag>

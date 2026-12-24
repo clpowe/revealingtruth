@@ -1,6 +1,7 @@
 // @ts-check
 import react from "@astrojs/react";
 import emdash from "emdash/astro";
+import { formsPlugin } from "@emdash-cms/plugin-forms";
 import { d1, r2 } from "@emdash-cms/cloudflare";
 import { defineConfig, fontProviders } from "astro/config";
 import cloudflare from "@astrojs/cloudflare";
@@ -68,6 +69,7 @@ export default defineConfig({
       database: d1({ binding: "PRAYER_DB", session: "auto", coalesce: true }),
       storage: r2({ binding: "MEDIA" }),
       migrations: { runtime: "auto" },
+      plugins: [formsPlugin()],
       toolbar: "client",
     }),
     sitemap({

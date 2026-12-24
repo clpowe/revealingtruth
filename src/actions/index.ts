@@ -1,30 +1,41 @@
 import { ActionError, defineAction } from "astro:actions";
-import { env } from "cloudflare:workers";
+import { z } from "astro/zod";
+import { getPublicPluginApiRouteHandler, isRecord } from "emdash/plugin-utils";
 import { connectInput } from "../config/prayers.ts";
 
-export const server = {
-  submitPrayerRequest: defineAction({
-    accept: "form",
-    // Validated on the server: the browser's checks are easy to skip
-    input: connectInput,
+const CONNECT_FORM = "connect";
 
-    handler: async (input) => {
+export const server = {
+  submit_prayer_request: defineAction({
+    accept: "form",
+    input: connectInput.extend({
+      _hp: z.string().optional(),
+    }),
+    handler: async (input, context) => {
       try {
-        await env.PRAYER_DB.prepare(
-          `INSERT INTO prayer_requests (id, name, email, phone, message)
-           VALUES (?, ?, ?, ?, ?)`,
-        )
-          .bind(crypto.randomUUID(), input.name, input.email, input.phone ?? null, input.message)
-          .run();
+        const submit = getPublicPluginApiRouteHandler(context.locals);
+        if (!submit) throw new Error("EmDash is not available");
+        const request = new Request(
+          new URL("/_emdash/api/plugins/emdash-forms/submit", context.url),
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ formId: CONNECT_FORM, data: input }),
+          },
+        );
+        const result = await submit("emdash-forms", "POST", "/submit", request);
+        if (!result.success) throw new Error(result.error?.message ?? "Plugin error");
+        if (!isRecord(result.data) || result.data.success !== true) {
+          const errors = isRecord(result.data) ? result.data.errors : undefined;
+          throw new Error(`Rejected by the form: ${JSON.stringify(errors)}`);
+        }
       } catch (error) {
-        // Log the error, never the input: requests are private
         console.error(
-          "prayer request: insert failed",
+          "prayer request: submit failed",
           error instanceof Error ? error.message : "unknown error",
         );
-        throw new ActionError({ code: "INTERNAL_SERVER_ERROR", message: "Insert failed" });
+        throw new ActionError({ code: "INTERNAL_SERVER_ERROR", message: "Submit failed" });
       }
-
       return { ok: true };
     },
   }),
