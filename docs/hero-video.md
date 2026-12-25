@@ -2,18 +2,18 @@
 
 ## Where the hero video comes from
 
-Hero videos are managed in EmDash: Pages > Home. The fields are defined in
-`seed/seed.json` (the `pages` collection):
+Hero videos are managed in EmDash: the Home collection, entry `home`. The fields
+are defined in `seed/seed.json` (the `home` collection):
 
 - `hero_video_desktop`: 1080p MP4 for desktop (file field, `video/mp4` or `video/webm`)
 - `hero_video_mobile`: 720p MP4 for viewports up to 767px (optional)
 - `hero_poster`: image shown before playback starts (also the reduced-motion and Save-Data image)
 
-When the Home page has a published video, the homepage uses it. Uploads made in
+When the Home entry has a published video, the homepage uses it. Uploads made in
 EmDash are served from `/_emdash/api/media/file/` through the Worker, which reads
 the `revealingtruth-media` R2 bucket through the `MEDIA` binding in `wrangler.jsonc`.
 
-`src/config/hero-video.ts` is the fallback. It is used only when the Home page
+`src/config/hero-video.ts` is the fallback. It is used only when the Home entry
 has no published video, and it points at the public `r2.dev` files under
 `hero/`. Changing it does not change the CMS video.
 

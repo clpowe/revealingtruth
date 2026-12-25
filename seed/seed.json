@@ -287,9 +287,61 @@
           "validation": { "allowedMimeTypes": ["video/mp4", "video/webm"] }
         }
       ]
+    },
+    {
+      "slug": "home",
+      "label": "Home",
+      "labelSingular": "Home",
+      "supports": ["drafts", "revisions", "seo"],
+      "titleField": "title",
+      "fields": [
+        { "slug": "title", "label": "Title", "type": "string", "required": true },
+        { "slug": "headline", "label": "Headline", "type": "portableText", "required": true },
+        {
+          "slug": "hero_poster",
+          "label": "Hero Poster Image",
+          "type": "image",
+          "validation": { "allowedMimeTypes": ["image/"] }
+        },
+        {
+          "slug": "hero_video_desktop",
+          "label": "Hero Video — Desktop 1080p",
+          "type": "file",
+          "validation": { "allowedMimeTypes": ["video/mp4", "video/webm"] }
+        },
+        {
+          "slug": "hero_video_mobile",
+          "label": "Hero Video — Mobile 720p (optional)",
+          "type": "file",
+          "validation": { "allowedMimeTypes": ["video/mp4", "video/webm"] }
+        }
+      ]
     }
   ],
   "content": {
+    "home": [
+      {
+        "id": "home-home",
+        "slug": "home",
+        "status": "published",
+        "data": {
+          "title": "Home",
+          "headline": [
+            {
+              "_type": "block",
+              "_key": "h1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                { "_type": "span", "_key": "a", "text": "Experience\n", "marks": [] },
+                { "_type": "span", "_key": "b", "text": "new", "marks": ["em"] },
+                { "_type": "span", "_key": "c", "text": " life!", "marks": [] }
+              ]
+            }
+          ]
+        }
+      }
+    ],
     "leaders": [
       {
         "id": "leader-deborah-powe",
