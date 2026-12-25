@@ -14,12 +14,19 @@ export default defineConfig({
   output: "server",
   adapter: cloudflare(),
   site: "https://www.revealingtruth.org/",
-
+  vite: {
+    optimizeDeps: {
+      exclude: [
+        "@emdash-cms/admin/internal/editorial-editor",
+        "@emdash-cms/admin/internal/portable-text",
+      ],
+    },
+  },
   cache: {
     provider: cacheCloudflare(),
   },
   routeRules: {
-    "/": { maxAge: 3600, swr: 86400, tags: ["pages", "all"] },
+    "/": { maxAge: 3600, swr: 86400, tags: ["home", "all"] },
     "/privacy": { maxAge: 86400, swr: 604800, tags: ["pages", "all"] },
     "/locations/[campus]": {
       maxAge: 3600,
