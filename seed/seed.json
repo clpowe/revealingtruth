@@ -74,6 +74,18 @@
           }
         },
         {
+          "slug": "homepage_blurb",
+          "label": "Homepage Blurb",
+          "type": "text",
+          "options": { "rows": 3 }
+        },
+        {
+          "slug": "homepage_order",
+          "label": "Homepage Order (leave blank to hide on homepage)",
+          "type": "integer",
+          "indexed": true
+        },
+        {
           "slug": "sort_order",
           "label": "Sort Order",
           "type": "integer",
@@ -258,7 +270,7 @@
       "slug": "pages",
       "label": "Pages",
       "labelSingular": "Page",
-      "description": "Site pages, including the Homepage hero media and Privacy Policy.",
+      "description": "Standalone site pages, such as the Privacy Policy.",
       "urlPattern": "/{slug}",
       "routable": true,
       "supports": ["drafts", "revisions", "seo"],
@@ -267,36 +279,20 @@
       "fields": [
         { "slug": "title", "label": "Title", "type": "string", "required": true },
         { "slug": "updated_label", "label": "Last Updated Date (YYYY-MM-DD)", "type": "string" },
-        { "slug": "content", "label": "Content", "type": "portableText" },
-        {
-          "slug": "hero_poster",
-          "label": "Hero Poster Image (Home)",
-          "type": "image",
-          "validation": { "allowedMimeTypes": ["image/"] }
-        },
-        {
-          "slug": "hero_video_desktop",
-          "label": "Hero Video — Desktop 1080p (Home)",
-          "type": "file",
-          "validation": { "allowedMimeTypes": ["video/mp4", "video/webm"] }
-        },
-        {
-          "slug": "hero_video_mobile",
-          "label": "Hero Video — Mobile 720p (Home, optional)",
-          "type": "file",
-          "validation": { "allowedMimeTypes": ["video/mp4", "video/webm"] }
-        }
+        { "slug": "content", "label": "Content", "type": "portableText" }
       ]
     },
     {
       "slug": "home",
       "label": "Home",
       "labelSingular": "Home",
+      "description": "Homepage hero, editorial statements, imagery, and closing call to action.",
       "supports": ["drafts", "revisions", "seo"],
       "titleField": "title",
+      "sortOrder": 4,
       "fields": [
         { "slug": "title", "label": "Title", "type": "string", "required": true },
-        { "slug": "headline", "label": "Headline", "type": "portableText", "required": true },
+        { "slug": "headline", "label": "Hero Headline (italic = accent)", "type": "portableText", "required": true },
         {
           "slug": "hero_poster",
           "label": "Hero Poster Image",
@@ -314,6 +310,139 @@
           "label": "Hero Video — Mobile 720p (optional)",
           "type": "file",
           "validation": { "allowedMimeTypes": ["video/mp4", "video/webm"] }
+        },
+        { "slug": "mission_tag", "label": "Mission Tag", "type": "string", "required": true },
+        {
+          "slug": "mission_statement",
+          "label": "Mission Statement (italic = accent)",
+          "type": "portableText",
+          "required": true
+        },
+        {
+          "slug": "mission_citation_ref",
+          "label": "Mission Scripture Reference",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "mission_citation_text",
+          "label": "Mission Scripture Text",
+          "type": "text",
+          "required": true,
+          "options": { "rows": 2 }
+        },
+        {
+          "slug": "media_strip_image",
+          "label": "Media Strip Photo",
+          "type": "image",
+          "validation": { "allowedMimeTypes": ["image/"] }
+        },
+        { "slug": "visit_tag", "label": "Visit Us Tag", "type": "string", "required": true },
+        {
+          "slug": "visit_statement",
+          "label": "Visit Us Statement (italic = accent)",
+          "type": "portableText",
+          "required": true
+        },
+        {
+          "slug": "testimony_image",
+          "label": "Testimony Background Photo",
+          "type": "image",
+          "validation": { "allowedMimeTypes": ["image/"] }
+        },
+        {
+          "slug": "testimony_quote",
+          "label": "Testimony Quote",
+          "type": "text",
+          "required": true,
+          "options": { "rows": 3 }
+        },
+        { "slug": "community_tag", "label": "Community Tag", "type": "string", "required": true },
+        {
+          "slug": "community_statement",
+          "label": "Community Statement (italic = brand accent)",
+          "type": "portableText",
+          "required": true
+        },
+        { "slug": "values_tag", "label": "Values Tag", "type": "string", "required": true },
+        {
+          "slug": "values_statement",
+          "label": "Values Statement (italic = brand accent)",
+          "type": "portableText",
+          "required": true
+        },
+        {
+          "slug": "values_image",
+          "label": "Values Photo",
+          "type": "image",
+          "validation": { "allowedMimeTypes": ["image/"] }
+        },
+        {
+          "slug": "closing_headline",
+          "label": "Closing CTA Headline (italic = brand accent)",
+          "type": "portableText",
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "values",
+      "label": "Core Values",
+      "labelSingular": "Core Value",
+      "description": "Core values list displayed on the homepage.",
+      "routable": false,
+      "supports": ["drafts", "revisions"],
+      "titleField": "label",
+      "sortOrder": 5,
+      "admin": {
+        "listColumns": ["sort_order"]
+      },
+      "fields": [
+        { "slug": "label", "label": "Admin Label", "type": "string" },
+        {
+          "slug": "title",
+          "label": "Title (italic = accent)",
+          "type": "portableText",
+          "required": true
+        },
+        {
+          "slug": "body",
+          "label": "Description",
+          "type": "text",
+          "required": true,
+          "options": { "rows": 3 }
+        },
+        {
+          "slug": "sort_order",
+          "label": "Sort Order",
+          "type": "integer",
+          "defaultValue": 0,
+          "indexed": true
+        }
+      ]
+    },
+    {
+      "slug": "ministries",
+      "label": "Ministries",
+      "labelSingular": "Ministry",
+      "description": "Ministry directory rows displayed on the homepage.",
+      "routable": false,
+      "supports": ["drafts", "revisions"],
+      "titleField": "title",
+      "sortOrder": 6,
+      "admin": {
+        "listColumns": ["code", "href", "sort_order"]
+      },
+      "fields": [
+        { "slug": "title", "label": "Ministry Name", "type": "string", "required": true },
+        { "slug": "code", "label": "Index Code (2 letters)", "type": "string", "required": true },
+        { "slug": "href", "label": "Link Path", "type": "string", "required": true },
+        {
+          "slug": "sort_order",
+          "label": "Sort Order",
+          "type": "integer",
+          "defaultValue": 0,
+          "indexed": true
         }
       ]
     }
@@ -338,7 +467,397 @@
                 { "_type": "span", "_key": "c", "text": " life!", "marks": [] }
               ]
             }
+          ],
+          "mission_tag": "our mission",
+          "mission_statement": [
+            {
+              "_type": "block",
+              "_key": "m1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ma",
+                  "text": "To reveal Christ so people experience a ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "mb",
+                  "text": "new life of peace and truth,",
+                  "marks": ["em"]
+                },
+                {
+                  "_type": "span",
+                  "_key": "mc",
+                  "text": " discover their divine design, and be equipped to advance God's Kingdom.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "mission_citation_ref": "Jeremiah 33:6",
+          "mission_citation_text": "Peace, Prosperity, Security, Stability, Health, Healing and Truth",
+          "visit_tag": "visit us",
+          "visit_statement": [
+            {
+              "_type": "block",
+              "_key": "v1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                { "_type": "span", "_key": "va", "text": "Three locations ", "marks": [] },
+                { "_type": "span", "_key": "vb", "text": "one family", "marks": ["em"] },
+                {
+                  "_type": "span",
+                  "_key": "vc",
+                  "text": ". Come as you are this Sunday. We saved you a seat.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "testimony_quote": "“We are Revealing Truth Church—where lives are changed, communities are impacted, and Christ is put on display through the Simple Truth of God’s Word.”",
+          "community_tag": "our community",
+          "community_statement": [
+            {
+              "_type": "block",
+              "_key": "c1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ca",
+                  "text": "Church is better together.",
+                  "marks": ["em"]
+                },
+                {
+                  "_type": "span",
+                  "_key": "cb",
+                  "text": " Find your people in a ministry built for every age, every gift and every corner of the world.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "values_tag": "our values",
+          "values_statement": [
+            {
+              "_type": "block",
+              "_key": "val1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "vala",
+                  "text": "Our core values are who we are. ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "valb",
+                  "text": "They are not just what we do,",
+                  "marks": ["em"]
+                },
+                {
+                  "_type": "span",
+                  "_key": "valc",
+                  "text": " they are part of our ethos.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "closing_headline": [
+            {
+              "_type": "block",
+              "_key": "cl1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                { "_type": "span", "_key": "cla", "text": "Join us this\n", "marks": [] },
+                { "_type": "span", "_key": "clb", "text": "Sunday", "marks": ["em"] }
+              ]
+            }
           ]
+        }
+      }
+    ],
+    "values": [
+      {
+        "id": "value-we-ask-why",
+        "slug": "we-ask-why",
+        "status": "published",
+        "data": {
+          "label": "We ask why",
+          "title": [
+            {
+              "_type": "block",
+              "_key": "v1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                { "_type": "span", "_key": "a", "text": "We ask ", "marks": [] },
+                { "_type": "span", "_key": "b", "text": "why", "marks": ["em"] }
+              ]
+            }
+          ],
+          "body": "Because where purpose is unknown, abuse is inevitable.",
+          "sort_order": 1
+        }
+      },
+      {
+        "id": "value-we-serve-with-hope",
+        "slug": "we-serve-with-hope",
+        "status": "published",
+        "data": {
+          "label": "We serve with hope",
+          "title": [
+            {
+              "_type": "block",
+              "_key": "v2",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                { "_type": "span", "_key": "a", "text": "We ", "marks": [] },
+                { "_type": "span", "_key": "b", "text": "serve", "marks": ["em"] },
+                { "_type": "span", "_key": "c", "text": " with hope", "marks": [] }
+              ]
+            }
+          ],
+          "body": "Because we have a confident expectation of good from our good God.",
+          "sort_order": 2
+        }
+      },
+      {
+        "id": "value-we-freely-give",
+        "slug": "we-freely-give",
+        "status": "published",
+        "data": {
+          "label": "We freely give",
+          "title": [
+            {
+              "_type": "block",
+              "_key": "v3",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                { "_type": "span", "_key": "a", "text": "We freely ", "marks": [] },
+                { "_type": "span", "_key": "b", "text": "give", "marks": ["em"] }
+              ]
+            }
+          ],
+          "body": "To seal our love with action so that others can experience the generosity of Christ.",
+          "sort_order": 3
+        }
+      },
+      {
+        "id": "value-we-value-people",
+        "slug": "we-value-people",
+        "status": "published",
+        "data": {
+          "label": "We value people",
+          "title": [
+            {
+              "_type": "block",
+              "_key": "v4",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                { "_type": "span", "_key": "a", "text": "We ", "marks": [] },
+                { "_type": "span", "_key": "b", "text": "value", "marks": ["em"] },
+                { "_type": "span", "_key": "c", "text": " people", "marks": [] }
+              ]
+            }
+          ],
+          "body": "This is the space to showcase the specific characteristics and capabilities that make your product stand out.",
+          "sort_order": 4
+        }
+      },
+      {
+        "id": "value-we-believe-in-the-great-commission",
+        "slug": "we-believe-in-the-great-commission",
+        "status": "published",
+        "data": {
+          "label": "We believe in the great commission",
+          "title": [
+            {
+              "_type": "block",
+              "_key": "v5",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                { "_type": "span", "_key": "a", "text": "We believe in the ", "marks": [] },
+                { "_type": "span", "_key": "b", "text": "great", "marks": ["em"] },
+                { "_type": "span", "_key": "c", "text": " commission", "marks": [] }
+              ]
+            }
+          ],
+          "body": "So we don't limit how God can use us, where God can send us or who God can reach through us.",
+          "sort_order": 5
+        }
+      },
+      {
+        "id": "value-we-believe-big-start-small",
+        "slug": "we-believe-big-start-small",
+        "status": "published",
+        "data": {
+          "label": "We believe big & start small",
+          "title": [
+            {
+              "_type": "block",
+              "_key": "v6",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                { "_type": "span", "_key": "a", "text": "We believe ", "marks": [] },
+                { "_type": "span", "_key": "b", "text": "big", "marks": ["em"] },
+                { "_type": "span", "_key": "c", "text": " & start small", "marks": [] }
+              ]
+            }
+          ],
+          "body": "Because where there's big vision there will always be big provision.",
+          "sort_order": 6
+        }
+      },
+      {
+        "id": "value-we-value-servant-leadership",
+        "slug": "we-value-servant-leadership",
+        "status": "published",
+        "data": {
+          "label": "We value servant leadership",
+          "title": [
+            {
+              "_type": "block",
+              "_key": "v7",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                { "_type": "span", "_key": "a", "text": "We value ", "marks": [] },
+                { "_type": "span", "_key": "b", "text": "servant", "marks": ["em"] },
+                { "_type": "span", "_key": "c", "text": " leadership", "marks": [] }
+              ]
+            }
+          ],
+          "body": "So we build off of the BLUEPRINT that is Jesus Christ, for even the Son of Man did not come to be served, but to serve.",
+          "sort_order": 7
+        }
+      },
+      {
+        "id": "value-we-never-quit",
+        "slug": "we-never-quit",
+        "status": "published",
+        "data": {
+          "label": "We never quit",
+          "title": [
+            {
+              "_type": "block",
+              "_key": "v8",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                { "_type": "span", "_key": "a", "text": "We never ", "marks": [] },
+                { "_type": "span", "_key": "b", "text": "quit", "marks": ["em"] }
+              ]
+            }
+          ],
+          "body": "Because defeat is not an option for the believer; we live in and from victory, trusting God with what's next.",
+          "sort_order": 8
+        }
+      },
+      {
+        "id": "value-we-pray-first",
+        "slug": "we-pray-first",
+        "status": "published",
+        "data": {
+          "label": "We pray first",
+          "title": [
+            {
+              "_type": "block",
+              "_key": "v9",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                { "_type": "span", "_key": "a", "text": "We ", "marks": [] },
+                { "_type": "span", "_key": "b", "text": "pray", "marks": ["em"] },
+                { "_type": "span", "_key": "c", "text": " first", "marks": [] }
+              ]
+            }
+          ],
+          "body": "Because peace does not come from the absence of trouble, but from the presence of God.",
+          "sort_order": 9
+        }
+      },
+      {
+        "id": "value-we-study-the-word",
+        "slug": "we-study-the-word",
+        "status": "published",
+        "data": {
+          "label": "We study the word",
+          "title": [
+            {
+              "_type": "block",
+              "_key": "v10",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                { "_type": "span", "_key": "a", "text": "We ", "marks": [] },
+                { "_type": "span", "_key": "b", "text": "study", "marks": ["em"] },
+                { "_type": "span", "_key": "c", "text": " the word", "marks": [] }
+              ]
+            }
+          ],
+          "body": "So we can stand unashamed in the work that God has called us to.",
+          "sort_order": 10
+        }
+      }
+    ],
+    "ministries": [
+      {
+        "id": "ministry-creative-kids",
+        "slug": "creative-kids",
+        "status": "published",
+        "data": {
+          "title": "Creative Kids",
+          "code": "ck",
+          "href": "/kids-students/creative-kids",
+          "sort_order": 1
+        }
+      },
+      {
+        "id": "ministry-rtc-students",
+        "slug": "rtc-students",
+        "status": "published",
+        "data": {
+          "title": "RTC Students",
+          "code": "rs",
+          "href": "/kids-students/students",
+          "sort_order": 2
+        }
+      },
+      {
+        "id": "ministry-creative-collective",
+        "slug": "creative-collective",
+        "status": "published",
+        "data": {
+          "title": "Creative Collective",
+          "code": "cc",
+          "href": "/creative-collective",
+          "sort_order": 3
+        }
+      },
+      {
+        "id": "ministry-outreach-global-missions",
+        "slug": "outreach-global-missions",
+        "status": "published",
+        "data": {
+          "title": "Outreach & Global Missions",
+          "code": "og",
+          "href": "/outreach-global-missions",
+          "sort_order": 4
         }
       }
     ],
@@ -364,6 +883,8 @@
               ]
             }
           ],
+          "homepage_blurb": "A heart for people. A passion for God's Word. Our pastors are committed to helping you experience new life, discover your purpose, and grow in a community of faith.",
+          "homepage_order": 2,
           "sort_order": 1
         }
       },
@@ -387,6 +908,8 @@
               ]
             }
           ],
+          "homepage_blurb": "A heart for people. A passion for God's Word. Our pastors are committed to helping you experience new life, discover your purpose, and grow in a community of faith.",
+          "homepage_order": 1,
           "sort_order": 2
         }
       },
@@ -569,14 +1092,6 @@
       }
     ],
     "pages": [
-      {
-        "id": "page-home",
-        "slug": "home",
-        "status": "published",
-        "data": {
-          "title": "Home"
-        }
-      },
       {
         "id": "page-privacy",
         "slug": "privacy",

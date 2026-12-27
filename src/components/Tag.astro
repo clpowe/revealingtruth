@@ -1,12 +1,13 @@
 ---
 interface Props {
   as?: "p" | "h2" | "span";
+  "data-emdash-ref"?: string;
 }
 
-const { as: Element = "span" } = Astro.props;
+const { as: Element = "span", ...rest } = Astro.props;
 ---
 
-<Element class="tag">
+<Element class="tag" {...rest}>
   <slot />
 </Element>
 

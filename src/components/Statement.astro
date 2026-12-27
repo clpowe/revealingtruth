@@ -1,9 +1,10 @@
 ---
 interface Props {
   align?: "center";
+  accent?: "brand";
 }
 
-const { align } = Astro.props;
+const { align, accent } = Astro.props;
 const hasTag = Astro.slots.has("tag");
 ---
 
@@ -13,9 +14,9 @@ const hasTag = Astro.slots.has("tag");
       <slot name="tag" />{" "}
     </>
   )}
-  <p>
+  <div class="statement__body rich-accent" data-accent={accent}>
     <slot />
-  </p>
+  </div>
 </div>
 
 <style>
@@ -43,8 +44,22 @@ const hasTag = Astro.slots.has("tag");
     color: var(--text-strong);
   }
 
-  /* Inline so the tag (often a heading) sits at the start of the sentence */
-  p {
+  /* Inline so the tag (often a heading) sits at the start of the sentence,
+     both published and when EmDash's inline PortableText editor is active */
+  .statement__body {
+    display: inline;
+  }
+
+  .statement__body
+    :global(
+      :is(
+        astro-island,
+        astro-island > div,
+        div:has(> .ProseMirror),
+        .ProseMirror,
+        .ProseMirror > p:first-child
+      )
+    ) {
     display: inline;
   }
 </style>

@@ -1,14 +1,18 @@
 ---
+import type { EditProxy } from "emdash";
+
 interface Props {
   cite: string;
+  citeEdit?: EditProxy[string];
+  textEdit?: EditProxy[string];
 }
 
-const { cite } = Astro.props;
+const { cite, citeEdit, textEdit } = Astro.props;
 ---
 
 <p class="citation cluster">
-  <cite>{cite}</cite>
-  <span>
+  <cite {...citeEdit}>{cite}</cite>
+  <span {...textEdit}>
     <slot />
   </span>
 </p>

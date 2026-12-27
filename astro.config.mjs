@@ -26,7 +26,11 @@ export default defineConfig({
     provider: cacheCloudflare(),
   },
   routeRules: {
-    "/": { maxAge: 3600, swr: 86400, tags: ["home", "all"] },
+    "/": {
+      maxAge: 3600,
+      swr: 86400,
+      tags: ["home", "campuses", "values", "ministries", "leaders", "all"],
+    },
     "/privacy": { maxAge: 86400, swr: 604800, tags: ["pages", "all"] },
     "/locations/[campus]": {
       maxAge: 3600,

@@ -9,9 +9,10 @@ and `wrangler.jsonc`.
 
 Managed in EmDash:
 
-- Homepage: hero headline, poster and video (the Home collection), and campus
-  cards from the campuses collection. The rest of the homepage text is still in
-  `src/pages/index.astro` (see `docs/homepage-live-editing-plan.md`).
+- Homepage: hero, mission, visit-us, testimony, community, values intro, closing
+  CTA and optional photos (the `home` collection), core values (`values`),
+  ministries (`ministries`), homepage pastor cards (`leaders` with
+  `homepage_order` and `homepage_blurb`), and campus cards (`campuses`).
 - `/privacy` (Pages > Privacy).
 - `/locations/*` (campuses collection, including campus pastors and leaders).
 - Campus leadership blocks.
@@ -43,7 +44,9 @@ temporary and don't drop the page. A campus address that doesn't exist is a 404.
 
 These therefore take pages down until they are put right:
 
-- Unpublishing the Home entry, the Privacy page, or all campuses.
+- Unpublishing the Home entry, the Privacy page, all campuses, all core values,
+  all ministries, or every leader shown on the homepage.
+- Blanking any required text or rich-text field on the Home entry.
 - Leaving a campus with no published pastors.
 - Blanking the gathering label, an address line, latitude or longitude of a campus
   that doesn't rotate weekly.
@@ -59,30 +62,34 @@ Hero video details: `docs/hero-video.md`.
 3. Put `EMDASH_ENCRYPTION_KEY` in `.dev.vars` for local runs. Do not commit it.
 4. `pnpm dev`, then open `/_emdash/admin` and finish setup locally.
 
-## Editing the homepage hero on the page
+## Editing the homepage on the page
 
 1. Sign in at `/_emdash/admin`, then open the homepage.
 2. Turn on Edit in the EmDash toolbar.
-3. Click the headline to edit it. Italic text shows in the accent style. Use
-   Shift+Enter for a line break: the published page drops paragraph wrappers, so
-   separate paragraphs are likely to run together.
-4. Use "Change poster" to replace the hero image. A playing video covers the
-   poster.
-5. Publish. Until then, visitors see the previous version.
+3. Click any tag, statement, quote, core value, ministry row, campus card field,
+   pastor card field, or standalone photo to edit it in place.
+4. For styled headlines and statements (`portableText`), italic text renders in
+   the accent style (brand colour on hero, community, values intro and closing
+   CTA). Pressing Enter starts a new line cleanly.
+5. Use "Change poster" (hero) and "Change photo" (testimony) to swap background
+   images that sit behind the dark scrim. A playing hero video covers the poster.
+6. Publish. Until then, visitors see the previous version.
 
-Videos are uploaded in the admin (see `docs/hero-video.md`).
+Videos, ministry links (`href`), and leader homepage ordering (`homepage_order`)
+are edited in the admin (see `docs/hero-video.md` for video details).
 
 `astro.config.mjs` excludes two EmDash admin modules from Vite's optimizer so
 rich text doesn't vanish in Edit mode under `pnpm dev`
 (https://github.com/emdash-cms/emdash/issues/5538).
 
-## Adding the Home collection to an existing site
+## Updating an existing site for full homepage live editing
 
-Seeding only happens at setup. On a site that is already set up, do this before
-deploying code that reads the collection, or the homepage shows the error page.
+Seeding only happens at setup. On a site that is already set up (such as staging
+or production), add these schema changes and populate their entries **before**
+deploying code that reads them, or `/` returns the 500 error page.
 
-In the admin's content type editor, create a collection with slug `home` that
-supports drafts, revisions and SEO, with these fields:
+1. **`home` collection** — add the remaining homepage fields (all text/rich-text
+   fields required; images optional with bundled fallbacks):
 
 | Field | Type | Required |
 | --- | --- | --- |
@@ -91,9 +98,36 @@ supports drafts, revisions and SEO, with these fields:
 | `hero_poster` | image | no |
 | `hero_video_desktop` | file (`video/mp4`, `video/webm`) | no |
 | `hero_video_mobile` | file (`video/mp4`, `video/webm`) | no |
+| `mission_tag` | string | yes |
+| `mission_statement` | portableText | yes |
+| `mission_citation_ref` | string | yes |
+| `mission_citation_text` | text | yes |
+| `media_strip_image` | image | no |
+| `visit_tag` | string | yes |
+| `visit_statement` | portableText | yes |
+| `testimony_image` | image | no |
+| `testimony_quote` | text | yes |
+| `community_tag` | string | yes |
+| `community_statement` | portableText | yes |
+| `values_tag` | string | yes |
+| `values_statement` | portableText | yes |
+| `values_image` | image | no |
+| `closing_headline` | portableText | yes |
 
-Then create an entry with slug `home`, copy the headline and title from
-`seed/seed.json`, re-attach any hero media set on the old Home page, and publish.
+2. **`leaders` collection** — add `homepage_blurb` (`text`, optional) and
+   `homepage_order` (`integer`, optional, indexed). Set `homepage_order` (`1` for
+   Pastors Bryan & Rashida Powe, `2` for Pastor Deborah H. Powe) and
+   `homepage_blurb` on the leaders shown on the homepage.
+3. **`values` collection** (not routable, drafts + revisions, `titleField: "label"`):
+   `label` (`string`), `title` (`portableText`, required), `body` (`text`,
+   required), `sort_order` (`integer`, indexed). Seed the 10 values from
+   `seed/seed.json`.
+4. **`ministries` collection** (not routable, drafts + revisions,
+   `titleField: "title"`): `title` (`string`, required), `code` (`string`,
+   required), `href` (`string`, required), `sort_order` (`integer`, indexed).
+   Seed the 4 ministries from `seed/seed.json`.
+5. Publish the updated `home` entry, leaders, values and ministries. Old hero
+   fields and the legacy `home` entry on `pages` can be removed once verified.
 
 ## Adding the campus banner fields to an existing site
 

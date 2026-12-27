@@ -477,6 +477,32 @@
     text-transform: none;
   }
 
+  /* PortableText inline copy — italic renders in the accent voice */
+  .rich-accent :is(p, astro-island, .emdash-inline-editor, .ProseMirror) {
+    margin: 0;
+    font: inherit;
+  }
+
+  .rich-accent em {
+    font-family: var(--ff-accent);
+    font-size: 1.1em;
+    font-style: italic;
+    font-weight: var(--fw-regular);
+    font-stretch: normal;
+    line-height: 0.9;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .rich-accent[data-accent="brand"] em {
+    color: var(--text-brand);
+  }
+
+  /* Multi-paragraph PortableText blocks inside inline headings/statements */
+  .pt-block + .pt-block {
+    display: block;
+  }
+
   .fs-200 {
     font-size: var(--fs-200);
   }

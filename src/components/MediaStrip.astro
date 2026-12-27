@@ -1,17 +1,19 @@
 ---
-import type { ImageMetadata } from "astro";
+import type { EditProxy } from "emdash";
+import type { AnyImage } from "../lib/emdash-media";
 import Media from "./Media.astro";
 
 interface Props {
-  src: ImageMetadata;
+  src: AnyImage;
   alt: string;
+  edit?: EditProxy[string];
 }
 
-const { src, alt } = Astro.props;
+const { src, alt, edit } = Astro.props;
 ---
 
 <figure class="media-strip">
-  <Media src={src} alt={alt} />
+  <Media src={src} alt={alt} edit={edit} />
 </figure>
 
 <style>

@@ -1,8 +1,19 @@
 ---
+import type { EditProxy } from "emdash";
+
 export type MetaData = {
   time: string;
   location: string;
   phone?: string;
+};
+
+export type ItemEdit = {
+  entry?: EditProxy;
+  index?: EditProxy[string];
+  title?: EditProxy[string];
+  time?: EditProxy[string];
+  location?: EditProxy[string];
+  phone?: EditProxy[string];
 };
 
 export type Item = {
@@ -10,25 +21,26 @@ export type Item = {
   title: string;
   href: string;
   metadata?: MetaData;
+  edit?: ItemEdit;
 };
 
 type Props = Item;
 
-const { index, title, href, metadata } = Astro.props;
+const { index, title, href, metadata, edit } = Astro.props;
 ---
 
-<li class="list-A-item">
+<li class="list-A-item" {...edit?.entry}>
   <a href={href} class="wrapper link repel">
     <div class="repel">
-      <span class="index">{index}</span>
-      <h4 class="title font-display">{title}</h4>
+      <span class="index" {...edit?.index}>{index}</span>
+      <h4 class="title font-display" {...edit?.title}>{title}</h4>
     </div>
 
     {metadata && (
       <div class="meta">
-        {metadata.time && <p>{metadata.time}</p>}
-        {metadata.location && <p>{metadata.location}</p>}
-        {metadata.phone && <p>{metadata.phone}</p>}
+        {metadata.time && <p {...edit?.time}>{metadata.time}</p>}
+        {metadata.location && <p {...edit?.location}>{metadata.location}</p>}
+        {metadata.phone && <p {...edit?.phone}>{metadata.phone}</p>}
       </div>
     )}
   </a>

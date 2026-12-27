@@ -1,9 +1,8 @@
 ---
 import { getEmDashCollection, getEmDashEntry } from "emdash";
+import { PortableText } from "emdash/ui";
 import Hero from "../components/Hero.astro";
-import { heroVideo } from "../config/hero-video";
-import { loadCmsPage } from "../lib/cms-page";
-import { getMediaFileUrl } from "../lib/emdash-media";
+import HeadlineBlock from "../components/HeadlineBlock.astro";
 import SocialFollow from "../components/SocialFollow.astro";
 import Tag from "../components/Tag.astro";
 import Statement from "../components/Statement.astro";
@@ -16,31 +15,49 @@ import ListBItem from "../components/ListB/ListBItem.astro";
 import Button from "../components/Button.astro";
 import Testimony from "../components/Testimony.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { leaderPhotos } from "../config/campus-artwork";
+import { heroVideo } from "../config/hero-video";
 import { homeStructuredData } from "../config/structured-data";
 import { seo } from "../config/seo";
-import { PortableText } from "emdash/ui";
-import HeadlineBlock from "../components/HeadlineBlock.astro";
+import { loadCmsPage } from "../lib/cms-page";
+import { getMediaFileUrl } from "../lib/emdash-media";
+import { assertHomeContent, buildHomepageLeaders } from "../lib/home-page";
 
 import pastorBryanImage from "../assets/images/PastorBryan.jpg";
 import mediaStripImage from "../assets/images/media-strip.png";
-import bryanandRashida from "../assets/images/bryan-rashida-powe.png";
-import pastordeborahPowe from "../assets/images/pastordeborahpowe.png";
 import testimonialImage from "../assets/images/testimonial.png";
 
 const {
   home: { entry: homePage },
   campuses: { entries: campusEntries },
+  values: { entries: valueEntries },
+  ministries: { entries: ministryEntries },
+  leaders: { entries: leaderEntries },
 } = await loadCmsPage(Astro.cache, "index", {
   home: getEmDashEntry("home", "home"),
   campuses: getEmDashCollection("campuses", { orderBy: { sort_order: "asc" } }),
+  values: getEmDashCollection("values", { orderBy: { sort_order: "asc" } }),
+  ministries: getEmDashCollection("ministries", {
+    orderBy: { sort_order: "asc" },
+  }),
+  leaders: getEmDashCollection("leaders", { orderBy: { sort_order: "asc" } }),
 });
 
 if (!homePage) throw new Error("index: home entry is missing");
+assertHomeContent(homePage.data);
 if (campusEntries.length === 0) {
   throw new Error("index: campuses collection is empty");
 }
+if (valueEntries.length === 0) {
+  throw new Error("index: values collection is empty");
+}
+if (ministryEntries.length === 0) {
+  throw new Error("index: ministries collection is empty");
+}
 
-const locationItems: Item[] = campusEntries.map(({ data: campus }) => ({
+const homeLeaders = buildHomepageLeaders(leaderEntries, leaderPhotos);
+
+const locationItems: Item[] = campusEntries.map(({ data: campus, edit }) => ({
   index: campus.code,
   title: campus.title,
   href: `/locations/${campus.slug}`,
@@ -49,11 +66,30 @@ const locationItems: Item[] = campusEntries.map(({ data: campus }) => ({
     location: campus.full_address,
     phone: campus.phone,
   },
+  edit: {
+    entry: edit,
+    index: edit.code,
+    title: edit.title,
+    time: edit.short_time,
+    location: edit.full_address,
+    phone: edit.phone,
+  },
 }));
 
-// Artwork stays a fallback for blank optional media: hero_poster and the
-// hero video. Neither has been uploaded yet, so removing them would leave the
-// hero empty.
+const ministryItems: Item[] = ministryEntries.map(
+  ({ data: ministry, edit }) => ({
+    index: ministry.code,
+    title: ministry.title,
+    href: ministry.href,
+    edit: {
+      entry: edit,
+      index: edit.code,
+      title: edit.title,
+    },
+  }),
+);
+
+// Bundled artwork stays a fallback for blank optional media fields.
 const heroImage = homePage.data.hero_poster ?? pastorBryanImage;
 const desktopVideoUrl = getMediaFileUrl(
   homePage.data.hero_video_desktop,
@@ -78,16 +114,22 @@ if (desktopVideoUrl) {
   });
 }
 
-const ministries: Item[] = [
-  { index: "ck", title: "Creative Kids", href: "/kids-students/creative-kids" },
-  { index: "rs", title: "RTC Students", href: "/kids-students/students" },
-  { index: "cc", title: "Creative Collective", href: "/creative-collective" },
-  {
-    index: "og",
-    title: "Outreach & Global Missions",
-    href: "/outreach-global-missions",
-  },
-];
+const mediaStripSrc = homePage.data.media_strip_image ?? mediaStripImage;
+const mediaStripAlt =
+  homePage.data.media_strip_image?.alt ||
+  "Worship team singing on stage beneath an Infinitely More banner";
+
+const testimonyImageSrc = homePage.data.testimony_image ?? testimonialImage;
+const testimonyImageAlt =
+  homePage.data.testimony_image?.alt ||
+  "A boy celebrating as he is baptised in a pool";
+
+const valuesImageSrc = homePage.data.values_image ?? pastorBryanImage;
+const valuesImageAlt =
+  homePage.data.values_image?.alt ||
+  "Pastor Bryan speaking on stage under spotlights";
+
+const inlineBlocks = { block: { normal: HeadlineBlock } };
 ---
 
 <BaseLayout
@@ -106,14 +148,11 @@ const ministries: Item[] = [
   <main>
     <Hero
       image={heroImage}
-      alt=""
+      alt={homePage.data.hero_poster?.alt ?? ""}
       video={cmsVideo.length ? cmsVideo : heroVideo}
       editAttrs={homePage.edit}
     >
-      <PortableText
-        value={homePage.data.headline}
-        components={{ block: { normal: HeadlineBlock } }}
-      />{" "}
+      <PortableText value={homePage.data.headline} components={inlineBlocks} />{" "}
       <SocialFollow
         slot="aside"
         links={[
@@ -127,204 +166,144 @@ const ministries: Item[] = [
     <section class="section">
       <div class="wrapper flow">
         <Statement>
-          <Tag slot="tag" as="h2">
-            our mission
-          </Tag>{" "}
-          To reveal Christ so people experience a
-          <span class="font-accent">new life of peace and truth,</span> discover
-          their divine design, and be equipped to advance God's Kingdom.
+          <Tag slot="tag" as="h2" {...homePage.edit.mission_tag}>
+            {homePage.data.mission_tag}
+          </Tag>
+          <PortableText
+            value={homePage.data.mission_statement}
+            components={inlineBlocks}
+          />
         </Statement>
-        <Citation cite="Jeremiah 33:6">
-          Peace, Prosperity, Security, Stability, Health, Healing and Truth
+        <Citation
+          cite={homePage.data.mission_citation_ref}
+          citeEdit={homePage.edit.mission_citation_ref}
+          textEdit={homePage.edit.mission_citation_text}
+        >
+          {homePage.data.mission_citation_text}
         </Citation>
       </div>
     </section>
 
     <MediaStrip
-      src={mediaStripImage}
-      alt="Worship team singing on stage beneath an Infinitely More banner"
+      src={mediaStripSrc}
+      alt={mediaStripAlt}
+      edit={homePage.edit.media_strip_image}
     />
 
     <section class="section flow">
       <div class="wrapper">
         <Statement>
-          <Tag slot="tag" as="h2">
-            visit us
-          </Tag>{" "}
-          Three locations
-          <span class="font-accent">one family</span>. Come as you are this
-          Sunday. We saved you a seat.
+          <Tag slot="tag" as="h2" {...homePage.edit.visit_tag}>
+            {homePage.data.visit_tag}
+          </Tag>
+          <PortableText
+            value={homePage.data.visit_statement}
+            components={inlineBlocks}
+          />
         </Statement>
       </div>
       <ListA items={locationItems} />
     </section>
 
     <Testimony
-      image={testimonialImage}
-      alt="A boy celebrating as he is baptised in a pool"
+      image={testimonyImageSrc}
+      alt={testimonyImageAlt}
+      editImage={homePage.edit.testimony_image}
+      editQuote={homePage.edit.testimony_quote}
     >
-      “We are Revealing Truth Church—where lives are changed, communities are
-      impacted, and Christ is put on display through the Simple Truth of God’s
-      Word.”
+      {homePage.data.testimony_quote}
     </Testimony>
 
     <section class="section flow" data-theme="dark">
       <div class="wrapper">
-        <Statement>
-          <Tag slot="tag" as="h2">
-            our community
+        <Statement accent="brand">
+          <Tag slot="tag" as="h2" {...homePage.edit.community_tag}>
+            {homePage.data.community_tag}
           </Tag>
-          <span class="font-accent text-brand">Church is better together.</span>{" "}
-          Find your people in a ministry built for every age, every gift and
-          every corner of the world.
+          <PortableText
+            value={homePage.data.community_statement}
+            components={inlineBlocks}
+          />
         </Statement>
       </div>
-      <ListA items={ministries} />
+      <ListA items={ministryItems} />
     </section>
 
     <section class="section">
       <div class="wrapper equal-columns" data-align="start">
         <div class="flow" data-sticky>
-          <Statement>
-            <Tag slot="tag" as="h2">
-              our values
-            </Tag>{" "}
-            Our core values are who we are.
-            <span class="font-accent text-brand">
-              They are not just what we do,
-            </span>{" "}
-            they are part of our ethos.
+          <Statement accent="brand">
+            <Tag slot="tag" as="h2" {...homePage.edit.values_tag}>
+              {homePage.data.values_tag}
+            </Tag>
+            <PortableText
+              value={homePage.data.values_statement}
+              components={inlineBlocks}
+            />
           </Statement>
           <Media
-            src={pastorBryanImage}
-            alt="Pastor Bryan speaking on stage under spotlights"
+            src={valuesImageSrc}
+            alt={valuesImageAlt}
             sizes="(width > 720px) 50vw, 100vw"
+            edit={homePage.edit.values_image}
           />
         </div>
         <ListB>
-          <ListBItem>
-            <Fragment slot="title">
-              We ask <span class="font-accent">why</span>
-            </Fragment>
-            Because where purpose is unknown, abuse is inevitable.
-          </ListBItem>
-          <ListBItem>
-            <Fragment slot="title">
-              We <span class="font-accent">serve</span> with hope
-            </Fragment>
-            Because we have a confident expectation of good from our good God.
-          </ListBItem>
-          <ListBItem>
-            <Fragment slot="title">
-              We freely <span class="font-accent">give</span>
-            </Fragment>
-            To seal our love with action so that others can experience the
-            generosity of Christ.
-          </ListBItem>
-          <ListBItem>
-            <Fragment slot="title">
-              We <span class="font-accent">value</span> people
-            </Fragment>
-            This is the space to showcase the specific characteristics and
-            capabilities that make your product stand out.
-          </ListBItem>
-          <ListBItem>
-            <Fragment slot="title">
-              We believe in the <span class="font-accent">great</span>{" "}
-              commission
-            </Fragment>
-            So we don't limit how God can use us, where God can send us or who
-            God can reach through us.
-          </ListBItem>
-          <ListBItem>
-            <Fragment slot="title">
-              We believe <span class="font-accent">big</span> &amp; start small
-            </Fragment>
-            Because where there's big vision there will always be big provision.
-          </ListBItem>
-          <ListBItem>
-            <Fragment slot="title">
-              We value <span class="font-accent">servant</span> leadership
-            </Fragment>
-            So we build off of the BLUEPRINT that is Jesus Christ, for even the
-            Son of Man did not come to be served, but to serve.
-          </ListBItem>
-          <ListBItem>
-            <Fragment slot="title">
-              We never <span class="font-accent">quit</span>
-            </Fragment>
-            Because defeat is not an option for the believer; we live in and
-            from victory, trusting God with what's next.
-          </ListBItem>
-          <ListBItem>
-            <Fragment slot="title">
-              We <span class="font-accent">pray</span> first
-            </Fragment>
-            Because peace does not come from the absence of trouble, but from
-            the presence of God.
-          </ListBItem>
-          <ListBItem>
-            <Fragment slot="title">
-              We <span class="font-accent">study</span> the word
-            </Fragment>
-            So we can stand unashamed in the work that God has called us to.
-          </ListBItem>
+          {valueEntries.map(({ data: value, edit }) => (
+            <ListBItem editEntry={edit} editBody={edit.body}>
+              <Fragment slot="title">
+                <PortableText value={value.title} components={inlineBlocks} />
+              </Fragment>
+              {value.body}
+            </ListBItem>
+          ))}
         </ListB>
       </div>
     </section>
 
     <section class="section">
       <div class="wrapper equal-columns">
-        <article class="flow">
-          <Media
-            src={bryanandRashida}
-            alt="Pastors Bryan and Rashida Powe"
-            shape="rounded"
-            style="--media-ratio: 2 / 1;"
-            sizes="(width > 720px) 50vw, 100vw"
-          />
-          <Statement>
-            <Tag slot="tag" as="h2">
-              senior pastors
-            </Tag>{" "}
-            Bryan &amp; Rashida
-            <span class="font-accent">Powe</span>
-          </Statement>
-          <p>
-            A heart for people. A passion for God's Word. Our pastors are
-            committed to helping you experience new life, discover your purpose,
-            and grow in a community of faith.
-          </p>
-        </article>
-        <article class="flow">
-          <Media
-            src={pastordeborahPowe}
-            alt="Pastor Deborah Powe"
-            shape="rounded"
-            style="--media-ratio: 2 / 1;"
-            sizes="(width > 720px) 50vw, 100vw"
-          />
-          <Statement>
-            <Tag slot="tag" as="h2">
-              overseeing pastor
-            </Tag>{" "}
-            Pastor
-            <span class="font-accent">Deborah</span> Powe
-          </Statement>
-          <p>
-            A heart for people. A passion for God's Word. Our pastors are
-            committed to helping you experience new life, discover your purpose,
-            and grow in a community of faith.
-          </p>
-        </article>
+        {homeLeaders.map(({ data: leader, edit, photo }) => (
+          <article class="flow" {...edit}>
+            <Media
+              src={photo.image}
+              alt={photo.alt}
+              shape="rounded"
+              style={`--media-ratio: 2 / 1;${photo.focus ? ` object-position: ${photo.focus};` : ""}`}
+              sizes="(width > 720px) 50vw, 100vw"
+              edit={edit.photo}
+            />
+            <Statement>
+              <Tag slot="tag" as="h2" {...edit.role}>
+                {leader.role}
+              </Tag>
+              <span {...edit.name_before}>{leader.name_before}</span>{" "}
+              <span class="font-accent" {...edit.name_accent}>
+                {leader.name_accent}
+              </span>
+              {leader.name_after && (
+                <>
+                  {" "}
+                  <span {...edit.name_after}>{leader.name_after}</span>
+                </>
+              )}
+            </Statement>
+            <p {...edit.homepage_blurb}>{leader.homepage_blurb}</p>
+          </article>
+        ))}
       </div>
     </section>
 
     <section class="section" data-theme="dark">
       <div class="wrapper repel" data-align="end">
-        <h2 class="font-display fs-1000 text-high-contrast">
-          Join us this <br />
-          <span class="font-accent text-brand">Sunday</span>
+        <h2
+          class="font-display fs-1000 text-high-contrast rich-accent"
+          data-accent="brand"
+        >
+          <PortableText
+            value={homePage.data.closing_headline}
+            components={inlineBlocks}
+          />
         </h2>
         <div class="cluster">
           <Button type="accent">Connect with us</Button>

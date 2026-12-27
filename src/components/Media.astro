@@ -1,4 +1,5 @@
 ---
+import type { EditProxy } from "emdash";
 import type { AnyImage } from "../lib/emdash-media";
 import SiteImage from "./SiteImage.astro";
 
@@ -8,9 +9,10 @@ interface Props {
   shape?: "rounded";
   sizes?: string;
   style?: string;
+  edit?: EditProxy[string];
 }
 
-const { src, alt, shape, sizes, style } = Astro.props;
+const { src, alt, shape, sizes, style, edit } = Astro.props;
 ---
 
 <SiteImage
@@ -20,6 +22,7 @@ const { src, alt, shape, sizes, style } = Astro.props;
   data-shape={shape}
   sizes={sizes}
   style={style}
+  {...edit}
 />
 
 <style>

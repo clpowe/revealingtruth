@@ -1,6 +1,6 @@
 # Plan: live editing of homepage content with EmDash
 
-Status: hero done in commit `62609d3`, not yet confirmed in a browser with Edit on. The rest is not started. Based on EmDash 1.8.0 as installed.
+Status: wired end-to-end on branch `feat/homepage-live-editing` (hero + all remaining homepage sections, collections, components, cache tags, seed, and docs). Typecheck, unit tests, production build, and signed-out browser layout verified locally; signed-in Edit mode + publish/cache-purge verification remains in the browser. Based on EmDash 1.8.0 as installed.
 
 ## Goal
 
@@ -45,11 +45,11 @@ Styled text follows the hero: one `portableText` field per block, italic for the
 
 Stays in code: social links, giving link, button links, structured data.
 
-Open choices:
+Decisions made:
 
-- **Values and ministries:** collections (recommended) or repeaters. Repeaters can only be edited in the admin.
-- **Blank fields:** required fields with no fallback copy in code (recommended), or fall back to today's wording.
-- **Pastor wording:** the homepage says "overseeing pastor"; the leader entry says "co-founder & overseer".
+- **Values and ministries:** separate `values` and `ministries` collections so every item can be edited inline on the page.
+- **Blank fields:** required CMS fields with no fallback text in code (`assertHomeContent` throws -> 500 page); optional images still fall back to bundled artwork.
+- **Pastor wording:** reuse existing `leaders` entries with `homepage_blurb` and `homepage_order`, using each leader's `role` ("co-founder & overseer") as the single source of truth.
 
 ## Steps
 

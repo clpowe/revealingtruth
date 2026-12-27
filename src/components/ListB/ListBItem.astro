@@ -1,12 +1,20 @@
 ---
+import type { EditProxy } from "emdash";
+
+interface Props {
+  editEntry?: EditProxy;
+  editBody?: EditProxy[string];
+}
+
+const { editEntry, editBody } = Astro.props;
 ---
 
-<li class="list-B-item">
+<li class="list-B-item" {...editEntry}>
   <div class="wrapper content flow">
-    <h4 class="title">
+    <h4 class="title rich-accent">
       <slot name="title" />
     </h4>
-    <p class="description">
+    <p class="description" {...editBody}>
       <slot />
     </p>
   </div>

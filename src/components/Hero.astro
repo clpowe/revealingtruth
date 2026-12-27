@@ -42,7 +42,7 @@ const { image, alt, video, size, editAttrs } = Astro.props;
     </video>
   ) : null}
   <div class="hero__content wrapper repel" data-align="end">
-    <h1 class="hero__title font-display">
+    <h1 class="hero__title font-display rich-accent" data-accent="brand">
       <slot />
     </h1>
     <slot name="aside" />
@@ -245,22 +245,5 @@ const { image, alt, video, size, editAttrs } = Astro.props;
     border: var(--border-width-hairline) solid currentColor;
     border-radius: var(--border-radius-pill);
     cursor: pointer;
-  }
-
-  .hero__title :global(p) {
-    margin: 0;
-    font: inherit;
-  }
-
-  .hero__title :global(em) {
-    font-family: var(--ff-accent);
-    font-size: 1.1em;
-    font-style: italic;
-    font-weight: var(--fw-regular);
-    font-stretch: normal;
-    line-height: 0.9;
-    letter-spacing: 0;
-    text-transform: none;
-    color: var(--text-brand);
   }
 </style>
