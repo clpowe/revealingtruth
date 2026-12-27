@@ -9,7 +9,9 @@ and `wrangler.jsonc`.
 
 Managed in EmDash:
 
-- Homepage: hero video and poster (Pages > Home), and campus cards from the campuses collection.
+- Homepage: hero headline, poster and video (the Home collection), and campus
+  cards from the campuses collection. The rest of the homepage text is still in
+  `src/pages/index.astro` (see `docs/homepage-live-editing-plan.md`).
 - `/privacy` (Pages > Privacy).
 - `/locations/*` (campuses collection, including campus pastors and leaders).
 - Campus leadership blocks.
@@ -41,7 +43,7 @@ temporary and don't drop the page. A campus address that doesn't exist is a 404.
 
 These therefore take pages down until they are put right:
 
-- Unpublishing the Home or Privacy page, or all campuses.
+- Unpublishing the Home entry, the Privacy page, or all campuses.
 - Leaving a campus with no published pastors.
 - Blanking the gathering label, an address line, latitude or longitude of a campus
   that doesn't rotate weekly.
@@ -56,6 +58,42 @@ Hero video details: `docs/hero-video.md`.
 2. `pnpm exec wrangler types` after changing bindings in `wrangler.jsonc`.
 3. Put `EMDASH_ENCRYPTION_KEY` in `.dev.vars` for local runs. Do not commit it.
 4. `pnpm dev`, then open `/_emdash/admin` and finish setup locally.
+
+## Editing the homepage hero on the page
+
+1. Sign in at `/_emdash/admin`, then open the homepage.
+2. Turn on Edit in the EmDash toolbar.
+3. Click the headline to edit it. Italic text shows in the accent style. Use
+   Shift+Enter for a line break: the published page drops paragraph wrappers, so
+   separate paragraphs are likely to run together.
+4. Use "Change poster" to replace the hero image. A playing video covers the
+   poster.
+5. Publish. Until then, visitors see the previous version.
+
+Videos are uploaded in the admin (see `docs/hero-video.md`).
+
+`astro.config.mjs` excludes two EmDash admin modules from Vite's optimizer so
+rich text doesn't vanish in Edit mode under `pnpm dev`
+(https://github.com/emdash-cms/emdash/issues/5538).
+
+## Adding the Home collection to an existing site
+
+Seeding only happens at setup. On a site that is already set up, do this before
+deploying code that reads the collection, or the homepage shows the error page.
+
+In the admin's content type editor, create a collection with slug `home` that
+supports drafts, revisions and SEO, with these fields:
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `title` | string | yes |
+| `headline` | portableText | yes |
+| `hero_poster` | image | no |
+| `hero_video_desktop` | file (`video/mp4`, `video/webm`) | no |
+| `hero_video_mobile` | file (`video/mp4`, `video/webm`) | no |
+
+Then create an entry with slug `home`, copy the headline and title from
+`seed/seed.json`, re-attach any hero media set on the old Home page, and publish.
 
 ## Adding the campus banner fields to an existing site
 

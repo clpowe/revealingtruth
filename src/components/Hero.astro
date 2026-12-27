@@ -21,7 +21,7 @@ interface Props {
 const { image, alt, video, size, editAttrs } = Astro.props;
 ---
 
-<section class="hero media-overlay" data-theme="dark" data-size={size} {...editAttrs}>
+<section class="hero media-overlay" data-theme="dark" data-size={size}>
   {/* The image is the LCP element and the video's poster: priority makes it
       eager, high fetchpriority and responsive, which a poster attribute is not */}
   <SiteImage class="media" image={image} alt={alt} priority />
@@ -52,6 +52,12 @@ const { image, alt, video, size, editAttrs } = Astro.props;
       Pause
     </button>
   ) : null}
+  {/* Edit mode only: the image sits under the scrim, so it can't be clicked */}
+  {editAttrs?.hero_poster?.["data-emdash-ref"] && (
+    <span class="edit-poster" {...editAttrs.hero_poster}>
+      Change poster
+    </span>
+  )}
 </section>
 
 <script>
@@ -216,7 +222,7 @@ const { image, alt, video, size, editAttrs } = Astro.props;
   }
 
   /* Out of sight for pointer users; keyboard users still get it on focus,
-     so the looping video can always be paused (WCAG 2.2.2) */
+       so the looping video can always be paused (WCAG 2.2.2) */
   .toggle:not(:focus-visible) {
     opacity: 0;
     pointer-events: none;
@@ -225,5 +231,36 @@ const { image, alt, video, size, editAttrs } = Astro.props;
   .toggle:focus-visible {
     outline: var(--border-width-2) solid var(--focus-ring);
     outline-offset: 3px;
+  }
+
+  /* Below the site header, which overlays the top of the hero */
+  .edit-poster {
+    position: absolute;
+    inset-block-start: var(--size-1000);
+    inset-inline-start: var(--size-500);
+    padding: 0.4em 1em;
+    font-family: var(--ff-ui);
+    font-size: var(--font-size-xs);
+    background-color: rgb(0 0 0 / 0.6);
+    border: var(--border-width-hairline) solid currentColor;
+    border-radius: var(--border-radius-pill);
+    cursor: pointer;
+  }
+
+  .hero__title :global(p) {
+    margin: 0;
+    font: inherit;
+  }
+
+  .hero__title :global(em) {
+    font-family: var(--ff-accent);
+    font-size: 1.1em;
+    font-style: italic;
+    font-weight: var(--fw-regular);
+    font-stretch: normal;
+    line-height: 0.9;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--text-brand);
   }
 </style>

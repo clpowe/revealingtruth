@@ -18,6 +18,8 @@ import Testimony from "../components/Testimony.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { homeStructuredData } from "../config/structured-data";
 import { seo } from "../config/seo";
+import { PortableText } from "emdash/ui";
+import HeadlineBlock from "../components/HeadlineBlock.astro";
 
 import pastorBryanImage from "../assets/images/PastorBryan.jpg";
 import mediaStripImage from "../assets/images/media-strip.png";
@@ -29,7 +31,7 @@ const {
   home: { entry: homePage },
   campuses: { entries: campusEntries },
 } = await loadCmsPage(Astro.cache, "index", {
-  home: getEmDashEntry("pages", "home"),
+  home: getEmDashEntry("home", "home"),
   campuses: getEmDashCollection("campuses", { orderBy: { sort_order: "asc" } }),
 });
 
@@ -80,13 +82,17 @@ const ministries: Item[] = [
   { index: "ck", title: "Creative Kids", href: "/kids-students/creative-kids" },
   { index: "rs", title: "RTC Students", href: "/kids-students/students" },
   { index: "cc", title: "Creative Collective", href: "/creative-collective" },
-  { index: "og", title: "Outreach & Global Missions", href: "/outreach-global-missions" },
+  {
+    index: "og",
+    title: "Outreach & Global Missions",
+    href: "/outreach-global-missions",
+  },
 ];
 ---
 
 <BaseLayout
   entry={{
-    collection: "pages",
+    collection: "home",
     slug: "home",
     data: homePage.data,
   }}
@@ -104,8 +110,10 @@ const ministries: Item[] = [
       video={cmsVideo.length ? cmsVideo : heroVideo}
       editAttrs={homePage.edit}
     >
-      Experience <br />
-      <span class="font-accent text-brand">new</span> life!
+      <PortableText
+        value={homePage.data.headline}
+        components={{ block: { normal: HeadlineBlock } }}
+      />{" "}
       <SocialFollow
         slot="aside"
         links={[
