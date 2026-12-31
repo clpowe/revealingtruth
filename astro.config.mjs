@@ -37,6 +37,11 @@ export default defineConfig({
       swr: 86400,
       tags: ["campuses", "leaders", "all"],
     },
+    "/kids-students/students": {
+      maxAge: 3600,
+      swr: 86400,
+      tags: ["students_page", "all"],
+    },
     // The cache key includes the query string, so ?v=, ?week= and ?year= each get their own copy
     "/sermons": { maxAge: 300 },
   },
@@ -84,6 +89,7 @@ export default defineConfig({
       toolbar: "client",
     }),
     sitemap({
+      customPages: ["https://www.revealingtruth.org/kids-students/students/"],
       filter: (page) =>
         !page.includes("/components") &&
         !page.includes("/prayer/thank-you") &&

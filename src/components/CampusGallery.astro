@@ -45,31 +45,39 @@ const number = (index: number) => String(index).padStart(2, "0");
         </Button>
       </div>
     </header>
-    <div class="gallery-track">
-      {pages.map((page, pageIndex) => (
-        <ul class="gallery-page" role="list">
-          {page.map(({ image, caption, focus }, index) => (
-            <li>
-              <figure>
-                <Media
-                  src={image}
-                  alt=""
-                  shape="rounded"
-                  style={`block-size: var(--photo-height); object-position: ${focus ?? "center"};`}
-                  sizes="(max-width: 720px) 100vw, (max-width: 1440px) 60vw, 763px"
-                />
-                <figcaption>
-                  <span class="photo-number font-accent text-brand">
-                    {number(pageIndex * pageSize + index + 1)}
-                  </span>
-                  {caption}
-                </figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
-      ))}
+    <div class="gallery-error flow" role="alert" hidden={photos.length > 0}>
+      <p>We couldn’t load the gallery photos right now.</p>
+      <div data-gallery-retry>
+        <Button type="outline">Try again</Button>
+      </div>
     </div>
+    {photos.length > 0 && (
+      <div class="gallery-track">
+        {pages.map((page, pageIndex) => (
+          <ul class="gallery-page" role="list">
+            {page.map(({ image, caption, focus }, index) => (
+              <li>
+                <figure>
+                  <Media
+                    src={image}
+                    alt=""
+                    shape="rounded"
+                    style={`block-size: var(--photo-height); object-position: ${focus ?? "center"};`}
+                    sizes="(max-width: 720px) 100vw, (max-width: 1440px) 60vw, 763px"
+                  />
+                  <figcaption>
+                    <span class="photo-number font-accent text-brand">
+                      {number(pageIndex * pageSize + index + 1)}
+                    </span>
+                    {caption}
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    )}
   </div>
 </section>
 
@@ -135,6 +143,13 @@ const number = (index: number) => String(index).padStart(2, "0");
     line-height: 1.2;
   }
 
+  .gallery-error:not([hidden]) {
+    --flow-space: var(--size-400);
+    padding: var(--size-600);
+    border: var(--border-width-hairline) solid var(--border-subtle);
+    border-radius: var(--border-radius-2);
+  }
+
   @media (width > 720px) {
     .gallery-page {
       flex: 0 0 100%;
@@ -184,7 +199,15 @@ const number = (index: number) => String(index).padStart(2, "0");
   for (const gallery of document.querySelectorAll<HTMLElement>(
     "[data-campus-gallery]",
   )) {
-    const track = gallery.querySelector<HTMLElement>(".gallery-track")!;
+    const errorBox = gallery.querySelector<HTMLElement>(".gallery-error");
+    const retryButton = gallery.querySelector<HTMLButtonElement>(
+      "[data-gallery-retry] button",
+    );
+    retryButton?.addEventListener("click", () => window.location.reload());
+
+    const track = gallery.querySelector<HTMLElement>(".gallery-track");
+    if (!track) continue;
+
     const pages = Array.from(track.querySelectorAll("ul"));
     const photos = Array.from(track.querySelectorAll("li"));
     const controls = gallery.querySelector<HTMLElement>(".gallery-controls")!;
@@ -193,6 +216,20 @@ const number = (index: number) => String(index).padStart(2, "0");
     const mobile = matchMedia("(max-width: 720px)");
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const number = (index: number) => String(index).padStart(2, "0");
+
+    function showError() {
+      track!.hidden = true;
+      controls.hidden = true;
+      if (errorBox) errorBox.hidden = false;
+    }
+
+    for (const img of track.querySelectorAll<HTMLImageElement>("img")) {
+      if (img.complete && img.naturalWidth === 0) {
+        showError();
+        break;
+      }
+      img.addEventListener("error", showError, { once: true });
+    }
 
     function stops() {
       return mobile.matches ? photos : pages;
@@ -204,12 +241,13 @@ const number = (index: number) => String(index).padStart(2, "0");
       return distance
         ? Math.max(
             0,
-            Math.min(items.length - 1, Math.round(track.scrollLeft / distance)),
+            Math.min(items.length - 1, Math.round(track!.scrollLeft / distance)),
           )
         : 0;
     }
 
     function updatePosition() {
+      if (track!.hidden) return;
       const index = visibleIndex();
       controls.hidden = stops().length < 2;
       if (!photos.length) return;
@@ -230,7 +268,7 @@ const number = (index: number) => String(index).padStart(2, "0");
     function advance(step: number) {
       const items = stops();
       const index = (visibleIndex() + step + items.length) % items.length;
-      track.scrollTo({
+      track!.scrollTo({
         left: items[index].offsetLeft,
         behavior: reducedMotion.matches ? "instant" : "smooth",
       });

@@ -1,37 +1,56 @@
 ---
-export const prerender = true;
+import { getEmDashEntry } from "emdash";
+import { PortableText } from "emdash/ui";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Button from "../../components/Button.astro";
 import CampusGallery from "../../components/CampusGallery.astro";
+import HeadlineBlock from "../../components/HeadlineBlock.astro";
 import Hero from "../../components/Hero.astro";
 import Media from "../../components/Media.astro";
+import { loadCmsPage } from "../../lib/cms-page";
 import rehearsalImage from "../../assets/images/locations/placeholders/tampa-rehearsal.webp";
 import guitarImage from "../../assets/images/locations/placeholders/st-pete-guitar.webp";
 import bibleImage from "../../assets/images/locations/placeholders/wesley-study.webp";
-import youngHeartsImage from "../../assets/images/kids-students/young-hearts-placeholder.webp";
-import visionUImage from "../../assets/images/kids-students/vision-u-placeholder.webp";
-import teachingImage from "../../assets/images/locations/teaching.webp";
-import worshipImage from "../../assets/images/locations/worship.webp";
 
-const gallery = [
-  { image: youngHeartsImage, caption: "Making music together" },
-  { image: visionUImage, caption: "Bible study and conversation" },
-  {
-    image: teachingImage,
-    caption: "Teaching from the stage",
-    focus: "50% 30%",
-  },
-  { image: worshipImage, caption: "The RTC worship team" },
-];
+const {
+  entry: { entry },
+} = await loadCmsPage(Astro.cache, "students", {
+  entry: getEmDashEntry("students_page", "students"),
+});
+
+if (!entry) throw new Error("students: entry is missing");
+
+const { data, edit } = entry;
+const inlineBlocks = { block: { normal: HeadlineBlock } };
+
+const heroImage = data.hero_poster ?? rehearsalImage;
+const youngHeartsPhoto = data.young_hearts_image ?? guitarImage;
+const visionUPhoto = data.vision_u_image ?? bibleImage;
+
+const gallery = (data.gallery ?? []).map((item) => ({
+  image: item.image,
+  caption: item.caption,
+  focus: item.focus ?? undefined,
+}));
 ---
 
 <BaseLayout
-  title="RTC Students"
-  description="Explore Young Hearts Big Dreams for middle school and Vision U for high school. Both meet Sundays at the Performance House on the RTC Tampa Campus."
+  title={data.title}
+  description={data.seo_description}
+  entry={{
+    collection: "students_page",
+    slug: "students",
+    data,
+  }}
 >
-  <main>
-    <Hero image={rehearsalImage} alt="" size="compact">
-      RTC <span class="font-accent text-brand">Students</span>
+  <main {...edit}>
+    <Hero
+      image={heroImage}
+      alt={data.hero_poster?.alt ?? ""}
+      size="compact"
+      editAttrs={edit}
+    >
+      <PortableText value={data.hero_headline} components={inlineBlocks} />
     </Hero>
 
     <div class="section" data-padding="compact">
@@ -40,20 +59,12 @@ const gallery = [
         data-align="start"
         data-gap="wide"
       >
-        <p>
-          Middle school and high school are full of big questions about faith,
-          friendships, and who God created you to be. At RTC, we want students
-          to have a place to ask those questions, build real friendships, and
-          discover what following Jesus looks like in their everyday lives.
-        </p>
-        <p>
-          Our student ministry has grown from{" "}
-          <strong class="text-high-contrast">UR Student Ministries</strong> into{" "}
-          <strong class="text-high-contrast">Young Hearts Big Dreams</strong>{" "}
-          for middle schoolers and{" "}
-          <strong class="text-high-contrast">Vision U</strong> for high
-          schoolers.
-        </p>
+        <div class="students-copy">
+          <PortableText value={data.intro_left} />
+        </div>
+        <div class="students-copy">
+          <PortableText value={data.intro_right} />
+        </div>
       </div>
     </div>
 
@@ -61,45 +72,49 @@ const gallery = [
       <div class="wrapper equal-columns" data-align="start" data-gap="wide">
         <section class="flow" aria-labelledby="young-hearts">
           <Media
-            src={guitarImage}
-            alt=""
+            src={youngHeartsPhoto}
+            alt={data.young_hearts_image?.alt ?? ""}
             shape="rounded"
             sizes="(width > 720px) 50vw, 100vw"
+            edit={edit.young_hearts_image}
           />
-          <h2 class="font-display fs-600 text-high-contrast" id="young-hearts">
-            Young Hearts <span class="font-accent text-brand">Big Dreams</span>
+          <h2
+            class="font-display fs-600 text-high-contrast rich-accent"
+            data-accent="brand"
+            id="young-hearts"
+          >
+            <PortableText
+              value={data.young_hearts_heading}
+              components={inlineBlocks}
+            />
           </h2>
           <p class="text-high-contrast">
-            <strong>Middle school</strong>
+            <strong {...edit.young_hearts_age}>{data.young_hearts_age}</strong>
           </p>
-          <p>
-            Middle school is a time to try new things and discover what God has
-            placed in you. At Young Hearts Big Dreams, students can explore
-            their creativity, build friendships, and get to know Jesus for
-            themselves. We want them to see that the gifts God has given them
-            can make a difference right where they are.
-          </p>
+          <p {...edit.young_hearts_body}>{data.young_hearts_body}</p>
         </section>
         <section class="flow" aria-labelledby="vision-u">
           <Media
-            src={bibleImage}
-            alt=""
+            src={visionUPhoto}
+            alt={data.vision_u_image?.alt ?? ""}
             shape="rounded"
             sizes="(width > 720px) 50vw, 100vw"
+            edit={edit.vision_u_image}
           />
-          <h2 class="font-display fs-600 text-high-contrast" id="vision-u">
-            Vision <span class="font-accent text-brand">U</span>
+          <h2
+            class="font-display fs-600 text-high-contrast rich-accent"
+            data-accent="brand"
+            id="vision-u"
+          >
+            <PortableText
+              value={data.vision_u_heading}
+              components={inlineBlocks}
+            />
           </h2>
           <p class="text-high-contrast">
-            <strong>High school</strong>
+            <strong {...edit.vision_u_age}>{data.vision_u_age}</strong>
           </p>
-          <p>
-            High school brings bigger decisions about friendships, priorities,
-            and what comes next. Vision U helps students get into God’s Word and
-            connect it to the choices they’re making now. We want them to grow
-            as disciples, lead with confidence, and live out their faith at
-            school, at home, and with their friends.
-          </p>
+          <p {...edit.vision_u_body}>{data.vision_u_body}</p>
         </section>
       </div>
     </div>
@@ -111,33 +126,28 @@ const gallery = [
     >
       <div class="wrapper equal-columns" data-align="start" data-gap="wide">
         <h2
-          class="font-display fs-800 text-high-contrast"
+          class="font-display fs-800 text-high-contrast rich-accent"
+          data-accent="brand"
           id="performance-house"
         >
-          Sundays at the{" "}
-          <span class="font-accent text-brand">Performance House</span>
+          <PortableText
+            value={data.callout_heading}
+            components={inlineBlocks}
+          />
         </h2>
-        <div class="flow">
-          <p>
-            <strong class="text-high-contrast">Young Hearts Big Dreams</strong>{" "}
-            and <strong class="text-high-contrast">Vision U</strong> meet on
-            Sundays at the{" "}
-            <strong class="text-high-contrast">
-              Performance House on the RTC Tampa Campus
-            </strong>
-            . We’d love to meet your student! Email us for gathering details.
-          </p>
-          <Button type="accent" href="mailto:info@revealingtruth.org">
-            Ask About RTC Students
+        <div class="flow students-copy">
+          <PortableText value={data.callout_body} />
+          <Button type="accent" href={data.callout_cta_href}>
+            <span {...edit.callout_cta_label}>{data.callout_cta_label}</span>
           </Button>
         </div>
       </div>
     </section>
 
     <CampusGallery photos={gallery}>
-      <Fragment slot="title">
-        RTC Students <span class="font-accent text-brand">gallery</span>
-      </Fragment>
+      <span slot="title" class="rich-accent" data-accent="brand">
+        <PortableText value={data.gallery_heading} components={inlineBlocks} />
+      </span>
     </CampusGallery>
   </main>
 </BaseLayout>
@@ -153,11 +163,16 @@ const gallery = [
     font-weight: var(--fw-bold);
   }
 
+  .students-copy :global(strong) {
+    color: var(--text-high-contrast);
+    font-weight: var(--fw-bold);
+  }
+
   h2 {
     text-wrap: wrap;
   }
 
-  h2 .font-accent {
+  h2.rich-accent :global(em) {
     display: inline-block;
     max-inline-size: 100%;
   }

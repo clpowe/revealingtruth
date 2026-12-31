@@ -445,6 +445,148 @@
           "indexed": true
         }
       ]
+    },
+    {
+      "slug": "students_page",
+      "label": "Students Page",
+      "labelSingular": "Students Page",
+      "description": "Content and imagery for the RTC Students page.",
+      "supports": ["drafts", "revisions", "seo"],
+      "titleField": "title",
+      "sortOrder": 7,
+      "fields": [
+        { "slug": "title", "label": "Page Title", "type": "string", "required": true },
+        {
+          "slug": "seo_description",
+          "label": "SEO Description",
+          "type": "text",
+          "required": true,
+          "options": { "rows": 2 }
+        },
+        {
+          "slug": "hero_headline",
+          "label": "Hero Headline (italic = brand accent)",
+          "type": "portableText",
+          "required": true
+        },
+        {
+          "slug": "hero_poster",
+          "label": "Hero Image",
+          "type": "image",
+          "validation": { "allowedMimeTypes": ["image/"] }
+        },
+        {
+          "slug": "intro_left",
+          "label": "Intro — Left Column",
+          "type": "portableText",
+          "required": true
+        },
+        {
+          "slug": "intro_right",
+          "label": "Intro — Right Column",
+          "type": "portableText",
+          "required": true
+        },
+        {
+          "slug": "young_hearts_image",
+          "label": "Young Hearts Photo",
+          "type": "image",
+          "validation": { "allowedMimeTypes": ["image/"] }
+        },
+        {
+          "slug": "young_hearts_heading",
+          "label": "Young Hearts Heading (italic = brand accent)",
+          "type": "portableText",
+          "required": true
+        },
+        {
+          "slug": "young_hearts_age",
+          "label": "Young Hearts Age Group",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "young_hearts_body",
+          "label": "Young Hearts Description",
+          "type": "text",
+          "required": true,
+          "options": { "rows": 4 }
+        },
+        {
+          "slug": "vision_u_image",
+          "label": "Vision U Photo",
+          "type": "image",
+          "validation": { "allowedMimeTypes": ["image/"] }
+        },
+        {
+          "slug": "vision_u_heading",
+          "label": "Vision U Heading (italic = brand accent)",
+          "type": "portableText",
+          "required": true
+        },
+        {
+          "slug": "vision_u_age",
+          "label": "Vision U Age Group",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "vision_u_body",
+          "label": "Vision U Description",
+          "type": "text",
+          "required": true,
+          "options": { "rows": 4 }
+        },
+        {
+          "slug": "callout_heading",
+          "label": "Callout Heading (italic = brand accent)",
+          "type": "portableText",
+          "required": true
+        },
+        {
+          "slug": "callout_body",
+          "label": "Callout Body",
+          "type": "portableText",
+          "required": true
+        },
+        {
+          "slug": "callout_cta_label",
+          "label": "Callout Button Label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "callout_cta_href",
+          "label": "Callout Button Link (e.g. mailto:... or /connect)",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "gallery_heading",
+          "label": "Gallery Heading (italic = brand accent)",
+          "type": "portableText",
+          "required": true
+        },
+        {
+          "slug": "gallery",
+          "label": "Students Gallery",
+          "type": "repeater",
+          "validation": {
+            "maxItems": 16,
+            "subFields": [
+              {
+                "slug": "image",
+                "label": "Photo",
+                "type": "image",
+                "required": true,
+                "validation": { "allowedMimeTypes": ["image/"] }
+              },
+              { "slug": "caption", "label": "Caption", "type": "string", "required": true },
+              { "slug": "focus", "label": "Photo Focus (e.g. 50% 30%)", "type": "string" }
+            ]
+          }
+        }
+      ]
     }
   ],
   "content": {
@@ -1400,6 +1542,187 @@
                   "text": "Revealing Truth Ministries\n5201 N. Armenia Ave, Tampa, FL 33603\n"
                 },
                 { "_type": "span", "text": "813-354-1135", "marks": ["rtc-tel"] }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "students_page": [
+      {
+        "id": "students-page-students",
+        "slug": "students",
+        "status": "published",
+        "data": {
+          "title": "RTC Students",
+          "seo_description": "Explore Young Hearts Big Dreams for middle school and Vision U for high school. Both meet Sundays at the Performance House on the RTC Tampa Campus.",
+          "hero_headline": [
+            {
+              "_type": "block",
+              "_key": "sh1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                { "_type": "span", "_key": "sh1a", "text": "RTC ", "marks": [] },
+                { "_type": "span", "_key": "sh1b", "text": "Students", "marks": ["em"] }
+              ]
+            }
+          ],
+          "intro_left": [
+            {
+              "_type": "block",
+              "_key": "si1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "si1a",
+                  "text": "Middle school and high school are full of big questions about faith, friendships, and who God created you to be. At RTC, we want students to have a place to ask those questions, build real friendships, and discover what following Jesus looks like in their everyday lives.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "intro_right": [
+            {
+              "_type": "block",
+              "_key": "si2",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "si2a",
+                  "text": "Our student ministry has grown from ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "si2b",
+                  "text": "UR Student Ministries",
+                  "marks": ["strong"]
+                },
+                { "_type": "span", "_key": "si2c", "text": " into ", "marks": [] },
+                {
+                  "_type": "span",
+                  "_key": "si2d",
+                  "text": "Young Hearts Big Dreams",
+                  "marks": ["strong"]
+                },
+                {
+                  "_type": "span",
+                  "_key": "si2e",
+                  "text": " for middle schoolers and ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "si2f",
+                  "text": "Vision U",
+                  "marks": ["strong"]
+                },
+                {
+                  "_type": "span",
+                  "_key": "si2g",
+                  "text": " for high schoolers.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "young_hearts_heading": [
+            {
+              "_type": "block",
+              "_key": "syh1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                { "_type": "span", "_key": "syh1a", "text": "Young Hearts ", "marks": [] },
+                { "_type": "span", "_key": "syh1b", "text": "Big Dreams", "marks": ["em"] }
+              ]
+            }
+          ],
+          "young_hearts_age": "Middle school",
+          "young_hearts_body": "Middle school is a time to try new things and discover what God has placed in you. At Young Hearts Big Dreams, students can explore their creativity, build friendships, and get to know Jesus for themselves. We want them to see that the gifts God has given them can make a difference right where they are.",
+          "vision_u_heading": [
+            {
+              "_type": "block",
+              "_key": "svu1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                { "_type": "span", "_key": "svu1a", "text": "Vision ", "marks": [] },
+                { "_type": "span", "_key": "svu1b", "text": "U", "marks": ["em"] }
+              ]
+            }
+          ],
+          "vision_u_age": "High school",
+          "vision_u_body": "High school brings bigger decisions about friendships, priorities, and what comes next. Vision U helps students get into God’s Word and connect it to the choices they’re making now. We want them to grow as disciples, lead with confidence, and live out their faith at school, at home, and with their friends.",
+          "callout_heading": [
+            {
+              "_type": "block",
+              "_key": "sc1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                { "_type": "span", "_key": "sc1a", "text": "Sundays at the ", "marks": [] },
+                { "_type": "span", "_key": "sc1b", "text": "Performance House", "marks": ["em"] }
+              ]
+            }
+          ],
+          "callout_body": [
+            {
+              "_type": "block",
+              "_key": "sc2",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "sc2a",
+                  "text": "Young Hearts Big Dreams",
+                  "marks": ["strong"]
+                },
+                { "_type": "span", "_key": "sc2b", "text": " and ", "marks": [] },
+                {
+                  "_type": "span",
+                  "_key": "sc2c",
+                  "text": "Vision U",
+                  "marks": ["strong"]
+                },
+                {
+                  "_type": "span",
+                  "_key": "sc2d",
+                  "text": " meet on Sundays at the ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "sc2e",
+                  "text": "Performance House on the RTC Tampa Campus",
+                  "marks": ["strong"]
+                },
+                {
+                  "_type": "span",
+                  "_key": "sc2f",
+                  "text": ". We’d love to meet your student! Email us for gathering details.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "callout_cta_label": "Ask About RTC Students",
+          "callout_cta_href": "mailto:info@revealingtruth.org",
+          "gallery_heading": [
+            {
+              "_type": "block",
+              "_key": "sg1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                { "_type": "span", "_key": "sg1a", "text": "RTC Students ", "marks": [] },
+                { "_type": "span", "_key": "sg1b", "text": "gallery", "marks": ["em"] }
               ]
             }
           ]
